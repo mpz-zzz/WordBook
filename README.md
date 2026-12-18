@@ -2,7 +2,13 @@
 
 WordBook 是一款 Windows 桌面背单词工具。可以按四级、六级或考研词库逐词学习，也可以把拼写相近的词放在一起比较。词库、收藏和学习进度都保存在本机。
 
-**[用 9 个示例词快速试用](#在-windows-上试用)** · [卡片快捷键](#卡片快捷键) · [导入本地词库](#在本地导入词库)
+**[下载 Windows x64 版 · v1.0.0](https://github.com/mpz-zzz/WordBook/releases/download/v1.0.0/WordBook-v1.0.0-win-x64.zip)**　·　[所有发行版](https://github.com/mpz-zzz/WordBook/releases)
+
+完整解压到可写文件夹，双击 `WordBook.exe` 即可体验 9 个示例词，无需安装 Python。请保留 `_internal` 和 `data` 文件夹。
+
+**导入词库**　压缩包内有 `BuildVocabulary.exe` 和 `使用说明.txt`。完整词书需自行准备。更新前请先退出软件并备份 `data/vocab.db`。
+
+**[从源码试用](#从源码试用)** · [卡片快捷键](#卡片快捷键) · [用 Python 导入词库](#在本地导入词库)
 
 ## 单词卡片
 
@@ -18,7 +24,7 @@ WordBook 是一款 Windows 桌面背单词工具。可以按四级、六级或�
 
 截图展示的是导入完整词库后的使用效果。源码附带 9 个自编示例词，试用时无需下载外部词库。
 
-## 在 Windows 上试用
+## 从源码试用
 
 建议使用 Python 3.13 和带有 WebView2 运行时的 Windows 系统。项目要求 Python 3.11 或更高版本。在项目根目录打开 PowerShell，依次运行以下命令。
 
