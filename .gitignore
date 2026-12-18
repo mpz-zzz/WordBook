@@ -1,0 +1,39 @@
+# Local vocabulary, study history, exports and SQLite sidecars
+data/
+raw_books/
+*.db
+*.db-*
+*.db.*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.sql
+*.bak
+*.zip
+*.7z
+
+# Local environment and credentials
+.env
+.env.*
+.venv/
+venv/
+.idea/
+.vscode/
+*.log
+Thumbs.db
+.DS_Store
+
+# Test and build outputs. WordBook.spec belongs in source control.
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
+_internal/
+*.exe
+*.spec
+!WordBook.spec

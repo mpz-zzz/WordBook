@@ -1,0 +1,4 @@
+# Windows development, tests and packaging
+pywebview>=6,<7
+pytest>=8,<10
+pyinstaller>=6,<7

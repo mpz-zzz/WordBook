@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WordBook · 四六级 / 考研背单词</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 顶部主导航栏 -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon">W</span>
+        <div>
+          <div class="brand-title">WordBook</div>
+          <div class="brand-sub">四六级 · 考研离线词库</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="主功能导航">
+        <button class="nav-tab active" data-tab="study">背单词 <span class="badge" id="badge-study">0</span></button>
+        <button class="nav-tab" data-tab="relations">关联学习</button>
+        <button class="nav-tab" data-tab="favorite">已收藏 <span class="badge" id="badge-favorite">0</span></button>
+        <button class="nav-tab" data-tab="mastered">已标熟 <span class="badge" id="badge-mastered">0</span></button>
+        <button class="nav-tab" data-tab="all">词库检索</button>
+      </nav>
+
+      <div class="global-toggles">
+        <label class="switch-pill" title="控制背单词与列表界面的中文释义显示">
+          <input type="checkbox" id="toggle-chinese" checked />
+          <span class="switch-slider"></span>
+          <span class="switch-label">显示中文</span>
+        </label>
+
+        <label class="switch-pill" title="开机登录 Windows 时自动打开 WordBook">
+          <input type="checkbox" id="toggle-autostart" />
+          <span class="switch-slider"></span>
+          <span class="switch-label">开机自启</span>
+        </label>
+      </div>
+    </header>
+
+    <!-- 词书选择与统计条 -->
+    <section class="toolbar">
+      <div class="book-pills" id="book-pills">
+        <button class="book-pill active" data-book="ALL">全部词库</button>
+        <button class="book-pill" data-book="CET4">四级 CET-4</button>
+        <button class="book-pill" data-book="CET6">六级 CET-6</button>
+        <button class="book-pill" data-book="KaoYan">考研</button>
+      </div>
+
+      <div class="toolbar-right" id="study-controls">
+        <span class="progress-summary" id="progress-summary">待背 0 · 已熟 0 / 总计 0</span>
+        <div class="segmented">
+          <button class="seg-btn active" data-order="seq" title="按词书顺序浏览">顺序</button>
+          <button class="seg-btn" data-order="random" title="随机打乱顺序">乱序</button>
+        </div>
+        <div class="segmented">
+          <button class="seg-btn active" data-mode="card" title="单卡快速记忆模式">卡片</button>
+          <button class="seg-btn" data-mode="list" title="列表速览模式">速览</button>
+        </div>
+      </div>
+
+      <div class="toolbar-right hidden" id="manage-controls">
+        <div class="search-box">
+          <input type="search" id="search-input" placeholder="搜索英文单词或中文释义..." />
+        </div>
+      </div>
+
+      <div class="toolbar-right hidden" id="relation-controls">
+        <div class="segmented">
+          <button class="seg-btn active" data-rel-type="root" title="同词根派生词族放在一起学">同根词族</button>
+          <button class="seg-btn" data-rel-type="syno" title="同近义词放在一起对比辨析">同近义词</button>
+          <button class="seg-btn" data-rel-type="confusable" title="拼写相近易混淆单词放一起对比记忆">形近易混</button>
+        </div>
+        <div class="segmented">
+          <button class="seg-btn active" data-min-count="3" title="只看 3 个及以上关联词的词组">≥3 词</button>
+          <button class="seg-btn" data-min-count="2" title="包含 2 词及以上的所有关联词组">≥2 词</button>
+        </div>
+        <label class="check-pill" title="隐藏组内所有词都已标熟的词组">
+          <input type="checkbox" id="toggle-hide-completed" />
+          <span>隐藏已学完组</span>
+        </label>
+        <div class="search-box">
+          <input type="search" id="relation-search-input" placeholder="搜索关联词组或词义..." />
+        </div>
+      </div>
+    </section>
+
+    <!-- 首字母与关联特征筛选条 -->
+    <section class="alpha-bar" aria-label="按首字母与特征筛选">
+      <div class="alpha-group">
+        <span class="alpha-label">首字母</span>
+        <div class="alpha-pills" id="alpha-pills"></div>
+      </div>
+      <div class="rel-filter-group" id="relation-filter-group">
+        <span class="alpha-label">筛选</span>
+        <div class="segmented" id="relation-filter-pills">
+          <button class="seg-btn active" data-rel-filter="ALL">全部</button>
+          <button class="seg-btn" data-rel-filter="confusable" title="筛选存在形近易混词的单词">形近词</button>
+          <button class="seg-btn" data-rel-filter="syno" title="筛选存在同近义词的单词">近义词</button>
+          <button class="seg-btn" data-rel-filter="root" title="筛选存在同根派生词的单词">同根词</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 主内容区 -->
+    <main class="main-content">
+      <!-- 1. 背单词 · 卡片模式 -->
+      <section id="view-study-card" class="study-card-wrap">
+        <div class="word-card" id="word-card">
+          <div class="card-top">
+            <div class="card-meta">
+              <span class="card-index" id="card-index">0 / 0</span>
+              <div class="book-tags" id="card-books"></div>
+            </div>
+            <div class="card-quick-actions">
+              <button class="icon-btn" id="btn-speak" title="朗读发音 (V)">🔊 发音</button>
+              <button class="icon-btn" id="btn-favorite" title="收藏 / 取消收藏 (F)">☆ 收藏</button>
+            </div>
+          </div>
+
+          <div class="word-hero">
+            <h1 class="headword" id="card-headword">Loading...</h1>
+            <div class="phonetics" id="card-phonetics"></div>
+          </div>
+
+          <!-- 中文释义与例句区域 -->
+          <div class="meaning-panel" id="meaning-panel">
+            <div class="meaning-mask" id="meaning-mask">
+              <div class="mask-tip">中文释义已隐藏 — 点击此处或按 <kbd>Space</kbd> 查看</div>
+            </div>
+            <div class="meaning-body" id="meaning-body">
+              <div class="trans-list" id="card-trans"></div>
+              <div class="extra-section" id="card-sentences-wrap">
+                <div class="section-title">例句</div>
+                <div class="sentences-list" id="card-sentences"></div>
+              </div>
+              <div class="extra-section" id="card-phrases-wrap">
+                <div class="section-title">短语</div>
+                <div class="phrases-list" id="card-phrases"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-relations hidden" id="card-relations"></div>
+
+          <div class="card-actions">
+            <button class="btn btn-secondary" id="btn-prev" title="上一个 (← / A)">← 上一个</button>
+            <button class="btn btn-master" id="btn-master" title="标熟后将不再显示在背单词界面 (M)">✓ 标熟并移出</button>
+            <button class="btn btn-primary" id="btn-next" title="下一个 (→ / D)">下一个 →</button>
+          </div>
+        </div>
+
+        <div class="empty-state hidden" id="study-empty">
+          <div class="empty-icon">🎉</div>
+          <h2 id="study-empty-title">当前词库已全部标熟！</h2>
+          <p id="study-empty-desc">你可以切换到其他词库继续背诵，或在「已标熟」页面中管理与恢复单词。</p>
+          <div class="empty-actions">
+            <button class="btn btn-secondary" id="btn-go-mastered">查看已标熟单词</button>
+          </div>
+        </div>
+
+        <div class="shortcut-bar">
+          <span><kbd>←</kbd>/<kbd>→</kbd> 或 <kbd>A</kbd>/<kbd>D</kbd> 切换</span>
+          <span><kbd>Space</kbd> 显隐中文</span>
+          <span><kbd>M</kbd> 标熟移出</span>
+          <span><kbd>F</kbd> 收藏</span>
+          <span><kbd>V</kbd> 发音</span>
+        </div>
+      </section>
+
+      <!-- 2. 背单词 · 速览列表模式 -->
+      <section id="view-study-list" class="list-wrap hidden">
+        <div class="word-list" id="study-list-container"></div>
+        <div class="list-footer">
+          <button class="btn btn-secondary hidden" id="btn-load-more-study">加载更多</button>
+        </div>
+      </section>
+
+      <!-- 3. 管理视图（已收藏 / 已标熟 / 词库检索） -->
+      <section id="view-manage" class="list-wrap hidden">
+        <div class="manage-summary" id="manage-summary">共 0 个单词</div>
+        <div class="word-list" id="manage-list-container"></div>
+        <div class="list-footer">
+          <button class="btn btn-secondary hidden" id="btn-load-more-manage">加载更多</button>
+        </div>
+        <div class="empty-state hidden" id="manage-empty">
+          <div class="empty-icon">📭</div>
+          <h2 id="manage-empty-title">暂无单词</h2>
+          <p id="manage-empty-desc">在背单词时点击收藏或标熟，单词会统一整理在这里。</p>
+        </div>
+      </section>
+      <!-- 4. 关联词组学习视图 -->
+      <section id="view-relations" class="relations-wrap hidden">
+        <aside class="cluster-list-pane">
+          <div class="cluster-pane-head" id="cluster-summary">共 0 组关联词</div>
+          <div class="cluster-list" id="cluster-list"></div>
+          <div class="cluster-pane-foot hidden" id="cluster-pane-foot">
+            <button class="btn btn-secondary btn-sm" id="btn-load-more-clusters">加载更多</button>
+          </div>
+        </aside>
+
+        <div class="cluster-detail-pane" id="cluster-detail-pane">
+          <div class="cluster-detail-header hidden" id="cluster-detail-header">
+            <div>
+              <div class="cluster-detail-title-row">
+                <h2 id="cluster-detail-title"></h2>
+                <span class="book-tag" id="cluster-detail-type"></span>
+                <span class="cluster-count-badge" id="cluster-detail-stats"></span>
+              </div>
+              <p class="cluster-detail-sub" id="cluster-detail-subtitle"></p>
+            </div>
+            <label class="check-pill">
+              <input type="checkbox" id="toggle-hide-mastered-in-cluster" />
+              <span>隐藏组内已熟词</span>
+            </label>
+          </div>
+          <div class="cluster-word-grid" id="cluster-words-container"></div>
+          <div class="empty-state hidden" id="cluster-empty">
+            <div class="empty-icon">🔗</div>
+            <h2 id="cluster-empty-title">暂无匹配的关联词组</h2>
+            <p>可以尝试切换筛选条件（如首字母、词库或最少词数）。</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Toast 提示（支持撤销误标熟） -->
+    <div class="toast hidden" id="toast">
+      <span id="toast-msg"></span>
+      <button class="toast-undo hidden" id="toast-undo">撤销</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
