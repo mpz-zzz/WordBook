@@ -1,44 +1,33 @@
 # -*- mode: python ; coding: utf-8 -*-
 
-
-a = Analysis(
+# Bundle the GUI and its managed assemblies together. Windows can mark a
+# downloaded ZIP's loose DLLs as Internet files, which .NET Framework rejects.
+app = Analysis(
     ['run_wordbook.py'],
     pathex=['src'],
-    binaries=[],
     datas=[('src/wordbook/ui', 'wordbook/ui')],
-    hiddenimports=[],
-    hookspath=[],
-    hooksconfig={},
-    runtime_hooks=[],
-    excludes=[],
-    noarchive=False,
-    optimize=0,
 )
-pyz = PYZ(a.pure)
+gui = EXE(
+    PYZ(app.pure),
+    app.scripts,
+    app.binaries,
+    app.datas,
+    [],
+    name='WordBook',
+    console=False,
+    upx=False,
+)
 
-exe = EXE(
-    pyz,
-    a.scripts,
+# Keep the console importer in one-directory mode so its existing relative
+# paths still resolve to raw_books and data beside the executables.
+builder = Analysis(['scripts/build_vocab_db.py'], pathex=['src'])
+cli = EXE(
+    PYZ(builder.pure),
+    builder.scripts,
     [],
     exclude_binaries=True,
-    name='WordBook',
-    debug=False,
-    bootloader_ignore_signals=False,
-    strip=False,
-    upx=True,
-    console=False,
-    disable_windowed_traceback=False,
-    argv_emulation=False,
-    target_arch=None,
-    codesign_identity=None,
-    entitlements_file=None,
+    name='BuildVocabulary',
+    console=True,
+    upx=False,
 )
-coll = COLLECT(
-    exe,
-    a.binaries,
-    a.datas,
-    strip=False,
-    upx=True,
-    upx_exclude=[],
-    name='WordBook',
-)
+bundle = COLLECT(gui, cli, builder.binaries, builder.datas, name='WordBook', upx=False)

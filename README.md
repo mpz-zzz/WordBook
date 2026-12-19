@@ -2,11 +2,13 @@
 
 WordBook 是一款 Windows 桌面背单词工具。可以按四级、六级或考研词库逐词学习，也可以把拼写相近的词放在一起比较。词库、收藏和学习进度都保存在本机。
 
-**[下载 Windows x64 版 · v1.0.0](https://github.com/mpz-zzz/WordBook/releases/download/v1.0.0/WordBook-v1.0.0-win-x64.zip)**　·　[所有发行版](https://github.com/mpz-zzz/WordBook/releases)
+**[下载 Windows x64 版 · v1.0.1](https://github.com/mpz-zzz/WordBook/releases/download/v1.0.1/WordBook-v1.0.1-win-x64.zip)**　·　[所有发行版](https://github.com/mpz-zzz/WordBook/releases)
 
 完整解压到可写文件夹，双击 `WordBook.exe` 即可体验 9 个示例词，无需安装 Python。请保留 `_internal` 和 `data` 文件夹。
 
-**导入词库**　压缩包内有 `BuildVocabulary.exe` 和 `使用说明.txt`。完整词书需自行准备。更新前请先退出软件并备份 `data/vocab.db`。
+**修复 v1.0.0 启动报错**　如果看到 `Failed to resolve Python.Runtime.Loader.Initialize`，请下载上方的 v1.0.1 并解压到新目录。新版将 .NET 界面组件封装在主程序中，无需更改 Windows 安全设置。
+
+**导入词库**　压缩包内有 `BuildVocabulary.exe` 和 `使用说明.txt`。完整词书需自行准备。如需沿用旧进度，先退出程序并备份旧版的 `data/vocab.db`，再将旧库复制到新目录，替换其中的示例库。
 
 **[从源码试用](#从源码试用)** · [卡片快捷键](#卡片快捷键) · [用 Python 导入词库](#在本地导入词库)
 
@@ -85,15 +87,17 @@ py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m pytest -q
 ~~~
 
-使用 PyInstaller 生成 Windows 便携版。以下命令适用于全新的打包目录，并在可执行文件旁生成一份空白进度的示例库。
+使用 PyInstaller 生成 Windows 便携版。请在全新的打包目录中执行以下命令。主程序内置界面和 Python.NET 组件，建库工具使用 `_internal` 目录中的运行库。
 
 ~~~powershell
 .\.venv\Scripts\python.exe -m PyInstaller WordBook.spec
-.\.venv\Scripts\python.exe scripts\build_vocab_db.py --demo --output dist\WordBook\data\vocab.db
+.\dist\WordBook\BuildVocabulary.exe --demo
 Copy-Item -LiteralPath .\LICENSE -Destination .\dist\WordBook\LICENSE
 ~~~
 
-使用便携版时，请保留整个 `dist\WordBook` 目录，包括 `WordBook.exe`、`_internal`、`data\vocab.db` 和 `LICENSE`。下一次构建可能会替换打包目录，请把日常使用的程序放到其他可写目录中。
+使用便携版时，请保留整个 `dist\WordBook` 目录，包括 `WordBook.exe`、`BuildVocabulary.exe`、`_internal`、`data\vocab.db` 和 `LICENSE`。下一次构建可能会替换打包目录，请把日常使用的程序放到其他可写目录中。
+
+发布前请从浏览器下载 ZIP，用 Windows 资源管理器解压到新目录。确认能看到单词卡片、切换到「关联学习」，并检查建库工具不会覆盖已有数据库。
 
 ## 数据与隐私
 
