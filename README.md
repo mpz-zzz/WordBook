@@ -2,17 +2,19 @@
 
 WordBook 是一款 Windows 桌面背单词工具。可以按四级、六级或考研词库逐词学习，也可以把拼写相近的词放在一起比较。词库、收藏和学习进度都保存在本机。
 
-**[下载 Windows x64 版 · v1.0.1](https://github.com/mpz-zzz/WordBook/releases/download/v1.0.1/WordBook-v1.0.1-win-x64.zip)**　·　[所有发行版](https://github.com/mpz-zzz/WordBook/releases)
+**[下载 Windows x64 版 · v1.1.0](https://github.com/mpz-zzz/WordBook/releases/download/v1.1.0/WordBook-v1.1.0-win-x64.zip)**　·　[所有发行版](https://github.com/mpz-zzz/WordBook/releases)
 
 完整解压到可写文件夹，双击 `WordBook.exe` 即可体验 9 个示例词，无需安装 Python。请保留 `_internal` 和 `data` 文件夹。
 
-**修复 v1.0.0 启动报错**　如果看到 `Failed to resolve Python.Runtime.Loader.Initialize`，请下载上方的 v1.0.1 并解压到新目录。新版将 .NET 界面组件封装在主程序中，无需更改 Windows 安全设置。
+**修复 v1.0.0 启动报错**　如果看到 `Failed to resolve Python.Runtime.Loader.Initialize`，请下载上方的新版 并解压到新目录。新版将 .NET 界面组件封装在主程序中，无需更改 Windows 安全设置。
 
 **导入词库**　压缩包内有 `BuildVocabulary.exe` 和 `使用说明.txt`。完整词书需自行准备。如需沿用旧进度，先退出程序并备份旧版的 `data/vocab.db`，再将旧库复制到新目录，替换其中的示例库。
 
 **[从源码试用](#从源码试用)** · [卡片快捷键](#卡片快捷键) · [用 Python 导入词库](#在本地导入词库)
 
 ## 单词卡片
+
+按方向键或 W、A、S、D 切换单词。误标熟或误收藏时，按 Ctrl + Z 撤销，按 Ctrl + Y 重做。
 
 先关掉「显示中文」，试着回忆词义，再按空格查看答案。卡片会根据词库内容展示音标、双语例句、常用短语和关联词。点击底部的关联词标签，可以接着学同一组词。
 
@@ -43,11 +45,18 @@ py -3.13 -m venv .venv
 
 | 操作 | 快捷键 |
 | --- | --- |
-| 上一个或下一个单词 | ← 或 A，→ 或 D |
+| 上一个单词 | ←、↑、A 或 W |
+| 下一个单词 | →、↓、D 或 S |
 | 隐藏中文时临时显示、收起释义 | 空格 |
-| 标熟并移出学习列表，4 秒内可撤销 | M |
+| 标熟并移出学习列表 | M |
+| 撤销上一次标熟、取消标熟、收藏或取消收藏 | Ctrl + Z |
+| 重新执行刚才撤销的操作 | Ctrl + Y |
 | 收藏或取消收藏 | F |
 | 朗读单词，效果取决于系统可用语音 | V |
+
+标熟后可在 4 秒内点击提示中的「撤销」。提示消失后仍可按 Ctrl + Z，连续按可依次撤销当前视图中最近的 50 次操作。按 Ctrl + Y 可以依次重做，翻页不影响重做。撤销后若再更改单词的标熟或收藏状态，之前的重做记录会清空。
+
+切换页面、词库、首字母、关联筛选或排序，以及关闭软件时会清空撤销和重做记录。搜索框内的 Ctrl + Z 和 Ctrl + Y 只作用于文字编辑。
 
 在“已标熟”中取消标熟，单词就会重新进入学习列表。
 

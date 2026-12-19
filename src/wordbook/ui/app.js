@@ -29,7 +29,7 @@ const state = {
   activeClusterId: null,
   activeClusterDetail: null,
   toastTimer: null,
-  lastMasteredUndo: null,
+  history: { undo: [], redo: [] },
 };
 
 function api() {
@@ -79,25 +79,17 @@ function speakWord(headWord) {
   window.speechSynthesis.speak(utter);
 }
 
-function showToast(message, undoAction = null) {
+function showToast(message, canUndo = false) {
   const toast = document.getElementById("toast");
   const msgEl = document.getElementById("toast-msg");
   const undoBtn = document.getElementById("toast-undo");
 
   msgEl.textContent = message;
-  state.lastMasteredUndo = undoAction;
-
-  if (undoAction) {
-    undoBtn.classList.remove("hidden");
-  } else {
-    undoBtn.classList.add("hidden");
-  }
-
+  undoBtn.classList.toggle("hidden", !canUndo);
   toast.classList.remove("hidden");
   if (state.toastTimer) clearTimeout(state.toastTimer);
   state.toastTimer = setTimeout(() => {
     toast.classList.add("hidden");
-    state.lastMasteredUndo = null;
   }, 4000);
 }
 
@@ -440,13 +432,13 @@ function renderClusterDetail() {
     const favBtn = document.createElement("button");
     favBtn.className = `mini-btn ${word.is_favorite ? "active-fav" : ""}`;
     favBtn.textContent = word.is_favorite ? "★ 已收藏" : "☆ 收藏";
-    favBtn.addEventListener("click", () => toggleWordFavorite(word, "relations"));
+    favBtn.addEventListener("click", () => queueChange("favorite", word));
     footEl.appendChild(favBtn);
 
     const masterBtn = document.createElement("button");
     masterBtn.className = `mini-btn ${word.is_mastered ? "active-master" : ""}`;
     masterBtn.textContent = word.is_mastered ? "取消标熟" : "✓ 标熟";
-    masterBtn.addEventListener("click", () => toggleWordMastered(word, "relations"));
+    masterBtn.addEventListener("click", () => queueChange("mastered", word));
     footEl.appendChild(masterBtn);
 
     frag.appendChild(card);
@@ -503,7 +495,7 @@ function buildWordRowElement(word, context) {
   const favBtn = document.createElement("button");
   favBtn.className = `mini-btn ${word.is_favorite ? "active-fav" : ""}`;
   favBtn.textContent = word.is_favorite ? "★ 已收藏" : "☆ 收藏";
-  favBtn.addEventListener("click", () => toggleWordFavorite(word, context));
+  favBtn.addEventListener("click", () => queueChange("favorite", word));
   actionsEl.appendChild(favBtn);
 
   const masterBtn = document.createElement("button");
@@ -513,7 +505,7 @@ function buildWordRowElement(word, context) {
   } else {
     masterBtn.textContent = "✓ 标熟";
   }
-  masterBtn.addEventListener("click", () => toggleWordMastered(word, context));
+  masterBtn.addEventListener("click", () => queueChange("mastered", word));
   actionsEl.appendChild(masterBtn);
 
   return row;
@@ -589,73 +581,94 @@ function stepCard(delta) {
   renderStudyCard();
 }
 
-async function markCurrentMastered() {
-  if (!state.studyWords.length) return;
-  const word = state.studyWords[state.studyIndex];
-  const prevIndex = state.studyIndex;
-  const res = await api().set_mastered(word.id, true, state.activeBook);
-  updateStatsUI(res.stats);
+// Serialize writes so a quick Ctrl+Z or Ctrl+Y waits for the preceding change to finish.
+let pendingChange = Promise.resolve();
 
-  state.studyWords.splice(prevIndex, 1);
-  if (state.studyIndex >= state.studyWords.length) {
-    state.studyIndex = Math.max(0, state.studyWords.length - 1);
-  }
-  state.tempRevealCard = false;
-  renderStudyView();
-
-  showToast(`已将「${word.head_word}」标熟并移出背词列表`, async () => {
-    const undoRes = await api().set_mastered(word.id, false, state.activeBook);
-    updateStatsUI(undoRes.stats);
-    await loadStudyWords(true);
-  });
+function resetHistory() {
+  state.history = { undo: [], redo: [] };
+  document.getElementById("toast").classList.add("hidden");
 }
 
-async function toggleCurrentFavorite() {
-  if (!state.studyWords.length) return;
-  const word = state.studyWords[state.studyIndex];
-  const nextVal = !word.is_favorite;
-  const res = await api().set_favorite(word.id, nextVal, state.activeBook);
-  word.is_favorite = nextVal;
-  updateStatsUI(res.stats);
-  renderStudyCard();
-}
-
-async function toggleWordFavorite(word, context) {
-  const nextVal = !word.is_favorite;
-  const res = await api().set_favorite(word.id, nextVal, state.activeBook);
-  word.is_favorite = nextVal;
-  updateStatsUI(res.stats);
-  if (context === "study") {
-    renderStudyList();
-  } else if (context === "relations") {
-    renderClusterDetail();
-  } else {
-    await loadManageWords();
-  }
-}
-
-async function toggleWordMastered(word, context) {
-  const nextVal = !word.is_mastered;
-  const res = await api().set_mastered(word.id, nextVal, state.activeBook);
-  word.is_mastered = nextVal;
-  updateStatsUI(res.stats);
-
-  if (context === "study" && nextVal) {
-    state.studyWords = state.studyWords.filter((w) => w.id !== word.id);
-    renderStudyList();
-    showToast(`已标熟「${word.head_word}」`);
-  } else if (context === "relations") {
-    await loadClusters();
-    showToast(nextVal ? `已标熟「${word.head_word}」` : `已取消「${word.head_word}」的标熟状态`);
-  } else {
-    await loadManageWords();
-    if (!nextVal) {
-      showToast(`已取消「${word.head_word}」的标熟状态，已恢复到背单词列表`);
+function queueChange(kind, word) {
+  const history = state.history;
+  pendingChange = pendingChange.then(async () => {
+    if (history !== state.history) return;
+    const replay = kind === "undo" || kind === "redo";
+    const change = replay ? history[kind].at(-1) : {
+      word, kind,
+      previous: word[`is_${kind}`],
+      index: state.activeTab === "study" ? state.studyWords.indexOf(word) : -1,
+    };
+    if (!change) {
+      showToast(kind === "undo" ? "当前没有可撤销的操作" : "当前没有可重做的操作");
+      return;
     }
+    await applyChange(change, kind, history);
+  }).catch((error) => {
+    console.error(error);
+    showToast("操作失败，请重试");
+  });
+  return pendingChange;
+}
+
+async function applyChange(change, operation, history) {
+  const undo = operation === "undo";
+  const redo = operation === "redo";
+  const { word, kind, previous, index } = change;
+  if (!undo && state.activeTab === "study" && index < 0) return;
+  const value = undo ? previous : !previous;
+  const res = await api()[`set_${kind}`](word.id, value, state.activeBook);
+  if (history !== state.history) return;
+  word[`is_${kind}`] = value;
+  if (undo) {
+    history.undo.pop();
+    history.redo.push(change);
+  } else {
+    if (redo) history.redo.pop();
+    else history.redo.length = 0;
+    history.undo.push(change);
+    if (history.undo.length > 50) history.undo.shift();
   }
+  updateStatsUI(res.stats);
+
+  if (state.activeTab === "study") {
+    // Splice the same list so random order and the original card survive undo.
+    if (kind === "mastered") {
+      if (undo) state.studyWords.splice(index, 0, word);
+      else state.studyWords.splice(index, 1);
+    }
+    if (undo || redo) state.studyIndex = index;
+    state.studyIndex = Math.max(0, Math.min(state.studyIndex, state.studyWords.length - 1));
+    if (undo || redo || kind === "mastered") state.tempRevealCard = false;
+    renderStudyView();
+  } else if (state.activeTab === "relations") {
+    if (kind === "mastered") await loadClusters(false);
+    else await loadClusterDetail(state.activeClusterId);
+  } else {
+    await loadManageWords(false);
+  }
+
+  if (history !== state.history) return;
+  const label = kind === "mastered" ? "标熟" : "收藏";
+  const action = previous ? "取消" + label : label;
+  if (undo) showToast(`已撤销${action}「${word.head_word}」`);
+  else if (redo) showToast(`已重做${action}「${word.head_word}」`, true);
+  else if (kind === "mastered") showToast(`已${action}「${word.head_word}」`, true);
+  else document.getElementById("toast").classList.add("hidden");
+}
+
+function markCurrentMastered() {
+  const word = state.studyWords[state.studyIndex];
+  if (word) return queueChange("mastered", word);
+}
+
+function toggleCurrentFavorite() {
+  const word = state.studyWords[state.studyIndex];
+  if (word) return queueChange("favorite", word);
 }
 
 async function switchTab(tab) {
+  resetHistory();
   state.activeTab = tab;
   document.querySelectorAll(".nav-tab").forEach((el) => {
     el.classList.toggle("active", el.dataset.tab === tab);
@@ -687,6 +700,7 @@ async function switchTab(tab) {
 }
 
 async function switchBook(bookCode) {
+  resetHistory();
   state.activeBook = bookCode;
   document.querySelectorAll(".book-pill").forEach((el) => {
     el.classList.toggle("active", el.dataset.book === bookCode);
@@ -704,6 +718,7 @@ async function switchBook(bookCode) {
 }
 
 async function switchLetter(letter) {
+  resetHistory();
   state.activeLetter = letter;
   document.querySelectorAll(".alpha-pill").forEach((el) => {
     el.classList.toggle("active", el.dataset.letter === letter);
@@ -718,6 +733,7 @@ async function switchLetter(letter) {
 }
 
 async function switchRelationFilter(relFilter) {
+  resetHistory();
   state.activeRelationFilter = relFilter;
   document.querySelectorAll("[data-rel-filter]").forEach((el) => {
     el.classList.toggle("active", el.dataset.relFilter === relFilter);
@@ -756,6 +772,7 @@ function bindEvents() {
 
   document.querySelectorAll("[data-order]").forEach((btn) => {
     btn.addEventListener("click", async () => {
+      resetHistory();
       state.orderMode = btn.dataset.order;
       document.querySelectorAll("[data-order]").forEach((b) =>
         b.classList.toggle("active", b === btn)
@@ -886,23 +903,24 @@ function bindEvents() {
     searchDebounce = setTimeout(loadManageWords, 180);
   });
 
-  document.getElementById("toast-undo").addEventListener("click", async () => {
-    if (state.lastMasteredUndo) {
-      const fn = state.lastMasteredUndo;
-      state.lastMasteredUndo = null;
-      document.getElementById("toast").classList.add("hidden");
-      await fn();
-    }
-  });
+  document.getElementById("toast-undo").addEventListener("click", () => queueChange("undo"));
 
   document.addEventListener("keydown", (e) => {
-    if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+    if (e.defaultPrevented || e.isComposing || e.target.isContentEditable ||
+        e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+    const key = e.key.toLowerCase();
+    if (e.ctrlKey && !e.altKey && !e.shiftKey && !e.metaKey && (key === "z" || key === "y")) {
+      e.preventDefault();
+      if (!e.repeat) queueChange(key === "z" ? "undo" : "redo");
+      return;
+    }
+    if (e.ctrlKey || e.altKey || e.metaKey) return;
     if (state.activeTab !== "study" || state.studyMode !== "card") return;
 
-    if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") {
+    if (["arrowleft", "arrowup", "a", "w"].includes(key)) {
       e.preventDefault();
       stepCard(-1);
-    } else if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") {
+    } else if (["arrowright", "arrowdown", "d", "s"].includes(key)) {
       e.preventDefault();
       stepCard(1);
     } else if (e.key === " ") {
@@ -911,13 +929,13 @@ function bindEvents() {
         state.tempRevealCard = !state.tempRevealCard;
         renderStudyCard();
       }
-    } else if (e.key === "m" || e.key === "M") {
+    } else if (key === "m") {
       e.preventDefault();
       markCurrentMastered();
-    } else if (e.key === "f" || e.key === "F") {
+    } else if (key === "f") {
       e.preventDefault();
       toggleCurrentFavorite();
-    } else if (e.key === "v" || e.key === "V") {
+    } else if (key === "v") {
       e.preventDefault();
       const w = state.studyWords[state.studyIndex];
       if (w) speakWord(w.head_word);

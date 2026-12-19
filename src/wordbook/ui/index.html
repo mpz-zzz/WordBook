@@ -147,9 +147,9 @@
           <div class="card-relations hidden" id="card-relations"></div>
 
           <div class="card-actions">
-            <button class="btn btn-secondary" id="btn-prev" title="上一个 (← / A)">← 上一个</button>
+            <button class="btn btn-secondary" id="btn-prev" title="上一个 (← / ↑ / A / W)" aria-keyshortcuts="ArrowLeft ArrowUp A W">← 上一个</button>
             <button class="btn btn-master" id="btn-master" title="标熟后将不再显示在背单词界面 (M)">✓ 标熟并移出</button>
-            <button class="btn btn-primary" id="btn-next" title="下一个 (→ / D)">下一个 →</button>
+            <button class="btn btn-primary" id="btn-next" title="下一个 (→ / ↓ / D / S)" aria-keyshortcuts="ArrowRight ArrowDown D S">下一个 →</button>
           </div>
         </div>
 
@@ -163,9 +163,12 @@
         </div>
 
         <div class="shortcut-bar">
-          <span><kbd>←</kbd>/<kbd>→</kbd> 或 <kbd>A</kbd>/<kbd>D</kbd> 切换</span>
+          <span><kbd>← ↑ A W</kbd> 上一个</span>
+          <span><kbd>→ ↓ D S</kbd> 下一个</span>
           <span><kbd>Space</kbd> 显隐中文</span>
           <span><kbd>M</kbd> 标熟移出</span>
+          <span><kbd>Ctrl</kbd>+<kbd>Z</kbd> 撤销</span>
+          <span><kbd>Ctrl</kbd>+<kbd>Y</kbd> 重做</span>
           <span><kbd>F</kbd> 收藏</span>
           <span><kbd>V</kbd> 发音</span>
         </div>
@@ -230,7 +233,7 @@
     <!-- Toast 提示（支持撤销误标熟） -->
     <div class="toast hidden" id="toast">
       <span id="toast-msg"></span>
-      <button class="toast-undo hidden" id="toast-undo">撤销</button>
+      <button class="toast-undo hidden" id="toast-undo" aria-keyshortcuts="Control+Z">撤销 (Ctrl+Z)</button>
     </div>
   </div>
 
