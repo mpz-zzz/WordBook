@@ -1,6 +1,9 @@
 """Shared SQLite schema definitions for WordBook."""
 
 import sqlite3
+from contextlib import closing
+from datetime import datetime
+from pathlib import Path
 
 SCHEMA_SQL = """
 CREATE TABLE IF NOT EXISTS words (
@@ -39,6 +42,36 @@ CREATE TABLE IF NOT EXISTS word_progress (
 CREATE INDEX IF NOT EXISTS idx_progress_mastered ON word_progress(is_mastered);
 CREATE INDEX IF NOT EXISTS idx_progress_favorite ON word_progress(is_favorite);
 
+CREATE TABLE IF NOT EXISTS deferred_words (
+    word_id INTEGER NOT NULL UNIQUE REFERENCES words(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS study_queue (
+    book_code TEXT NOT NULL,
+    word_key TEXT NOT NULL,
+    position INTEGER NOT NULL,
+    PRIMARY KEY (book_code, word_key),
+    UNIQUE (book_code, position)
+);
+
+CREATE TABLE IF NOT EXISTS study_sessions (
+    book_code TEXT NOT NULL,
+    order_mode TEXT NOT NULL,
+    letter TEXT NOT NULL,
+    relation_filter TEXT NOT NULL,
+    study_mode TEXT NOT NULL,
+    word_key TEXT,
+    word_index INTEGER NOT NULL,
+    scroll_top INTEGER NOT NULL,
+    list_limit INTEGER NOT NULL,
+    PRIMARY KEY (book_code, order_mode, letter, relation_filter)
+);
+
+CREATE TABLE IF NOT EXISTS word_notes (
+    word_key TEXT PRIMARY KEY,
+    note TEXT NOT NULL CHECK(length(note) BETWEEN 1 AND 120)
+);
+
 CREATE TABLE IF NOT EXISTS settings (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -63,6 +96,11 @@ CREATE TABLE IF NOT EXISTS word_cluster_members (
 );
 
 CREATE INDEX IF NOT EXISTS idx_cluster_members_word ON word_cluster_members(word_id);
+
+CREATE VIEW IF NOT EXISTS study_members AS
+SELECT m.cluster_id, m.word_id, w.head_word
+FROM word_cluster_members m JOIN words w ON w.id = m.word_id
+WHERE NOT EXISTS (SELECT 1 FROM deferred_words d WHERE d.word_id = m.word_id);
 """
 
 DEFAULT_SETTINGS = {
@@ -74,6 +112,21 @@ DEFAULT_SETTINGS = {
 
 def init_schema(conn: sqlite3.Connection) -> None:
     """Create all tables and seed default settings if missing."""
+    # Only upgrade existing user databases after a verified SQLite snapshot.
+    tables = {row[0] for row in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+    needs_resume = not {"study_sessions", "study_queue"} <= tables
+    if "words" in tables and (needs_resume or not {"deferred_words", "word_notes"} <= tables):
+        filename = conn.execute("PRAGMA database_list").fetchone()[2]
+        if filename:
+            db = Path(filename)
+            folder = db.parent / "backups"
+            folder.mkdir(exist_ok=True)
+            upgrade = "resume" if needs_resume else ("defer" if "deferred_words" not in tables else "notes")
+            target = folder / f"{db.stem}-before-{upgrade}-{datetime.now():%Y%m%d-%H%M%S-%f}.db"
+            with closing(sqlite3.connect(target)) as backup:
+                conn.backup(backup)
+                if backup.execute("PRAGMA integrity_check").fetchone()[0] != "ok":
+                    raise sqlite3.DatabaseError("词库备份校验失败，未升级")
     conn.executescript(SCHEMA_SQL)
     for key, value in DEFAULT_SETTINGS.items():
         conn.execute(

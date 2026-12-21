@@ -3,112 +3,146 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WordBook · 四六级 / 考研背单词</title>
+  <title>WordBook · 背单词</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="app-shell">
-    <!-- 顶部主导航栏 -->
     <header class="topbar">
-      <div class="brand">
-        <span class="brand-icon">W</span>
-        <div>
-          <div class="brand-title">WordBook</div>
-          <div class="brand-sub">四六级 · 考研离线词库</div>
-        </div>
-      </div>
-
+      <div class="brand"><span class="brand-icon">W</span><span class="brand-title">WordBook</span></div>
       <nav class="nav-tabs" aria-label="主功能导航">
         <button class="nav-tab active" data-tab="study">背单词 <span class="badge" id="badge-study">0</span></button>
         <button class="nav-tab" data-tab="relations">关联学习</button>
-        <button class="nav-tab" data-tab="favorite">已收藏 <span class="badge" id="badge-favorite">0</span></button>
-        <button class="nav-tab" data-tab="mastered">已标熟 <span class="badge" id="badge-mastered">0</span></button>
-        <button class="nav-tab" data-tab="all">词库检索</button>
+        <div class="menu-host">
+          <button class="nav-tab dropdown" id="library-button" aria-controls="library-menu" aria-expanded="false">我的词库</button>
+          <div id="library-menu" class="menu hidden">
+            <button class="nav-tab" data-tab="favorite">已收藏 <span class="badge" id="badge-favorite">0</span></button>
+            <button class="nav-tab" data-tab="mastered">已标熟 <span class="badge" id="badge-mastered">0</span></button>
+            <button class="nav-tab" data-tab="deferred">暂不背 <span class="badge" id="badge-deferred">0</span></button>
+            <button class="nav-tab" data-tab="all">词库检索</button>
+          </div>
+        </div>
       </nav>
-
-      <div class="global-toggles">
-        <label class="switch-pill" title="控制背单词与列表界面的中文释义显示">
-          <input type="checkbox" id="toggle-chinese" checked />
-          <span class="switch-slider"></span>
-          <span class="switch-label">显示中文</span>
-        </label>
-
-        <label class="switch-pill" title="开机登录 Windows 时自动打开 WordBook">
-          <input type="checkbox" id="toggle-autostart" />
-          <span class="switch-slider"></span>
-          <span class="switch-label">开机自启</span>
-        </label>
+      <div class="header-tools">
+        <div id="lookup" class="search-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>
+          <input type="search" id="lookup-input" placeholder="中英文查词" aria-label="中文反查、英文查词和拼写建议" autocomplete="off"
+                 aria-controls="lookup-panel" aria-keyshortcuts="Control+F" spellcheck="false" maxlength="100" />
+          <kbd>Ctrl F</kbd>
+          <section id="lookup-panel" class="menu hidden" aria-label="查词结果">
+            <div class="lookup-head">
+              <button id="lookup-back" class="text-btn hidden">← 返回候选</button>
+              <span id="lookup-source">查词典</span>
+              <button id="lookup-close" aria-label="关闭查词" title="关闭 (Esc)">×</button>
+            </div>
+            <div id="lookup-body" aria-live="polite"></div>
+            <div class="lookup-footer">
+              <span>Esc 返回背词</span>
+              <button class="text-btn" id="lookup-oxford" title="用默认浏览器在牛津学习词典官网查询此词" disabled>牛津词典 ↗</button>
+            </div>
+          </section>
+        </div>
+        <div id="manage-controls" class="search-box hidden">
+          <input type="search" id="search-input" placeholder="搜索单词或中文释义" />
+        </div>
+        <div id="link-controls" class="search-box hidden">
+          <input type="search" id="link-filter" placeholder="搜索我的关联或说明" aria-label="搜索我的关联或说明" />
+        </div>
+        <div id="relation-controls" class="search-box hidden">
+          <input type="search" id="relation-search-input" placeholder="搜索词组或词义" />
+        </div>
+        <div class="menu-host">
+          <button class="tool dropdown" id="book-button" aria-controls="book-pills" aria-expanded="false">全部词库</button>
+          <div class="menu hidden" id="book-pills" role="group" aria-label="词库范围，可多选">
+            <div class="book-hint">可多选，再次点击取消</div>
+            <button class="book-pill active" data-book="ALL">全部词库</button>
+            <button class="book-pill" data-book="CET4">四级 CET-4</button>
+            <button class="book-pill" data-book="CET6">六级 CET-6</button>
+            <button class="book-pill" data-book="KaoYan">考研</button>
+            <button class="book-pill" data-book="IELTS">雅思 IELTS</button>
+            <button class="book-pill" data-book="TOEFL">托福 TOEFL</button>
+            <button class="book-pill" data-book="GRE">GRE</button>
+          </div>
+        </div>
+        <div class="menu-host">
+          <button class="tool" id="filter-button" aria-controls="filter-panel" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M6 12h12M10 18h4"/></svg>
+            <span>筛选与排序</span>
+          </button>
+          <section class="menu hidden" id="filter-panel" aria-label="筛选与排序">
+            <div class="menu-line"><strong id="filter-title">学习方式</strong><button class="text-btn" id="reset-filter">重置筛选</button></div>
+            <div id="study-controls">
+              <div class="menu-line">
+                <span>排列</span>
+                <div class="segmented">
+                  <button class="seg-btn" data-order="seq">顺序</button>
+                  <button class="seg-btn" data-order="random">乱序</button>
+                </div>
+                <button class="text-btn" id="reshuffle" title="仅重新排列当前词库，保留收藏和标熟记录">重新洗牌</button>
+              </div>
+              <div class="menu-line">
+                <span>浏览</span>
+                <div class="segmented">
+                  <button class="seg-btn" data-mode="card">卡片</button>
+                  <button class="seg-btn" data-mode="list">速览</button>
+                </div>
+              </div>
+            </div>
+            <div id="relation-options" class="hidden">
+              <div class="segmented">
+                <button class="seg-btn active" data-rel-type="root">同根词族</button>
+                <button class="seg-btn" data-rel-type="syno">同近义词</button>
+                <button class="seg-btn" data-rel-type="confusable">形近易混</button>
+              </div>
+              <div class="menu-line">
+                <div class="segmented">
+                  <button class="seg-btn active" data-min-count="3">≥3 词</button>
+                  <button class="seg-btn" data-min-count="2">≥2 词</button>
+                </div>
+                <label class="check-pill"><input type="checkbox" id="toggle-hide-completed" />隐藏已学完组</label>
+              </div>
+            </div>
+            <div class="alpha-group">
+              <span>首字母（可多选）</span>
+              <div class="alpha-pills" id="alpha-pills" role="group" aria-label="首字母，可多选"></div>
+            </div>
+            <div id="relation-filter-group">
+              <span>关联筛选</span>
+              <div class="segmented" id="relation-filter-pills">
+                <button class="seg-btn active" data-rel-filter="ALL">全部</button>
+                <button class="seg-btn" data-rel-filter="confusable">形近词</button>
+                <button class="seg-btn" data-rel-filter="syno">近义词</button>
+                <button class="seg-btn" data-rel-filter="root">同根词</button>
+              </div>
+            </div>
+            <button class="btn btn-primary" id="done-filter">完成</button>
+          </section>
+        </div>
+        <div class="menu-host">
+          <button class="tool" id="settings-button" title="设置" aria-label="设置" aria-controls="settings-menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4l.6 2.5 2.8 1.6 2.4-.7 2 3.4-1.9 1.9v3l1.9 1.9-2 3.4-2.4-.7-2.8 1.6L14 22h-4l-.6-2.1-2.8-1.6-2.4.7-2-3.4 1.9-1.9v-3L2.2 8.8l2-3.4 2.4.7 2.8-1.6Z"/><circle cx="12" cy="12" r="3.5"/></svg>
+          </button>
+          <section class="menu hidden" id="settings-menu" aria-label="设置">
+            <strong>学习偏好</strong>
+            <label class="switch-pill">启动时继续上次学习<input type="checkbox" id="toggle-resume" checked/><span class="switch-slider"></span></label>
+            <label class="switch-pill">显示中文<input type="checkbox" id="toggle-chinese" checked/><span class="switch-slider"></span></label>
+            <label class="switch-pill">自动发音<input type="checkbox" id="toggle-auto-speak"/><span class="switch-slider"></span></label>
+            <label class="switch-pill">底部快捷键提示<input type="checkbox" id="toggle-hints" checked/><span class="switch-slider"></span></label>
+            <label class="switch-pill">开机自启<input type="checkbox" id="toggle-autostart"/><span class="switch-slider"></span></label>
+          </section>
+        </div>
       </div>
     </header>
-
-    <!-- 词书选择与统计条 -->
-    <section class="toolbar">
-      <div class="book-pills" id="book-pills">
-        <button class="book-pill active" data-book="ALL">全部词库</button>
-        <button class="book-pill" data-book="CET4">四级 CET-4</button>
-        <button class="book-pill" data-book="CET6">六级 CET-6</button>
-        <button class="book-pill" data-book="KaoYan">考研</button>
-      </div>
-
-      <div class="toolbar-right" id="study-controls">
-        <span class="progress-summary" id="progress-summary">待背 0 · 已熟 0 / 总计 0</span>
-        <div class="segmented">
-          <button class="seg-btn active" data-order="seq" title="按词书顺序浏览">顺序</button>
-          <button class="seg-btn" data-order="random" title="随机打乱顺序">乱序</button>
-        </div>
-        <div class="segmented">
-          <button class="seg-btn active" data-mode="card" title="单卡快速记忆模式">卡片</button>
-          <button class="seg-btn" data-mode="list" title="列表速览模式">速览</button>
-        </div>
-      </div>
-
-      <div class="toolbar-right hidden" id="manage-controls">
-        <div class="search-box">
-          <input type="search" id="search-input" placeholder="搜索英文单词或中文释义..." />
-        </div>
-      </div>
-
-      <div class="toolbar-right hidden" id="relation-controls">
-        <div class="segmented">
-          <button class="seg-btn active" data-rel-type="root" title="同词根派生词族放在一起学">同根词族</button>
-          <button class="seg-btn" data-rel-type="syno" title="同近义词放在一起对比辨析">同近义词</button>
-          <button class="seg-btn" data-rel-type="confusable" title="拼写相近易混淆单词放一起对比记忆">形近易混</button>
-        </div>
-        <div class="segmented">
-          <button class="seg-btn active" data-min-count="3" title="只看 3 个及以上关联词的词组">≥3 词</button>
-          <button class="seg-btn" data-min-count="2" title="包含 2 词及以上的所有关联词组">≥2 词</button>
-        </div>
-        <label class="check-pill" title="隐藏组内所有词都已标熟的词组">
-          <input type="checkbox" id="toggle-hide-completed" />
-          <span>隐藏已学完组</span>
-        </label>
-        <div class="search-box">
-          <input type="search" id="relation-search-input" placeholder="搜索关联词组或词义..." />
-        </div>
-      </div>
-    </section>
-
-    <!-- 首字母与关联特征筛选条 -->
-    <section class="alpha-bar" aria-label="按首字母与特征筛选">
-      <div class="alpha-group">
-        <span class="alpha-label">首字母</span>
-        <div class="alpha-pills" id="alpha-pills"></div>
-      </div>
-      <div class="rel-filter-group" id="relation-filter-group">
-        <span class="alpha-label">筛选</span>
-        <div class="segmented" id="relation-filter-pills">
-          <button class="seg-btn active" data-rel-filter="ALL">全部</button>
-          <button class="seg-btn" data-rel-filter="confusable" title="筛选存在形近易混词的单词">形近词</button>
-          <button class="seg-btn" data-rel-filter="syno" title="筛选存在同近义词的单词">近义词</button>
-          <button class="seg-btn" data-rel-filter="root" title="筛选存在同根派生词的单词">同根词</button>
-        </div>
-      </div>
-    </section>
+    <div id="filter-chips" class="hidden"></div>
 
     <!-- 主内容区 -->
     <main class="main-content">
       <!-- 1. 背单词 · 卡片模式 -->
       <section id="view-study-card" class="study-card-wrap">
+        <div class="study-overview">
+          <span id="study-summary"></span>
+          <span class="progress-summary" id="progress-summary"></span>
+        </div>
         <div class="word-card" id="word-card">
           <div class="card-top">
             <div class="card-meta">
@@ -116,6 +150,16 @@
               <div class="book-tags" id="card-books"></div>
             </div>
             <div class="card-quick-actions">
+              <label class="switch-pill" title="显示或隐藏中文释义">
+                <input type="checkbox" id="card-chinese" checked />
+                <span class="switch-slider"></span>
+                <span class="switch-label">显示中文</span>
+              </label>
+              <label class="switch-pill" title="开启后朗读当前单词，切换卡片时自动朗读新词">
+                <input type="checkbox" id="card-auto-speak" />
+                <span class="switch-slider"></span>
+                <span class="switch-label">自动发音</span>
+              </label>
               <button class="icon-btn" id="btn-speak" title="朗读发音 (V)">🔊 发音</button>
               <button class="icon-btn" id="btn-favorite" title="收藏 / 取消收藏 (F)">☆ 收藏</button>
             </div>
@@ -126,6 +170,7 @@
             <div class="phonetics" id="card-phonetics"></div>
           </div>
 
+          <div id="card-note"></div>
           <!-- 中文释义与例句区域 -->
           <div class="meaning-panel" id="meaning-panel">
             <div class="meaning-mask" id="meaning-mask">
@@ -144,12 +189,18 @@
             </div>
           </div>
 
-          <div class="card-relations hidden" id="card-relations"></div>
+          <div class="card-relations">
+            <button id="note-new" class="rel-chip" aria-keyshortcuts="N">＋ 笔记 (N)</button>
+            <button id="link-new" class="rel-chip" aria-keyshortcuts="L">＋ 关联 (L)</button>
+            <button id="link-current" class="rel-chip hidden"></button>
+            <div id="card-relations" class="hidden"></div>
+          </div>
 
           <div class="card-actions">
-            <button class="btn btn-secondary" id="btn-prev" title="上一个 (← / ↑ / A / W)" aria-keyshortcuts="ArrowLeft ArrowUp A W">← 上一个</button>
+            <button class="btn btn-secondary" id="btn-prev" title="上一个 (Shift + Option / Alt)" aria-keyshortcuts="Shift+Alt">← 上一个</button>
+            <button class="btn btn-secondary" id="btn-defer" title="在所有词库暂停学习，可从「我的词库 → 暂不背」移回 (P)" aria-keyshortcuts="P">暂不背</button>
             <button class="btn btn-master" id="btn-master" title="标熟后将不再显示在背单词界面 (M)">✓ 标熟并移出</button>
-            <button class="btn btn-primary" id="btn-next" title="下一个 (→ / ↓ / D / S)" aria-keyshortcuts="ArrowRight ArrowDown D S">下一个 →</button>
+            <button class="btn btn-primary" id="btn-next" title="下一个 (Option / Alt)" aria-keyshortcuts="Alt">下一个 →</button>
           </div>
         </div>
 
@@ -158,14 +209,16 @@
           <h2 id="study-empty-title">当前词库已全部标熟！</h2>
           <p id="study-empty-desc">你可以切换到其他词库继续背诵，或在「已标熟」页面中管理与恢复单词。</p>
           <div class="empty-actions">
+            <button class="btn btn-secondary hidden" id="btn-go-deferred">查看暂不背</button>
             <button class="btn btn-secondary" id="btn-go-mastered">查看已标熟单词</button>
           </div>
         </div>
 
         <div class="shortcut-bar">
-          <span><kbd>← ↑ A W</kbd> 上一个</span>
-          <span><kbd>→ ↓ D S</kbd> 下一个</span>
+          <span title="Windows 键盘按 Shift + Alt"><kbd>Shift+Option</kbd> 上一个</span>
+          <span title="Windows 键盘按 Alt"><kbd>Option</kbd> 下一个</span>
           <span><kbd>Space</kbd> 显隐中文</span>
+          <span><kbd>P</kbd> 暂不背</span>
           <span><kbd>M</kbd> 标熟移出</span>
           <span><kbd>Ctrl</kbd>+<kbd>Z</kbd> 撤销</span>
           <span><kbd>Ctrl</kbd>+<kbd>Y</kbd> 重做</span>
@@ -176,6 +229,7 @@
 
       <!-- 2. 背单词 · 速览列表模式 -->
       <section id="view-study-list" class="list-wrap hidden">
+        <div class="empty-state hidden" id="list-empty">当前范围暂无待背单词。</div>
         <div class="word-list" id="study-list-container"></div>
         <div class="list-footer">
           <button class="btn btn-secondary hidden" id="btn-load-more-study">加载更多</button>
@@ -198,6 +252,11 @@
       <!-- 4. 关联词组学习视图 -->
       <section id="view-relations" class="relations-wrap hidden">
         <aside class="cluster-list-pane">
+          <div class="segmented link-tabs">
+            <button id="link-auto" class="seg-btn active" aria-pressed="true">自动分组</button>
+            <button id="link-mine" class="seg-btn" aria-pressed="false">我的关联</button>
+          </div>
+          <div id="link-list" class="cluster-list"></div>
           <div class="cluster-pane-head" id="cluster-summary">共 0 组关联词</div>
           <div class="cluster-list" id="cluster-list"></div>
           <div class="cluster-pane-foot hidden" id="cluster-pane-foot">
@@ -205,6 +264,7 @@
           </div>
         </aside>
 
+        <section id="link-detail" class="cluster-detail-pane"></section>
         <div class="cluster-detail-pane" id="cluster-detail-pane">
           <div class="cluster-detail-header hidden" id="cluster-detail-header">
             <div>
@@ -215,10 +275,16 @@
               </div>
               <p class="cluster-detail-sub" id="cluster-detail-subtitle"></p>
             </div>
-            <label class="check-pill">
-              <input type="checkbox" id="toggle-hide-mastered-in-cluster" />
-              <span>隐藏组内已熟词</span>
-            </label>
+            <div class="cluster-display-options">
+              <label class="check-pill" title="只在右侧显示选中词库内的单词，隐藏灰色标签的拓展词">
+                <input type="checkbox" id="toggle-cluster-books" />
+                <span>仅显示所选词库内的单词</span>
+              </label>
+              <label class="check-pill">
+                <input type="checkbox" id="toggle-hide-mastered-in-cluster" />
+                <span>隐藏组内已熟词</span>
+              </label>
+            </div>
           </div>
           <div class="cluster-word-grid" id="cluster-words-container"></div>
           <div class="empty-state hidden" id="cluster-empty">
@@ -237,6 +303,37 @@
     </div>
   </div>
 
+  <dialog id="note-dialog" aria-labelledby="note-word">
+    <label for="note-text">我的短笔记</label>
+    <h2 id="note-word"></h2>
+    <textarea id="note-text" rows="3" maxlength="120" placeholder="写下你的联想、辨析或记忆方法…"></textarea>
+    <div class="note-hint"><small>Ctrl + Enter 保存 · 留空保存可清除</small><small id="note-count"></small></div>
+    <p id="note-error" role="alert"></p>
+    <div class="link-actions">
+      <button class="btn btn-secondary btn-sm" id="note-cancel">取消</button>
+      <button class="btn btn-primary btn-sm" id="note-save">保存笔记</button>
+    </div>
+  </dialog>
+  <dialog id="link-dialog" aria-labelledby="link-title">
+    <h2 id="link-title">添加关联</h2>
+    <div class="link-pair"><strong id="link-from"></strong><span></span><strong id="link-to"></strong></div>
+    <div id="link-picker">
+      <label for="link-search">查找要关联的单词</label>
+      <input type="search" id="link-search" maxlength="100" autocomplete="off" placeholder="输入英文、中文或大致拼写" />
+      <div id="link-results"></div>
+    </div>
+    <label for="link-note">关联说明（选填）</label>
+    <textarea id="link-note" rows="3" maxlength="500" placeholder="例如，beside 在旁边，behind 在后面，都是方位介词。"></textarea>
+    <p id="link-status" role="status"></p>
+    <div class="link-actions">
+      <button class="text-btn hidden" id="link-remove">解除关联</button>
+      <button class="btn btn-secondary btn-sm" id="link-cancel">取消</button>
+      <button class="btn btn-primary btn-sm" id="link-save">保存关联</button>
+    </div>
+  </dialog>
+  <script src="notes.js"></script>
+  <script src="links.js"></script>
+  <script src="dictionary.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

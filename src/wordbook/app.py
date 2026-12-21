@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import ctypes
 import sys
+import sqlite3
+from threading import Event, Thread
 from pathlib import Path
 
 import webview
@@ -59,18 +61,45 @@ def main() -> None:
         )
         sys.exit(1)
 
-    db = VocabDB(db_path)
+    try:
+        db = VocabDB(db_path)
+    except (OSError, sqlite3.Error) as exc:
+        _show_error_dialog("WordBook 无法打开词库", f"请检查目录写入权限和磁盘空间。\n{exc}")
+        return
     autostart = AutoStartManager()
     api = WordBookAPI(db=db, autostart=autostart, launch_target=launch_target)
 
-    webview.create_window(
-        title="WordBook · 四六级 / 考研背单词",
+    window = webview.create_window(
+        title="WordBook · 背单词",
         url=index_html.as_uri(),
         js_api=api,
         width=1120,
         height=760,
         min_size=(880, 620),
     )
+    # FormClosing runs on the UI thread. Let the bridge drain pending edits before closing.
+    closing = False
+    flushed = Event()
+
+    def finish_close():
+        try:
+            window.evaluate_js("window.flushStudy ? window.flushStudy() : Promise.resolve(true)",
+                               lambda _: flushed.set())
+            flushed.wait(4)
+        finally:
+            flushed.set()
+            window.destroy()
+
+    def on_closing():
+        nonlocal closing
+        if flushed.is_set() or not window.events.loaded.is_set():
+            return True
+        if not closing:
+            closing = True
+            Thread(target=finish_close, daemon=True).start()
+        return False
+
+    window.events.closing += on_closing
     webview.start(debug=False)
 
 

@@ -64,7 +64,7 @@ def test_study_words_excludes_mastered_and_restores_on_unmaster(tmp_path: Path):
     assert [w["head_word"] for w in db.get_study_words("KaoYan")] == []
 
     stats = db.get_stats("ALL")
-    assert stats == {"total": 3, "remaining": 2, "mastered": 1, "favorite": 0}
+    assert stats == {"total": 3, "remaining": 2, "mastered": 1, "favorite": 0, "deferred": 0}
 
     db.set_mastered(abandon_id, False)
     restored = db.get_study_words(book_code="CET4", order_mode="seq")

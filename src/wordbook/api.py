@@ -2,11 +2,15 @@
 
 from __future__ import annotations
 
+import webbrowser
 from pathlib import Path
+from urllib.parse import urlencode
 from typing import Any
 
 from wordbook.autostart import AutoStartManager
-from wordbook.db import VocabDB
+from wordbook.db import VALID_BOOKS, VocabDB
+from wordbook.links import PersonalLinks
+from wordbook.dictionary import lookup, normalize_query
 
 
 class WordBookAPI:
@@ -21,6 +25,30 @@ class WordBookAPI:
         self._db = db
         self._autostart = autostart
         self._launch_target = launch_target
+        self._links = PersonalLinks(db.db_path)
+
+    def get_personal_groups(self):
+        return self._links.groups()
+
+    def save_link(self, word: str, other: str, note: str):
+        return self._links.save(word, other, note)
+
+    def remove_link(self, word: str, other: str):
+        return self._links.remove(word, other)
+
+    def save_word_note(self, word: str, note: str) -> str:
+        return self._db.save_word_note(word, note)
+
+    def lookup(self, text: str) -> dict[str, Any]:
+        return lookup(self._db.db_path, text)
+
+    def open_oxford(self, text: str) -> bool:
+        """Open the official site in the default browser only on explicit request."""
+        query = normalize_query(text)
+        if not query:
+            return False
+        url = "https://www.oxfordlearnersdictionaries.com/search/english/?" + urlencode({"q": query})
+        return webbrowser.open(url)
 
     def get_bootstrap_state(self) -> dict[str, Any]:
         """Return initial settings, stats, and auto-start state."""
@@ -29,12 +57,8 @@ class WordBookAPI:
         return {
             "settings": settings,
             "stats": self._db.get_stats(active_book),
-            "book_stats": {
-                "ALL": self._db.get_stats("ALL"),
-                "CET4": self._db.get_stats("CET4"),
-                "CET6": self._db.get_stats("CET6"),
-                "KaoYan": self._db.get_stats("KaoYan"),
-            },
+            "word_notes": self._db.word_notes(),
+            "book_stats": {code: self._db.get_stats(code) for code in VALID_BOOKS},
             "autostart_enabled": self._autostart.is_enabled(),
         }
 
@@ -56,6 +80,13 @@ class WordBookAPI:
             letter=letter,
             relation_filter=relation_filter,
         )
+
+    def open_study(self, book, order=None, letter=None, relation_filter=None,
+                   shuffle=False, resume=True):
+        return self._db.open_study(book, order, letter, relation_filter, shuffle, resume)
+
+    def save_study(self, book, order, letter, relation_filter, mode, word, index, scroll, limit):
+        self._db.save_study(book, order, letter, relation_filter, mode, word, index, scroll, limit)
 
     def list_words(
         self,
@@ -80,6 +111,17 @@ class WordBookAPI:
             letter=letter,
             relation_filter=relation_filter,
         )
+
+    def set_deferred(
+        self, word_id: int, deferred: bool, book_code: str = "ALL"
+    ) -> dict[str, Any]:
+        """Move a word into or out of the deferred list."""
+        result = self._db.set_deferred(int(word_id), bool(deferred))
+        return {
+            "result": result,
+            "stats": self._db.get_stats(book_code),
+            "all_stats": self._db.get_stats("ALL"),
+        }
 
     def set_mastered(
         self, word_id: int, mastered: bool, book_code: str = "ALL"

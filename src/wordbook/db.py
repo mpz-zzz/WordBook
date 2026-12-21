@@ -3,17 +3,68 @@
 from __future__ import annotations
 
 import json
+import random
 import sqlite3
 from datetime import datetime, timezone
 from pathlib import Path
+from string import ascii_uppercase
 from typing import Any
 
 from wordbook.schema import init_schema
 
-VALID_BOOKS = ("ALL", "CET4", "CET6", "KaoYan")
-VALID_SCOPES = ("study", "favorite", "mastered", "all")
+VALID_BOOKS = ("ALL", "CET4", "CET6", "KaoYan", "IELTS", "TOEFL", "GRE")
+VALID_SCOPES = ("study", "favorite", "mastered", "deferred", "all")
 VALID_CLUSTER_TYPES = ("root", "syno", "confusable")
 VALID_RELATION_FILTERS = ("ALL", "root", "syno", "confusable")
+
+
+# Rebuild the preview only for groups whose membership changed.
+_CLUSTER_FIELDS = """
+    c.id, c.cluster_type,
+    COALESCE(MAX(CASE WHEN m.head_word = c.title THEN c.title END), MIN(m.head_word)) AS visible_title,
+    CASE WHEN COUNT(*) = c.word_count THEN c.subtitle
+         ELSE GROUP_CONCAT(m.head_word, ' · ') END AS visible_subtitle,
+    COUNT(*) AS word_count,
+    SUM(CASE WHEN COALESCE(p.is_mastered, 0) = 0 THEN 1 ELSE 0 END) AS remaining_count,
+    SUM(CASE WHEN COALESCE(p.is_mastered, 0) = 1 THEN 1 ELSE 0 END) AS mastered_count
+"""
+
+
+def _selection(value: str, choices: tuple[str, ...]) -> str:
+    """Keep legacy single keys and use one stable key per combination."""
+    if value == "ALL":
+        return value
+    selected = set(value.split(","))
+    if not selected.issubset(choices):
+        raise ValueError(f"Invalid selection: {value}")
+    return ",".join(item for item in choices if item in selected)
+
+
+def _books(value: str) -> str:
+    return _selection(value, VALID_BOOKS[1:])
+
+
+def _letters(value: str) -> str:
+    return _selection((value or "ALL").strip().upper(), tuple(ascii_uppercase))
+
+
+def _in_selection(value: str, params: list[Any]) -> str:
+    items = value.split(",")
+    params.extend(items)
+    return "IN (" + ",".join("?" for _ in items) + ")"
+
+
+def _word_range(book: str, letter: str, params: list[Any]) -> list[str]:
+    # EXISTS avoids duplicating a word and keeps all its original book tags.
+    conditions = []
+    if book != "ALL":
+        conditions.append(
+            "EXISTS (SELECT 1 FROM word_books b WHERE b.word_id = w.id "
+            f"AND b.book_code {_in_selection(book, params)})"
+        )
+    if letter != "ALL":
+        conditions.append(f"substr(w.head_word_lower, 1, 1) {_in_selection(letter.lower(), params)}")
+    return conditions
 
 
 def _now_iso() -> str:
@@ -33,6 +84,7 @@ def _row_to_word(row: sqlite3.Row) -> dict[str, Any]:
         "phrases": json.loads(row["phrases_json"]),
         "synonyms": json.loads(row["synonyms_json"]),
         "books": books,
+        "is_deferred": bool(row["is_deferred"]),
         "is_mastered": bool(row["is_mastered"]),
         "is_favorite": bool(row["is_favorite"]),
         "mastered_at": row["mastered_at"],
@@ -58,23 +110,20 @@ class VocabDB:
 
     def get_stats(self, book_code: str = "ALL") -> dict[str, int]:
         """Return total, remaining, mastered, and favorite word counts."""
-        where_book = ""
         params: list[Any] = []
-        if book_code != "ALL":
-            where_book = (
-                "WHERE EXISTS (SELECT 1 FROM word_books wb "
-                "WHERE wb.word_id = w.id AND wb.book_code = ?)"
-            )
-            params.append(book_code)
+        conditions = _word_range(_books(book_code), "ALL", params)
+        where_book = "WHERE " + " AND ".join(conditions) if conditions else ""
 
         sql = f"""
             SELECT
                 COUNT(*) AS total,
-                SUM(CASE WHEN COALESCE(p.is_mastered, 0) = 0 THEN 1 ELSE 0 END) AS remaining,
+                SUM(CASE WHEN COALESCE(p.is_mastered, 0) = 0 AND d.word_id IS NULL THEN 1 ELSE 0 END) AS remaining,
+                COUNT(d.word_id) AS deferred,
                 SUM(CASE WHEN COALESCE(p.is_mastered, 0) = 1 THEN 1 ELSE 0 END) AS mastered,
                 SUM(CASE WHEN COALESCE(p.is_favorite, 0) = 1 THEN 1 ELSE 0 END) AS favorite
             FROM words w
             LEFT JOIN word_progress p ON p.word_id = w.id
+            LEFT JOIN deferred_words d ON d.word_id = w.id
             {where_book}
         """
         with self._connect() as conn:
@@ -82,6 +131,7 @@ class VocabDB:
         return {
             "total": int(row["total"] or 0),
             "remaining": int(row["remaining"] or 0),
+            "deferred": int(row["deferred"]),
             "mastered": int(row["mastered"] or 0),
             "favorite": int(row["favorite"] or 0),
         }
@@ -94,14 +144,112 @@ class VocabDB:
         relation_filter: str = "ALL",
     ) -> list[dict[str, Any]]:
         """Return unmastered words for the study view."""
-        return self._query_words(
-            scope="study",
-            book_code=book_code,
-            query="",
-            order_mode=order_mode,
-            letter=letter,
-            relation_filter=relation_filter,
-        )
+        return self.open_study(book_code, order_mode, letter, relation_filter)["words"]
+
+    @staticmethod
+    def _study_order(conn, book, order, shuffle):
+        # Key the complete queue by spelling, including words temporarily marked mastered.
+        if book == "ALL":
+            rows = conn.execute("SELECT head_word_lower FROM words ORDER BY id")
+        else:
+            params = []
+            rows = conn.execute(
+                "SELECT w.head_word_lower FROM words w JOIN word_books b ON w.id=b.word_id "
+                f"WHERE b.book_code {_in_selection(book, params)} "
+                "GROUP BY w.id ORDER BY MIN(b.word_rank), w.id", params
+            )
+        keys = [r[0] for r in rows]
+        if order == "seq":
+            return keys
+
+        old = [r[0] for r in conn.execute(
+            "SELECT word_key FROM study_queue WHERE book_code=? ORDER BY position", (book,)
+        )]
+        if shuffle or not old:
+            random.shuffle(keys)
+            if len(keys) > 1 and keys == old:
+                keys.append(keys.pop(0))
+            if shuffle:
+                conn.execute("DELETE FROM study_sessions WHERE book_code=? AND order_mode='random'", (book,))
+        else:
+            known, current = set(old), set(keys)
+            if known == current:
+                return old
+            additions = [key for key in keys if key not in known]
+            random.shuffle(additions)
+            keys = [key for key in old if key in current] + additions
+        conn.execute("DELETE FROM study_queue WHERE book_code=?", (book,))
+        conn.executemany("INSERT INTO study_queue(book_code,word_key,position) VALUES(?,?,?)",
+                         ((book, key, pos) for pos, key in enumerate(keys)))
+        return keys
+
+    def open_study(self, book, order=None, letter=None, relation_filter=None,
+                   shuffle=False, resume=True):
+        """Load the last context of a book or a particular filtered deck."""
+        book = _books(book)
+        with self._connect() as conn:
+            conn.execute("BEGIN IMMEDIATE")
+            last = conn.execute(
+                "SELECT * FROM study_sessions WHERE book_code=? ORDER BY rowid DESC LIMIT 1",
+                (book,),
+            ).fetchone()
+            if order is None:
+                legacy = conn.execute("SELECT value FROM settings WHERE key='order_mode'").fetchone()
+                order = last["order_mode"] if last else ("random" if legacy and legacy[0] == "random" else "seq")
+            if order not in ("seq", "random") or (shuffle and order != "random"):
+                raise ValueError("Invalid order")
+            if letter is None:
+                letter = last["letter"] if resume and last else "ALL"
+            letter = _letters(letter)
+            if relation_filter is None:
+                relation_filter = last["relation_filter"] if resume and last else "ALL"
+            if relation_filter not in VALID_RELATION_FILTERS:
+                raise ValueError("Invalid filter")
+            keys = self._study_order(conn, book, order, shuffle)
+            saved = conn.execute(
+                "SELECT * FROM study_sessions WHERE book_code=? AND order_mode=? "
+                "AND letter=? AND relation_filter=?", (book, order, letter, relation_filter)
+            ).fetchone() if resume else None
+
+        words = self._query_words("study", book, "", letter=letter, relation_filter=relation_filter)
+        positions = {key: i for i, key in enumerate(keys)}
+        def rank(word):
+            return positions.get(word["head_word"].lower(), len(keys))
+
+        if order == "random":
+            words.sort(key=rank)
+        idx = 0
+        if saved and words:
+            target = positions.get(saved["word_key"])
+            if target is None:
+                idx = min(saved["word_index"], len(words) - 1)
+            else:
+                # If another view marked this word, continue with its successor.
+                idx = next((i for i, word in enumerate(words) if rank(word) >= target), 0)
+        return {
+            "words": words, "index": idx, "order": order, "letter": letter,
+            "relation": relation_filter,
+            "mode": last["study_mode"] if resume and last else "card",
+            "scroll": saved["scroll_top"] if saved else 0,
+            "limit": saved["list_limit"] if saved else 80,
+        }
+
+    def save_study(self, book, order, letter, relation_filter, mode, word, index, scroll, limit):
+        book, letter = _books(book), _letters(letter)
+        if (order not in ("seq", "random")
+                or relation_filter not in VALID_RELATION_FILTERS
+                or mode not in ("card", "list")):
+            raise ValueError("Invalid study context")
+        with self._connect() as conn:
+            # REPLACE gives the most recently visited context the newest rowid.
+            conn.execute(
+                "INSERT OR REPLACE INTO study_sessions "
+                "(book_code,order_mode,letter,relation_filter,study_mode,word_key,word_index,scroll_top,list_limit) "
+                "VALUES (?,?,?,?,?,?,?,?,?)",
+                (book, order, letter, relation_filter, mode, word.lower() if word else None,
+                 max(0, int(index)), max(0, int(scroll)), max(80, int(limit))),
+            )
+            conn.execute("UPDATE settings SET value=? WHERE key='last_book'", (book,))
 
     def list_words(
         self,
@@ -112,12 +260,11 @@ class VocabDB:
         letter: str = "ALL",
         relation_filter: str = "ALL",
     ) -> list[dict[str, Any]]:
-        """Query words by scope (study/favorite/mastered/all), book, and keyword."""
+        """Query words by scope (study/favorite/mastered/deferred/all), book, and keyword."""
         return self._query_words(
             scope=scope,
             book_code=book_code,
             query=query,
-            order_mode="seq",
             limit=limit,
             letter=letter,
             relation_filter=relation_filter,
@@ -128,44 +275,44 @@ class VocabDB:
         scope: str,
         book_code: str,
         query: str,
-        order_mode: str,
         limit: int | None = None,
         letter: str = "ALL",
         relation_filter: str = "ALL",
     ) -> list[dict[str, Any]]:
         if scope not in VALID_SCOPES:
             raise ValueError(f"Invalid scope: {scope}")
-        if book_code not in VALID_BOOKS:
-            raise ValueError(f"Invalid book_code: {book_code}")
+        book_code, letter = _books(book_code), _letters(letter)
         if relation_filter not in VALID_RELATION_FILTERS:
             raise ValueError(f"Invalid relation_filter: {relation_filter}")
-
-        norm_letter = (letter or "ALL").strip().upper()
-        if norm_letter != "ALL" and (len(norm_letter) != 1 or not ("A" <= norm_letter <= "Z")):
-            raise ValueError(f"Invalid letter: {letter}")
 
         conditions: list[str] = []
         params: list[Any] = []
 
         if scope == "study":
-            conditions.append("COALESCE(p.is_mastered, 0) = 0")
+            conditions.append("COALESCE(p.is_mastered, 0) = 0 AND d.word_id IS NULL")
+        elif scope == "deferred":
+            conditions.append("d.word_id IS NOT NULL")
         elif scope == "mastered":
             conditions.append("COALESCE(p.is_mastered, 0) = 1")
         elif scope == "favorite":
             conditions.append("COALESCE(p.is_favorite, 0) = 1")
 
-        if book_code != "ALL":
+        conditions.extend(_word_range(book_code, letter, params))
+
+        if relation_filter != "ALL" and scope == "study":
             conditions.append(
-                "EXISTS (SELECT 1 FROM word_books wb2 "
-                "WHERE wb2.word_id = w.id AND wb2.book_code = ?)"
+                """
+                EXISTS (
+                    SELECT 1 FROM study_members m_rf
+                    JOIN word_clusters c_rf ON c_rf.id = m_rf.cluster_id
+                    WHERE m_rf.word_id = w.id AND c_rf.cluster_type = ?
+                    AND EXISTS (SELECT 1 FROM study_members other
+                                WHERE other.cluster_id = m_rf.cluster_id AND other.word_id != w.id)
+                )
+                """
             )
-            params.append(book_code)
-
-        if norm_letter != "ALL":
-            conditions.append("w.head_word_lower LIKE ?")
-            params.append(f"{norm_letter.lower()}%")
-
-        if relation_filter != "ALL":
+            params.append(relation_filter)
+        elif relation_filter != "ALL":
             conditions.append(
                 """
                 EXISTS (
@@ -185,17 +332,17 @@ class VocabDB:
 
         where_clause = f"WHERE {' AND '.join(conditions)}" if conditions else ""
 
-        if order_mode == "random":
-            order_clause = "ORDER BY RANDOM()"
+        if scope == "deferred":
+            order_clause = "ORDER BY d.rowid DESC"
         elif scope == "favorite":
             order_clause = "ORDER BY p.favorited_at DESC, MIN(wb.word_rank), w.id"
         elif scope == "mastered":
             order_clause = "ORDER BY p.mastered_at DESC, MIN(wb.word_rank), w.id"
         elif book_code != "ALL":
             order_clause = (
-                "ORDER BY MIN(CASE WHEN wb.book_code = ? THEN wb.word_rank ELSE 999999 END), w.id"
+                f"ORDER BY MIN(CASE WHEN wb.book_code {_in_selection(book_code, params)} "
+                "THEN wb.word_rank END), w.id"
             )
-            params.append(book_code)
         else:
             order_clause = "ORDER BY w.id"
 
@@ -214,6 +361,7 @@ class VocabDB:
                 w.sentences_json,
                 w.phrases_json,
                 w.synonyms_json,
+                d.word_id IS NOT NULL AS is_deferred,
                 COALESCE(p.is_mastered, 0) AS is_mastered,
                 COALESCE(p.is_favorite, 0) AS is_favorite,
                 p.mastered_at,
@@ -221,6 +369,7 @@ class VocabDB:
                 GROUP_CONCAT(wb.book_code) AS books_csv
             FROM words w
             LEFT JOIN word_progress p ON p.word_id = w.id
+            LEFT JOIN deferred_words d ON d.word_id = w.id
             LEFT JOIN word_books wb ON wb.word_id = w.id
             {where_clause}
             GROUP BY w.id
@@ -231,6 +380,15 @@ class VocabDB:
         with self._connect() as conn:
             rows = conn.execute(sql, params).fetchall()
         return [_row_to_word(r) for r in rows]
+
+    def set_deferred(self, word_id: int, deferred: bool) -> dict[str, Any]:
+        """Pause a word in all books without changing progress or queue positions."""
+        with self._connect() as conn:
+            if deferred:
+                conn.execute("INSERT OR IGNORE INTO deferred_words(word_id) VALUES (?)", (word_id,))
+            else:
+                conn.execute("DELETE FROM deferred_words WHERE word_id = ?", (word_id,))
+        return {"word_id": word_id, "is_deferred": deferred}
 
     def set_mastered(self, word_id: int, mastered: bool) -> dict[str, Any]:
         """Mark or unmark a word as mastered."""
@@ -268,6 +426,24 @@ class VocabDB:
             conn.commit()
         return {"word_id": word_id, "is_favorite": bool(val)}
 
+    def word_notes(self) -> dict[str, str]:
+        with self._connect() as conn:
+            return dict(conn.execute("SELECT word_key, note FROM word_notes"))
+
+    def save_word_note(self, word: str, note: str) -> str:
+        # A spelling can occur in several books or only in the offline dictionary.
+        key = " ".join(word.split()).replace("’", "'").lower()
+        note = note.strip()
+        if not key or len(key) > 200 or len(note) > 120:
+            raise ValueError("请选择单词，笔记最多 120 字")
+        with self._connect() as conn:
+            if note:
+                conn.execute("INSERT INTO word_notes(word_key, note) VALUES(?, ?) "
+                             "ON CONFLICT(word_key) DO UPDATE SET note=excluded.note", (key, note))
+            else:
+                conn.execute("DELETE FROM word_notes WHERE word_key=?", (key,))
+        return note
+
     def get_settings(self) -> dict[str, str]:
         """Return all persisted user settings."""
         with self._connect() as conn:
@@ -300,78 +476,44 @@ class VocabDB:
         """List associated word clusters ordered by word_count descending."""
         if cluster_type not in VALID_CLUSTER_TYPES:
             raise ValueError(f"Invalid cluster_type: {cluster_type}")
-        if book_code not in VALID_BOOKS:
-            raise ValueError(f"Invalid book_code: {book_code}")
+        book_code, letter = _books(book_code), _letters(letter)
 
-        norm_letter = (letter or "ALL").strip().upper()
-        if norm_letter != "ALL" and (len(norm_letter) != 1 or not ("A" <= norm_letter <= "Z")):
-            raise ValueError(f"Invalid letter: {letter}")
+        conditions = ["c.cluster_type = ?"]
+        params: list[Any] = [cluster_type]
 
-        conditions = ["c.cluster_type = ?", "c.word_count >= ?"]
-        params: list[Any] = [cluster_type, int(min_count)]
-
-        if book_code != "ALL":
+        # One member must match both dimensions. Keep the rest of its group for comparison.
+        matches = _word_range(book_code, letter, params)
+        if matches:
             conditions.append(
-                """
-                EXISTS (
-                    SELECT 1 FROM word_cluster_members m2
-                    JOIN word_books wb ON wb.word_id = m2.word_id
-                    WHERE m2.cluster_id = c.id AND wb.book_code = ?
-                )
-                """
+                "EXISTS (SELECT 1 FROM study_members m2 JOIN words w ON w.id = m2.word_id "
+                "WHERE m2.cluster_id = c.id AND " + " AND ".join(matches) + ")"
             )
-            params.append(book_code)
 
-        if norm_letter != "ALL":
-            conditions.append(
-                """
-                EXISTS (
-                    SELECT 1 FROM word_cluster_members m3
-                    JOIN words w3 ON w3.id = m3.word_id
-                    WHERE m3.cluster_id = c.id AND w3.head_word_lower LIKE ?
-                )
-                """
-            )
-            params.append(f"{norm_letter.lower()}%")
-
+        having = ["COUNT(*) >= ?"]
+        params.append(max(2, int(min_count)))
         q = query.strip().lower()
         if q:
-            like = f"%{q}%"
-            conditions.append(
-                """
-                (
-                    LOWER(c.title) LIKE ?
-                    OR LOWER(c.subtitle) LIKE ?
-                    OR EXISTS (
-                        SELECT 1 FROM word_cluster_members m4
-                        JOIN words w4 ON w4.id = m4.word_id
-                        WHERE m4.cluster_id = c.id
-                          AND (w4.head_word_lower LIKE ? OR w4.trans_json LIKE ?)
-                    )
-                )
-                """
+            having.append(
+                """(LOWER(visible_title) LIKE ? OR LOWER(visible_subtitle) LIKE ? OR EXISTS (
+                    SELECT 1 FROM study_members m4 JOIN words w4 ON w4.id = m4.word_id
+                    WHERE m4.cluster_id = c.id
+                      AND (w4.head_word_lower LIKE ? OR w4.trans_json LIKE ?)
+                ))"""
             )
-            params.extend([like, like, like, like])
-
-        having_clause = "HAVING remaining_count > 0" if hide_completed else ""
+            params.extend([f"%{q}%"] * 4)
+        if hide_completed:
+            having.append("remaining_count > 0")
         limit_clause = f"LIMIT {int(limit)}" if limit and limit > 0 else ""
 
         sql = f"""
-            SELECT
-                c.id,
-                c.cluster_type,
-                c.title,
-                c.subtitle,
-                c.word_count,
-                SUM(CASE WHEN COALESCE(p.is_mastered, 0) = 0 THEN 1 ELSE 0 END) AS remaining_count,
-                SUM(CASE WHEN COALESCE(p.is_mastered, 0) = 1 THEN 1 ELSE 0 END) AS mastered_count
+            SELECT {_CLUSTER_FIELDS}
             FROM word_clusters c
-            JOIN word_cluster_members m ON m.cluster_id = c.id
+            JOIN study_members m ON m.cluster_id = c.id
             LEFT JOIN word_progress p ON p.word_id = m.word_id
             WHERE {' AND '.join(conditions)}
             GROUP BY c.id
-            {having_clause}
-            ORDER BY c.word_count DESC, LOWER(c.title) ASC
+            HAVING {' AND '.join(having)}
+            ORDER BY word_count DESC, LOWER(visible_title) ASC
             {limit_clause}
         """
         with self._connect() as conn:
@@ -380,8 +522,8 @@ class VocabDB:
             {
                 "id": int(r["id"]),
                 "cluster_type": r["cluster_type"],
-                "title": r["title"],
-                "subtitle": r["subtitle"],
+                "title": r["visible_title"],
+                "subtitle": r["visible_subtitle"],
                 "word_count": int(r["word_count"]),
                 "remaining_count": int(r["remaining_count"] or 0),
                 "mastered_count": int(r["mastered_count"] or 0),
@@ -393,13 +535,10 @@ class VocabDB:
         """Return cluster metadata and full member word records."""
         with self._connect() as conn:
             c_row = conn.execute(
-                """
-                SELECT
-                    c.id, c.cluster_type, c.title, c.subtitle, c.word_count,
-                    SUM(CASE WHEN COALESCE(p.is_mastered, 0) = 0 THEN 1 ELSE 0 END) AS remaining_count,
-                    SUM(CASE WHEN COALESCE(p.is_mastered, 0) = 1 THEN 1 ELSE 0 END) AS mastered_count
+                f"""
+                SELECT {_CLUSTER_FIELDS}
                 FROM word_clusters c
-                JOIN word_cluster_members m ON m.cluster_id = c.id
+                JOIN study_members m ON m.cluster_id = c.id
                 LEFT JOIN word_progress p ON p.word_id = m.word_id
                 WHERE c.id = ?
                 GROUP BY c.id
@@ -420,12 +559,13 @@ class VocabDB:
                     w.sentences_json,
                     w.phrases_json,
                     w.synonyms_json,
+                    0 AS is_deferred,
                     COALESCE(p.is_mastered, 0) AS is_mastered,
                     COALESCE(p.is_favorite, 0) AS is_favorite,
                     p.mastered_at,
                     p.favorited_at,
                     GROUP_CONCAT(wb.book_code) AS books_csv
-                FROM word_cluster_members m
+                FROM study_members m
                 JOIN words w ON w.id = m.word_id
                 LEFT JOIN word_progress p ON p.word_id = w.id
                 LEFT JOIN word_books wb ON wb.word_id = w.id
@@ -440,8 +580,8 @@ class VocabDB:
             "cluster": {
                 "id": int(c_row["id"]),
                 "cluster_type": c_row["cluster_type"],
-                "title": c_row["title"],
-                "subtitle": c_row["subtitle"],
+                "title": c_row["visible_title"],
+                "subtitle": c_row["visible_subtitle"],
                 "word_count": int(c_row["word_count"]),
                 "remaining_count": int(c_row["remaining_count"] or 0),
                 "mastered_count": int(c_row["mastered_count"] or 0),
@@ -451,27 +591,22 @@ class VocabDB:
 
     def get_word_clusters(self, word_id: int) -> list[dict[str, Any]]:
         """Return all clusters that include the given word_id."""
-        sql = """
-            SELECT
-                c.id,
-                c.cluster_type,
-                c.title,
-                c.subtitle,
-                c.word_count,
-                SUM(CASE WHEN COALESCE(p.is_mastered, 0) = 0 THEN 1 ELSE 0 END) AS remaining_count
-            FROM word_cluster_members target
+        sql = f"""
+            SELECT {_CLUSTER_FIELDS}
+            FROM study_members target
             JOIN word_clusters c ON c.id = target.cluster_id
-            JOIN word_cluster_members m ON m.cluster_id = c.id
+            JOIN study_members m ON m.cluster_id = c.id
             LEFT JOIN word_progress p ON p.word_id = m.word_id
             WHERE target.word_id = ?
             GROUP BY c.id
+            HAVING COUNT(*) >= 2
             ORDER BY
                 CASE c.cluster_type
                     WHEN 'root' THEN 0
                     WHEN 'confusable' THEN 1
                     ELSE 2
                 END,
-                c.word_count DESC
+                word_count DESC
             LIMIT 6
         """
         with self._connect() as conn:
@@ -480,8 +615,8 @@ class VocabDB:
             {
                 "id": int(r["id"]),
                 "cluster_type": r["cluster_type"],
-                "title": r["title"],
-                "subtitle": r["subtitle"],
+                "title": r["visible_title"],
+                "subtitle": r["visible_subtitle"],
                 "word_count": int(r["word_count"]),
                 "remaining_count": int(r["remaining_count"] or 0),
             }

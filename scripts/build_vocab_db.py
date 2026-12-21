@@ -1,8 +1,9 @@
-"""Build data/vocab.db from kajweb/dict CET4, CET6, and KaoYan ZIP archives."""
+"""Build data/vocab.db from kajweb/dict exam vocabulary ZIP archives."""
 
 from __future__ import annotations
 
 import argparse
+from contextlib import closing
 import json
 import shutil
 import sqlite3
@@ -13,16 +14,23 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
-ROOT_DIR = Path(__file__).resolve().parents[1]
+ROOT_DIR = Path(sys.executable).parent if getattr(sys, "frozen", False) else Path(__file__).resolve().parents[1]
 if str(ROOT_DIR / "src") not in sys.path:
     sys.path.insert(0, str(ROOT_DIR / "src"))
 
 from wordbook.schema import init_schema
+from wordbook.meanings import merge_database
 
 DEFAULT_BOOKS = [
     ("CET4", ROOT_DIR / "raw_books" / "1521164635506_CET4_2.zip"),
     ("CET6", ROOT_DIR / "raw_books" / "1524052554766_CET6_2.zip"),
     ("KaoYan", ROOT_DIR / "raw_books" / "1521164654696_KaoYan_2.zip"),
+]
+
+EXTRA_BOOKS = [
+    ("IELTS", ROOT_DIR / "raw_books" / "1521164657744_IELTS_2.zip"),
+    ("TOEFL", ROOT_DIR / "raw_books" / "1521164640451_TOEFL_2.zip"),
+    ("GRE", ROOT_DIR / "raw_books" / "1521164637271_GRE_2.zip"),
 ]
 
 
@@ -113,32 +121,45 @@ def _iter_zip_entries(zip_path: Path):
         yield parse_word_entry(raw)
 
 
-def build_database(books: list[tuple[str, Path]], db_path: Path) -> dict[str, Any]:
+def build_database(books: list[tuple[str, Path]], db_path: Path, *,
+                   extend_from: Path | None = None,
+                   dictionary_path: Path | None = None) -> dict[str, Any]:
     """Build separately, then create the destination without overwriting study data."""
     db_path.parent.mkdir(parents=True, exist_ok=True)
     if db_path.exists():
         raise FileExistsError(f"已保留现有数据库 {db_path}。请用 --output 指定新文件。")
     with tempfile.TemporaryDirectory(dir=db_path.parent) as work:
         temporary = Path(work) / "vocab.db"
-        summary = _populate_database(books, temporary)
+        if extend_from is not None:
+            uri = extend_from.resolve().as_uri() + "?mode=ro"
+            with closing(sqlite3.connect(uri, uri=True)) as old, closing(sqlite3.connect(temporary)) as copy:
+                old.execute("SELECT id, head_word_lower FROM words LIMIT 1")
+                old.backup(copy)
+        if dictionary_path is None:
+            folders = [db_path.parent]
+            if extend_from:
+                folders.append(extend_from.parent)
+            dictionary_path = next((d / "stardict.db" for d in folders if (d / "stardict.db").is_file()), None)
+        summary = _populate_database(books, temporary, dictionary_path)
         with temporary.open("rb") as source, db_path.open("xb") as target:
             shutil.copyfileobj(source, target)
     return {**summary, "db_path": str(db_path)}
 
 
-def _populate_database(books: list[tuple[str, Path]], db_path: Path) -> dict[str, Any]:
+def _populate_database(books: list[tuple[str, Path]], db_path: Path, dictionary_path: Path | None) -> dict[str, Any]:
     conn = sqlite3.connect(db_path)
-    word_id_by_lower: dict[str, int] = {}
     book_counts: dict[str, int] = {}
+    contributions = defaultdict(lambda: defaultdict(list))
 
     try:
         init_schema(conn)
+        word_id_by_lower = dict(conn.execute("SELECT head_word_lower, id FROM words"))
         for book_code, zip_path in books:
-            count = 0
             for idx, entry in enumerate(_iter_zip_entries(zip_path), start=1):
                 if not entry["head_word"]:
                     continue
                 lower = entry["head_word_lower"]
+                contributions[lower][book_code].extend(entry["trans"])
                 rank = entry["word_rank"] or idx
 
                 if lower not in word_id_by_lower:
@@ -170,9 +191,11 @@ def _populate_database(books: list[tuple[str, Path]], db_path: Path) -> dict[str
                     """,
                     (word_id, book_code, rank),
                 )
-                count += 1
-            book_counts[book_code] = count
+            book_counts[book_code] = conn.execute(
+                "SELECT COUNT(*) FROM word_books WHERE book_code=?", (book_code,)
+            ).fetchone()[0]
 
+        matched = merge_database(conn, contributions, dictionary_path)
         conn.commit()
     finally:
         conn.close()
@@ -181,6 +204,7 @@ def _populate_database(books: list[tuple[str, Path]], db_path: Path) -> dict[str
     return {
         "unique_words": len(word_id_by_lower),
         "book_counts": book_counts,
+        "dictionary_matches": matched,
         **cluster_summary,
     }
 
@@ -426,6 +450,7 @@ def build_demo(db_path: Path) -> dict[str, Any]:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Build or migrate WordBook vocab.db")
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--extend-from", type=Path, help="Copy this database and add books, retaining all progress")
     mode.add_argument("--demo", action="store_true", help="Build a nine-word sample without external files")
     mode.add_argument(
         "--migrate-clusters",
@@ -433,17 +458,23 @@ def main() -> None:
         default=None,
         help="Populate relation clusters on an existing vocab.db while preserving progress",
     )
+    parser.add_argument("--dictionary", type=Path, help="ECDICT stardict.db for supplemental meanings")
     parser.add_argument("--output", type=Path, help="New database file (default: data/vocab.db)")
     args = parser.parse_args()
+    books = DEFAULT_BOOKS + [(code, path) for code, path in EXTRA_BOOKS if path.is_file()]
+    if args.dictionary and (args.demo or args.migrate_clusters):
+        parser.error("--dictionary 仅用于新建或扩充学习词库。")
     try:
         if args.migrate_clusters is not None:
             if args.output is not None or not args.migrate_clusters.is_file():
                 parser.error("--migrate-clusters 需要一个已有数据库，不能与 --output 一起使用。")
-            summary = populate_clusters_from_zips(DEFAULT_BOOKS, args.migrate_clusters)
+            summary = populate_clusters_from_zips(books, args.migrate_clusters)
         else:
             db_path = args.output or ROOT_DIR / "data" / "vocab.db"
-            summary = build_demo(db_path) if args.demo else build_database(DEFAULT_BOOKS, db_path)
-    except (OSError, ValueError, zipfile.BadZipFile) as exc:
+            summary = build_demo(db_path) if args.demo else build_database(
+                books, db_path, extend_from=args.extend_from, dictionary_path=args.dictionary
+            )
+    except (OSError, ValueError, sqlite3.Error, zipfile.BadZipFile) as exc:
         parser.error(str(exc))
     print(json.dumps(summary, ensure_ascii=False, indent=2))
 

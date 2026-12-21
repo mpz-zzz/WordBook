@@ -2,16 +2,49 @@ const BOOK_LABELS = {
   CET4: "四级",
   CET6: "六级",
   KaoYan: "考研",
+  IELTS: "雅思",
+  TOEFL: "托福",
+  GRE: "GRE",
 };
 
+const INITIALS = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"];
+
+function toggleSelection(current, item, choices) {
+  if (item === "ALL") return "ALL";
+  const selected = new Set(current === "ALL" ? [] : current.split(","));
+  if (selected.has(item)) selected.delete(item);
+  else selected.add(item);
+  return choices.filter(choice => selected.has(choice)).join(",") || "ALL";
+}
+
+function bookLabel(book) {
+  return book === "ALL" ? "全部词库" : book.split(",").map(code => BOOK_LABELS[code]).join("、");
+}
+
+function selectedBooks(word) {
+  const selected = state.activeBook === "ALL" ? Object.keys(BOOK_LABELS) : state.activeBook.split(",");
+  return selected.filter(code => word.books?.includes(code));
+}
+
+// Only fall back to the full membership when no selected book covers this word.
+function bookTags(word) {
+  const matches = selectedBooks(word);
+  const codes = matches.length ? matches : Object.keys(BOOK_LABELS).filter(code => word.books?.includes(code));
+  const attrs = matches.length ? 'class="book-tag"' :
+    'class="book-tag outside-book" title="拓展词 · 不在当前所选词库内"';
+  return codes.map(code => '<span ' + attrs + '>' + BOOK_LABELS[code] + '</span>').join("");
+}
+
 const state = {
-  activeTab: "study", // study | relations | favorite | mastered | all
-  activeBook: "ALL", // ALL | CET4 | CET6 | KaoYan
-  activeLetter: "ALL", // ALL | A..Z
+  activeTab: "study", // study | relations | favorite | mastered | deferred | all
+  activeBook: "ALL", // ALL or comma-separated book codes
+  activeLetter: "ALL", // ALL or comma-separated initials
   activeRelationFilter: "ALL", // ALL | confusable | syno | root
   orderMode: "seq", // seq | random
   studyMode: "card", // card | list
   showChinese: true,
+  autoSpeak: false,
+  autoSpokenId: null,
   tempRevealCard: false,
   studyWords: [],
   studyIndex: 0,
@@ -23,6 +56,7 @@ const state = {
   relationMinCount: 3,
   relationHideCompleted: false,
   relationHideMasteredWords: false,
+  relationSelectedOnly: false,
   relationQuery: "",
   clusters: [],
   clusterListLimit: 100,
@@ -42,23 +76,20 @@ function escapeHtml(text) {
   return div.innerHTML;
 }
 
-function formatTransHtml(trans) {
-  if (!trans || !trans.length) {
-    return '<div class="trans-item">暂无释义</div>';
+function formatTransHtml(trans, inline = false) {
+  if (!trans?.length) return '<div class="trans-item">暂无释义</div>';
+  const primary = trans.filter(t => !t.more);
+  const extra = trans.filter(t => t.more);
+  function row(item) {
+    const pos = item.pos ? '<span class="pos-tag">' + escapeHtml(item.pos) + '.</span>' : "";
+    return '<div class="trans-item">' + pos + escapeHtml(item.tranCn) + '</div>';
   }
-  return trans
-    .map((item) => {
-      const pos = item.pos ? `<span class="pos-tag">${escapeHtml(item.pos)}.</span>` : "";
-      return `<div class="trans-item">${pos}${escapeHtml(item.tranCn)}</div>`;
-    })
-    .join("");
-}
-
-function formatTransInline(trans) {
-  if (!trans || !trans.length) return "暂无释义";
-  return trans
-    .map((t) => (t.pos ? `${t.pos}. ${t.tranCn}` : t.tranCn))
-    .join("；");
+  const main = inline
+    ? primary.map(t => escapeHtml((t.pos ? t.pos + ". " : "") + t.tranCn)).join("；")
+    : primary.map(row).join("");
+  if (!extra.length) return main;
+  return main + '<details class="extra-meanings"><summary>更多释义</summary>' +
+    '<div class="extra-senses">' + extra.map(row).join("") + '</div></details>';
 }
 
 function formatPhone(word) {
@@ -79,6 +110,18 @@ function speakWord(headWord) {
   window.speechSynthesis.speak(utter);
 }
 
+function syncCardSpeech() {
+  // Only changes to the visible word should trigger speech, not a favorite or translation refresh.
+  const word = state.autoSpeak && state.activeTab === "study" && state.studyMode === "card"
+    ? state.studyWords[state.studyIndex]
+    : null;
+  const id = word?.id ?? null;
+  if (id === state.autoSpokenId) return;
+  state.autoSpokenId = id;
+  if (word) speakWord(word.head_word);
+  else window.speechSynthesis?.cancel();
+}
+
 function showToast(message, canUndo = false) {
   const toast = document.getElementById("toast");
   const msgEl = document.getElementById("toast-msg");
@@ -94,8 +137,11 @@ function showToast(message, canUndo = false) {
 }
 
 function updateStatsUI(stats) {
+  const paused = stats.deferred ? " · 暂不背 " + stats.deferred : "";
+  byId("badge-deferred").textContent = stats.deferred;
+  byId("btn-go-deferred").classList.toggle("hidden", !stats.deferred);
   document.getElementById("progress-summary").textContent =
-    `待背 ${stats.remaining} · 已熟 ${stats.mastered} / 总计 ${stats.total}`;
+    `待背 ${stats.remaining} · 已熟 ${stats.mastered}${paused} / 总计 ${stats.total}`;
   document.getElementById("badge-study").textContent = stats.remaining;
   document.getElementById("badge-favorite").textContent = stats.favorite;
   document.getElementById("badge-mastered").textContent = stats.mastered;
@@ -106,22 +152,77 @@ async function refreshStats() {
   updateStatsUI(bookStats);
 }
 
-async function loadStudyWords(keepIndex = false) {
-  const words = await api().get_study_words(
-    state.activeBook,
-    state.orderMode,
-    state.activeLetter,
-    state.activeRelationFilter
-  );
-  state.studyWords = words;
-  if (!keepIndex) {
-    state.studyIndex = 0;
-  } else if (state.studyIndex >= words.length) {
-    state.studyIndex = Math.max(0, words.length - 1);
-  }
+const main = document.querySelector(".main-content");
+const byId = id => document.getElementById(id);
+let studyReady = false;
+let saveTimer;
+let listScroll = 0;
+let writeTail = Promise.resolve();
+let navigation = Promise.resolve();
+
+function scheduleSave() {
+  if (!studyReady || state.activeTab !== "study") return;
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveStudy, 180);
+}
+
+function saveStudy() {
+  clearTimeout(saveTimer);
+  if (!studyReady || state.activeTab !== "study") return writeTail;
+  if (state.studyMode === "list") listScroll = main.scrollTop;
+  const args = [
+    state.activeBook, state.orderMode, state.activeLetter, state.activeRelationFilter,
+    state.studyMode, state.studyWords[state.studyIndex]?.head_word ?? null,
+    state.studyIndex, Math.round(listScroll), state.studyListLimit,
+  ];
+  writeTail = writeTail.then(() => api().save_study(...args)).catch(() => {
+    showToast("学习位置未能保存，请检查数据库写入权限");
+  });
+  return writeTail;
+}
+
+window.flushStudy = async () => {
+  await navigation;
+  await pendingChange;
+  await saveStudy();
+  return true;
+};
+
+// Serialize view changes so slow queries cannot replace a newer selection.
+function navigate(action) {
+  navigation = navigation.then(async () => {
+    await pendingChange;
+    await saveStudy();
+    await action();
+  }).catch(error => {
+    console.error(error);
+    showToast("加载失败，请重试");
+  });
+  return navigation;
+}
+
+async function loadStudyWords(options = {}) {
+  studyReady = false;
+  const { order = null, letter = null, relation = null, shuffle = false, resume = true } = options;
+  const result = await api().open_study(state.activeBook, order, letter, relation, shuffle, resume);
+  state.orderMode = result.order;
+  state.activeLetter = result.letter;
+  state.activeRelationFilter = result.relation;
+  state.studyMode = result.mode;
+  state.studyWords = result.words;
+  state.studyIndex = result.index;
   state.tempRevealCard = false;
-  state.studyListLimit = 80;
+  state.studyListLimit = result.limit;
+  listScroll = result.scroll;
+  updateControls();
   renderStudyView();
+  main.scrollTop = state.studyMode === "list" ? listScroll : 0;
+  studyReady = true;
+  await saveStudy();
+}
+
+function studyContext() {
+  return { order: state.orderMode, letter: state.activeLetter, relation: state.activeRelationFilter };
 }
 
 async function loadManageWords(resetLimit = true) {
@@ -141,27 +242,34 @@ async function loadManageWords(resetLimit = true) {
 
 function renderStudyView() {
   const isCard = state.studyMode === "card";
+  byId(isCard ? "view-study-card" : "view-study-list").prepend(document.querySelector(".study-overview"));
   document.getElementById("view-study-card").classList.toggle("hidden", !isCard);
   document.getElementById("view-study-list").classList.toggle("hidden", isCard);
 
   if (isCard) {
     renderStudyCard();
   } else {
+    syncCardSpeech();
     renderStudyList();
   }
 }
 
 function renderStudyCard() {
+  syncCardSpeech();
   const cardEl = document.getElementById("word-card");
   const emptyEl = document.getElementById("study-empty");
 
   if (!state.studyWords.length) {
     cardEl.classList.add("hidden");
     emptyEl.classList.remove("hidden");
-    document.getElementById("study-empty-title").textContent =
-      state.activeLetter === "ALL"
-        ? "当前词库已全部标熟！"
-        : `首字母「${state.activeLetter}」下暂无待背单词！`;
+    const filtered = state.activeLetter !== "ALL" || state.activeRelationFilter !== "ALL";
+    const paused = !byId("btn-go-deferred").classList.contains("hidden");
+    byId("study-empty-title").textContent = filtered ? "当前筛选下暂无待背单词"
+      : paused ? "当前词库暂无待背单词" : "当前词库已全部标熟！";
+    byId("study-empty-desc").textContent = filtered
+      ? "点击顶部筛选标签的 ×，或在「筛选与排序」中重置筛选。"
+      : "你可以切换词库，或在「我的词库」中移回暂不背的词、取消标熟。";
+    emptyEl.querySelector(".empty-icon").classList.toggle("hidden", filtered || paused);
     return;
   }
 
@@ -172,9 +280,7 @@ function renderStudyCard() {
   document.getElementById("card-index").textContent =
     `${state.studyIndex + 1} / ${state.studyWords.length}`;
 
-  document.getElementById("card-books").innerHTML = (word.books || [])
-    .map((b) => `<span class="book-tag">${BOOK_LABELS[b] || b}</span>`)
-    .join("");
+  document.getElementById("card-books").innerHTML = bookTags(word);
 
   document.getElementById("card-headword").textContent = word.head_word;
   document.getElementById("card-phonetics").textContent = formatPhone(word);
@@ -215,6 +321,9 @@ function renderStudyCard() {
 
   const shouldMask = !state.showChinese && !state.tempRevealCard;
   document.getElementById("meaning-panel").classList.toggle("is-masked", shouldMask);
+  byId("meaning-body").inert = shouldMask;
+  wordNotes.card(word.head_word);
+  personalLinks.card(word.head_word);
   renderCardRelations(word.id);
 }
 
@@ -249,14 +358,9 @@ async function renderCardRelations(wordId) {
 }
 
 async function openRelationCluster(clusterId, clusterType) {
+  personalLinks.setMode(false);
   state.relationType = clusterType;
   state.relationMinCount = 2;
-  document.querySelectorAll("[data-rel-type]").forEach((b) =>
-    b.classList.toggle("active", b.dataset.relType === clusterType)
-  );
-  document.querySelectorAll("[data-min-count]").forEach((b) =>
-    b.classList.toggle("active", Number(b.dataset.minCount) === 2)
-  );
   state.activeClusterId = clusterId;
   await switchTab("relations");
 }
@@ -346,7 +450,11 @@ function renderClusterDetail() {
   const emptyEl = document.getElementById("cluster-empty");
 
   gridEl.innerHTML = "";
+  const emptyTitle = byId("cluster-empty-title");
+  const emptyHint = emptyEl.querySelector("p");
   if (!state.activeClusterDetail) {
+    emptyTitle.textContent = "暂无匹配的关联词组";
+    emptyHint.textContent = "可以尝试切换筛选条件（如首字母、词库或最少词数）。";
     headerEl.classList.add("hidden");
     emptyEl.classList.remove("hidden");
     return;
@@ -364,18 +472,26 @@ function renderClusterDetail() {
   };
   document.getElementById("cluster-detail-type").textContent =
     typeNames[cluster.cluster_type] || cluster.cluster_type;
-  document.getElementById("cluster-detail-stats").textContent =
-    `共 ${cluster.word_count} 词 · 待背 ${cluster.remaining_count} · 已熟 ${cluster.mastered_count}`;
-  document.getElementById("cluster-detail-subtitle").textContent = cluster.subtitle;
+  const scoped = state.relationSelectedOnly && state.activeBook !== "ALL";
+  const members = scoped ? words.filter(w => selectedBooks(w).length) : words;
+  const mastered = members.filter(w => w.is_mastered).length;
+  const count = scoped ? "所选 " + members.length + " / 全组 " + words.length : "共 " + members.length;
+  byId("cluster-detail-stats").textContent = count + " 词 · 待背 " + (members.length - mastered) + " · 已熟 " + mastered;
+  const preview = members.slice(0, 5).map(w => w.head_word).join(" · ");
+  byId("cluster-detail-subtitle").textContent = scoped
+    ? preview + (members.length > 5 ? " 等 " + members.length + " 词" : "")
+    : cluster.subtitle;
 
-  const visibleWords = state.relationHideMasteredWords
-    ? words.filter((w) => !w.is_mastered)
-    : words;
-
+  const visibleWords = state.relationHideMasteredWords ? members.filter(w => !w.is_mastered) : members;
   if (!visibleWords.length) {
     emptyEl.classList.remove("hidden");
-    document.getElementById("cluster-empty-title").textContent =
-      "该组单词已全部标熟！";
+    if (!members.length) {
+      emptyTitle.textContent = "该组没有所选词库内的单词";
+      emptyHint.textContent = "取消「仅显示所选词库内的单词」可查看组内拓展词。";
+    } else {
+      emptyTitle.textContent = scoped ? "组内所选词库的单词已全部标熟" : "该组单词已全部标熟";
+      emptyHint.textContent = "取消「隐藏组内已熟词」可查看这些单词。";
+    }
     return;
   }
 
@@ -384,9 +500,7 @@ function renderClusterDetail() {
     const card = document.createElement("div");
     card.className = `cluster-word-card ${word.is_mastered ? "is-mastered" : ""}`;
     const phone = formatPhone(word);
-    const booksHtml = (word.books || [])
-      .map((b) => `<span class="book-tag">${BOOK_LABELS[b] || b}</span>`)
-      .join("");
+    const booksHtml = bookTags(word);
     const hideMeaning = !state.showChinese;
     const firstSentence = word.sentences && word.sentences[0] ? word.sentences[0] : null;
     const meaningHtml = `
@@ -418,7 +532,8 @@ function renderClusterDetail() {
     });
 
     const meaningEl = card.querySelector('[data-act="peek"]');
-    meaningEl.addEventListener("click", () => {
+    meaningEl.addEventListener("click", e => {
+      if (e.target.closest(".extra-meanings")) return;
       if (meaningEl.classList.contains("is-hidden")) {
         meaningEl.classList.remove("is-hidden");
         meaningEl.innerHTML = meaningHtml;
@@ -428,34 +543,21 @@ function renderClusterDetail() {
       }
     });
 
-    const footEl = card.querySelector(".cluster-card-foot");
-    const favBtn = document.createElement("button");
-    favBtn.className = `mini-btn ${word.is_favorite ? "active-fav" : ""}`;
-    favBtn.textContent = word.is_favorite ? "★ 已收藏" : "☆ 收藏";
-    favBtn.addEventListener("click", () => queueChange("favorite", word));
-    footEl.appendChild(favBtn);
-
-    const masterBtn = document.createElement("button");
-    masterBtn.className = `mini-btn ${word.is_mastered ? "active-master" : ""}`;
-    masterBtn.textContent = word.is_mastered ? "取消标熟" : "✓ 标熟";
-    masterBtn.addEventListener("click", () => queueChange("mastered", word));
-    footEl.appendChild(masterBtn);
-
+    meaningEl.after(wordNotes.control(word.head_word));
+    addWordActions(card.querySelector(".cluster-card-foot"), word);
     frag.appendChild(card);
   });
   gridEl.appendChild(frag);
 }
 
-function buildWordRowElement(word, context) {
+function buildWordRowElement(word) {
   const row = document.createElement("div");
   row.className = "list-row";
 
   const phone = formatPhone(word);
-  const tagsHtml = (word.books || [])
-    .map((b) => `<span class="book-tag">${BOOK_LABELS[b] || b}</span>`)
-    .join("");
+  const tagsHtml = bookTags(word);
 
-  const inlineMeaning = escapeHtml(formatTransInline(word.trans));
+  const inlineMeaning = formatTransHtml(word.trans, true);
   const hideMeaning = !state.showChinese;
 
   row.innerHTML = `
@@ -476,10 +578,11 @@ function buildWordRowElement(word, context) {
   `;
 
   const meaningEl = row.querySelector('[data-act="peek"]');
-  meaningEl.addEventListener("click", () => {
+  meaningEl.addEventListener("click", e => {
+    if (e.target.closest(".extra-meanings")) return;
     if (meaningEl.classList.contains("is-hidden")) {
       meaningEl.classList.remove("is-hidden");
-      meaningEl.textContent = formatTransInline(word.trans);
+      meaningEl.innerHTML = inlineMeaning;
     } else if (!state.showChinese) {
       meaningEl.classList.add("is-hidden");
       meaningEl.textContent = "点击查看中文释义";
@@ -490,35 +593,36 @@ function buildWordRowElement(word, context) {
     speakWord(word.head_word);
   });
 
-  const actionsEl = row.querySelector(".row-actions");
-
-  const favBtn = document.createElement("button");
-  favBtn.className = `mini-btn ${word.is_favorite ? "active-fav" : ""}`;
-  favBtn.textContent = word.is_favorite ? "★ 已收藏" : "☆ 收藏";
-  favBtn.addEventListener("click", () => queueChange("favorite", word));
-  actionsEl.appendChild(favBtn);
-
-  const masterBtn = document.createElement("button");
-  masterBtn.className = `mini-btn ${word.is_mastered ? "active-master" : ""}`;
-  if (context === "mastered" || word.is_mastered) {
-    masterBtn.textContent = "取消标熟";
-  } else {
-    masterBtn.textContent = "✓ 标熟";
-  }
-  masterBtn.addEventListener("click", () => queueChange("mastered", word));
-  actionsEl.appendChild(masterBtn);
-
+  meaningEl.after(wordNotes.control(word.head_word));
+  addWordActions(row.querySelector(".row-actions"), word);
   return row;
 }
 
+function addWordActions(container, word) {
+  function add(kind, label, style, title = "") {
+    const button = document.createElement("button");
+    button.className = "mini-btn " + style;
+    button.dataset.act = kind;
+    button.textContent = label;
+    button.title = title;
+    button.onclick = () => queueChange(kind, word);
+    container.appendChild(button);
+  }
+  add("favorite", word.is_favorite ? "★ 已收藏" : "☆ 收藏", word.is_favorite ? "active-fav" : "");
+  add("deferred", word.is_deferred ? "移回" : "暂不背", word.is_deferred ? "restore-deferred" : "",
+      word.is_deferred ? "从「暂不背」移回，保留标熟状态" : "在所有词库暂停学习，可从「我的词库 → 暂不背」移回");
+  add("mastered", word.is_mastered ? "取消标熟" : "✓ 标熟", word.is_mastered ? "active-master" : "");
+}
+
 function renderStudyList() {
+  byId("list-empty").classList.toggle("hidden", !!state.studyWords.length);
   const container = document.getElementById("study-list-container");
   const loadMoreBtn = document.getElementById("btn-load-more-study");
   container.innerHTML = "";
 
   const visible = state.studyWords.slice(0, state.studyListLimit);
   visible.forEach((word) => {
-    container.appendChild(buildWordRowElement(word, "study"));
+    container.appendChild(buildWordRowElement(word));
   });
 
   const hasMore = state.studyWords.length > state.studyListLimit;
@@ -546,14 +650,21 @@ function renderManageView() {
       ? `显示前 ${total} 个单词（可按首字母筛选或输入关键词搜索）`
       : `共 ${total} 个单词`;
 
+  if (state.activeTab === "deferred" && total) {
+    summaryEl.textContent += " · 移回后未标熟的单词会按原顺序恢复学习";
+  }
   if (!total) {
     loadMoreBtn.classList.add("hidden");
     emptyEl.classList.remove("hidden");
     const titles = {
+      deferred: "当前范围没有暂不背的单词",
       favorite: "还没有收藏的单词",
       mastered: "还没有已标熟的单词",
       all: "没有找到匹配的单词",
     };
+    byId("manage-empty-desc").textContent = state.activeTab === "deferred"
+      ? "在单词卡片上点「暂不背」或按 P。查找其他词库的单词时，请切换到「全部词库」。"
+      : "可以试试切换词库、清空搜索或取消筛选。";
     document.getElementById("manage-empty-title").textContent =
       titles[state.activeTab] || "暂无单词";
     return;
@@ -562,7 +673,7 @@ function renderManageView() {
   emptyEl.classList.add("hidden");
   const fragment = document.createDocumentFragment();
   state.manageWords.slice(0, state.manageListLimit).forEach((word) => {
-    fragment.appendChild(buildWordRowElement(word, state.activeTab));
+    fragment.appendChild(buildWordRowElement(word));
   });
   container.appendChild(fragment);
 
@@ -574,15 +685,18 @@ function renderManageView() {
 }
 
 function stepCard(delta) {
-  if (!state.studyWords.length) return;
+  if (!studyReady || !state.studyWords.length) return;
   const len = state.studyWords.length;
   state.studyIndex = (state.studyIndex + delta + len) % len;
   state.tempRevealCard = false;
   renderStudyCard();
+  main.scrollTop = 0;
+  scheduleSave();
 }
 
 // Serialize writes so a quick Ctrl+Z or Ctrl+Y waits for the preceding change to finish.
 let pendingChange = Promise.resolve();
+let searchDebounce = null;
 
 function resetHistory() {
   state.history = { undo: [], redo: [] };
@@ -590,6 +704,7 @@ function resetHistory() {
 }
 
 function queueChange(kind, word) {
+  if (state.activeTab === "study" && !studyReady) return;
   const history = state.history;
   pendingChange = pendingChange.then(async () => {
     if (history !== state.history) return;
@@ -630,31 +745,52 @@ async function applyChange(change, operation, history) {
     if (history.undo.length > 50) history.undo.shift();
   }
   updateStatsUI(res.stats);
+  const changesDeck = kind === "mastered" || kind === "deferred";
 
   if (state.activeTab === "study") {
-    // Splice the same list so random order and the original card survive undo.
-    if (kind === "mastered") {
+    if (kind === "deferred" && state.activeRelationFilter !== "ALL") {
+      // Hiding one member can also leave its partner without a group.
+      const { order, letter, relation } = studyContext();
+      const { words } = await api().open_study(state.activeBook, order, letter, relation);
+      const previousWord = state.studyWords[state.studyIndex];
+      state.studyWords = words;
+      const position = words.findIndex(item => item.id === (undo ? word.id : previousWord?.id));
+      if (position >= 0) state.studyIndex = position;
+    } else if (changesDeck) {
       if (undo) state.studyWords.splice(index, 0, word);
       else state.studyWords.splice(index, 1);
     }
     if (undo || redo) state.studyIndex = index;
+    if (kind === "favorite" && state.studyWords[index]) state.studyWords[index].is_favorite = value;
     state.studyIndex = Math.max(0, Math.min(state.studyIndex, state.studyWords.length - 1));
-    if (undo || redo || kind === "mastered") state.tempRevealCard = false;
+    if (undo || redo || changesDeck) state.tempRevealCard = false;
     renderStudyView();
+    await saveStudy();
   } else if (state.activeTab === "relations") {
-    if (kind === "mastered") await loadClusters(false);
+    if (changesDeck) await loadClusters(false);
     else await loadClusterDetail(state.activeClusterId);
   } else {
     await loadManageWords(false);
   }
 
   if (history !== state.history) return;
+  if (kind === "deferred") {
+    const text = value ? "已将「" + word.head_word + "」移入「暂不背」"
+      : "已移回「" + word.head_word + "」" + (word.is_mastered ? "，仍为已标熟" : "");
+    showToast(text, !undo);
+    return;
+  }
   const label = kind === "mastered" ? "标熟" : "收藏";
   const action = previous ? "取消" + label : label;
   if (undo) showToast(`已撤销${action}「${word.head_word}」`);
   else if (redo) showToast(`已重做${action}「${word.head_word}」`, true);
   else if (kind === "mastered") showToast(`已${action}「${word.head_word}」`, true);
   else document.getElementById("toast").classList.add("hidden");
+}
+
+function deferCurrent() {
+  const word = state.studyWords[state.studyIndex];
+  if (word) return queueChange("deferred", word);
 }
 
 function markCurrentMastered() {
@@ -667,87 +803,237 @@ function toggleCurrentFavorite() {
   if (word) return queueChange("favorite", word);
 }
 
-async function switchTab(tab) {
-  resetHistory();
-  state.activeTab = tab;
-  document.querySelectorAll(".nav-tab").forEach((el) => {
-    el.classList.toggle("active", el.dataset.tab === tab);
+function closeMenus() {
+  document.querySelectorAll(".menu-host > button").forEach(button => {
+    button.setAttribute("aria-expanded", "false");
+    byId(button.getAttribute("aria-controls")).classList.add("hidden");
   });
+}
 
-  const isStudy = tab === "study";
-  const isRelations = tab === "relations";
-  const isManage = !isStudy && !isRelations;
+function updateControls() {
+  const study = state.activeTab === "study";
+  const relations = state.activeTab === "relations";
+  const manage = !study && !relations;
+  const labels = { favorite: "已收藏", mastered: "已标熟", deferred: "暂不背", all: "词库检索" };
+  byId("library-button").textContent = labels[state.activeTab] || "我的词库";
+  byId("library-button").classList.toggle("active", manage);
+  renderRange();
+  byId("filter-title").textContent = study ? "学习方式" : relations ? "关联学习" : "筛选词条";
+  byId("filter-button").querySelector("span").textContent = study ? "筛选与排序" : "筛选";
+  byId("study-controls").classList.toggle("hidden", !study);
+  byId("relation-controls").classList.toggle("hidden", !relations);
+  byId("relation-options").classList.toggle("hidden", !relations);
+  byId("lookup").classList.toggle("hidden", !study);
+  byId("manage-controls").classList.toggle("hidden", !manage);
+  byId("relation-filter-group").classList.toggle("hidden", relations);
+  byId("reshuffle").disabled = state.orderMode !== "random";
+  byId("study-summary").textContent = [
+    bookLabel(state.activeBook),
+    state.orderMode === "random" ? "乱序" : "顺序",
+    state.studyMode === "card" ? "卡片" : "速览",
+  ].join("  ·  ");
+  for (const [attr, value] of Object.entries({
+    tab: state.activeTab, order: state.orderMode,
+    mode: state.studyMode, "rel-filter": state.activeRelationFilter,
+    "rel-type": state.relationType, "min-count": String(state.relationMinCount),
+  })) {
+    document.querySelectorAll("[data-" + attr + "]").forEach(button => {
+      const active = button.getAttribute("data-" + attr) === value;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+  }
+  const chips = byId("filter-chips");
+  chips.replaceChildren();
+  function chip(text, action) {
+    const button = document.createElement("button");
+    button.textContent = text + "  ×";
+    button.title = "取消" + text;
+    button.onclick = action;
+    chips.appendChild(button);
+  }
+  if (state.activeLetter !== "ALL") {
+    const letters = state.activeLetter.split(",");
+    if (letters.length <= 6) {
+      for (const letter of letters) chip("首字母 " + letter, () => switchLetter(letter));
+    } else {
+      chip("首字母 " + letters.join(" · "), () => switchLetter("ALL"));
+    }
+  }
+  if (!relations && state.activeRelationFilter !== "ALL") {
+    const label = { root: "同根词", syno: "近义词", confusable: "形近词" };
+    chip(label[state.activeRelationFilter], () => switchRelationFilter("ALL"));
+  }
+  chips.classList.toggle("hidden", !chips.childElementCount);
+  byId("filter-button").classList.toggle("filtered", !!chips.childElementCount);
+  personalLinks.controls();
+}
 
-  document.getElementById("study-controls").classList.toggle("hidden", !isStudy);
-  document.getElementById("relation-controls").classList.toggle("hidden", !isRelations);
-  document.getElementById("manage-controls").classList.toggle("hidden", !isManage);
-  document.getElementById("relation-filter-group").classList.toggle("hidden", isRelations);
+function switchTab(tab) {
+  closeMenus();
+  return navigate(async () => {
+    if (state.activeTab === tab && (tab !== "study" || studyReady)) return;
+    resetHistory();
+    studyReady = false;
+    if (tab === "deferred" || state.activeTab === "deferred") {
+      clearTimeout(searchDebounce);
+      state.searchQuery = byId("search-input").value = "";
+    }
+    state.activeTab = tab;
+    state.activeLetter = "ALL";
+    state.activeRelationFilter = "ALL";
+    main.scrollTop = 0;
+    updateControls();
+    const relations = tab === "relations";
+    byId("view-relations").classList.toggle("hidden", !relations);
+    byId("view-manage").classList.toggle("hidden", tab === "study" || relations);
+    if (tab === "study") return loadStudyWords();
+    syncCardSpeech();
+    byId("view-study-card").classList.add("hidden");
+    byId("view-study-list").classList.add("hidden");
+    if (relations && personalLinks.active()) personalLinks.render();
+    else if (relations) await loadClusters();
+    else await loadManageWords();
+  });
+}
 
-  document.getElementById("view-relations").classList.toggle("hidden", !isRelations);
-  document.getElementById("view-manage").classList.toggle("hidden", !isManage);
+// Reflect rapid clicks immediately while the previous database query finishes.
+let requestedRange = null;
 
-  if (isStudy) {
-    await loadStudyWords(true);
-  } else if (isRelations) {
-    document.getElementById("view-study-card").classList.add("hidden");
-    document.getElementById("view-study-list").classList.add("hidden");
-    await loadClusters();
-  } else {
-    document.getElementById("view-study-card").classList.add("hidden");
-    document.getElementById("view-study-list").classList.add("hidden");
-    await loadManageWords();
+function renderRange() {
+  const { book, letter } = requestedRange || { book: state.activeBook, letter: state.activeLetter };
+  const count = book.split(",").length;
+  byId("book-button").textContent = count > 2 ? "已选 " + count + " 本" : bookLabel(book);
+  byId("book-button").title = bookLabel(book);
+  for (const [attr, selection] of Object.entries({ book, letter })) {
+    const selected = selection.split(",");
+    document.querySelectorAll("[data-" + attr + "]").forEach(button => {
+      const active = selected.includes(button.dataset[attr]);
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
   }
 }
 
-async function switchBook(bookCode) {
-  resetHistory();
-  state.activeBook = bookCode;
-  document.querySelectorAll(".book-pill").forEach((el) => {
-    el.classList.toggle("active", el.dataset.book === bookCode);
+function toggleRange(attr, item) {
+  const next = { ...(requestedRange || { book: state.activeBook, letter: state.activeLetter }) };
+  next[attr] = toggleSelection(next[attr], item, attr === "book" ? Object.keys(BOOK_LABELS) : INITIALS);
+  requestedRange = next;
+  renderRange();
+  return navigate(async () => {
+    if (requestedRange !== next) return;
+    try {
+      const bookChanged = state.activeBook !== next.book;
+      if (!bookChanged && state.activeLetter === next.letter) return;
+      resetHistory();
+      studyReady = false;
+      state.activeBook = next.book;
+      state.activeLetter = next.letter;
+      if (bookChanged) await refreshStats();
+      if (state.activeTab === "study") {
+        const options = bookChanged ? { letter: next.letter, relation: state.activeRelationFilter } : studyContext();
+        await loadStudyWords(options);
+      } else {
+        updateControls();
+        if (state.activeTab === "relations") await loadClusters();
+        else await loadManageWords();
+      }
+    } finally {
+      if (requestedRange === next) requestedRange = null;
+      renderRange();
+    }
   });
-  await api().update_setting("last_book", bookCode);
-  await refreshStats();
-
-  if (state.activeTab === "study") {
-    await loadStudyWords(false);
-  } else if (state.activeTab === "relations") {
-    await loadClusters();
-  } else {
-    await loadManageWords();
-  }
 }
 
-async function switchLetter(letter) {
-  resetHistory();
-  state.activeLetter = letter;
-  document.querySelectorAll(".alpha-pill").forEach((el) => {
-    el.classList.toggle("active", el.dataset.letter === letter);
+function filterWords(changes) {
+  return navigate(async () => {
+    const next = { ...studyContext(), ...changes };
+    if (state.activeTab === "study") {
+      if (!next.shuffle && next.order === state.orderMode && next.letter === state.activeLetter &&
+          next.relation === state.activeRelationFilter) return;
+      resetHistory();
+      await loadStudyWords(next);
+      if (next.shuffle) showToast("当前词库已重新洗牌");
+    } else {
+      resetHistory();
+      state.activeLetter = next.letter;
+      state.activeRelationFilter = next.relation;
+      updateControls();
+      if (state.activeTab === "relations") await loadClusters();
+      else await loadManageWords();
+    }
   });
-  if (state.activeTab === "study") {
-    await loadStudyWords(false);
-  } else if (state.activeTab === "relations") {
-    await loadClusters();
-  } else {
-    await loadManageWords(true);
-  }
 }
 
-async function switchRelationFilter(relFilter) {
-  resetHistory();
-  state.activeRelationFilter = relFilter;
-  document.querySelectorAll("[data-rel-filter]").forEach((el) => {
-    el.classList.toggle("active", el.dataset.relFilter === relFilter);
+const switchLetter = letter => toggleRange("letter", letter);
+const switchRelationFilter = relation => filterWords({ relation });
+
+function bindMenus() {
+  document.querySelectorAll(".menu-host > button").forEach(button => {
+    button.onclick = () => {
+      const open = button.getAttribute("aria-expanded") === "true";
+      closeMenus();
+      if (!open) {
+        button.setAttribute("aria-expanded", "true");
+        byId(button.getAttribute("aria-controls")).classList.remove("hidden");
+      }
+    };
   });
-  if (state.activeTab === "study") {
-    await loadStudyWords(false);
-  } else if (state.activeTab !== "relations") {
-    await loadManageWords(true);
+  document.addEventListener("click", e => {
+    if (!e.target.closest(".menu-host")) closeMenus();
+    if (e.target.type === "checkbox" && !e.target.matches(":focus-visible")) e.target.blur();
+  });
+  byId("done-filter").onclick = closeMenus;
+  byId("reset-filter").onclick = () => {
+    if (state.activeTab === "relations") {
+      state.relationType = "root";
+      state.relationMinCount = 3;
+      state.relationHideCompleted = false;
+      byId("toggle-hide-completed").checked = false;
+    }
+    filterWords({ letter: "ALL", relation: "ALL" });
+  };
+  byId("reshuffle").onclick = () => filterWords({ order: "random", shuffle: true });
+  document.querySelectorAll("[data-order]").forEach(button => {
+    button.onclick = () => filterWords({ order: button.dataset.order });
+  });
+  document.querySelectorAll("[data-mode]").forEach(button => {
+    button.onclick = () => navigate(async () => {
+      if (state.studyMode === button.dataset.mode) return;
+      state.studyMode = button.dataset.mode;
+      state.tempRevealCard = false;
+      renderStudyView();
+      main.scrollTop = state.studyMode === "list" ? listScroll : 0;
+      await saveStudy();
+    });
+  });
+  main.addEventListener("scroll", () => {
+    if (state.studyMode === "list") scheduleSave();
+  }, { passive: true });
+  for (const [id, setting] of [["toggle-resume", "resume_study"], ["toggle-hints", "show_hints"]]) {
+    byId(id).onchange = async e => {
+      if (id === "toggle-hints") document.querySelector(".shortcut-bar").classList.toggle("hidden", !e.target.checked);
+      try {
+        await api().update_setting(setting, e.target.checked ? "1" : "0");
+      } catch {
+        showToast("设置未能保存，请检查数据库写入权限");
+      }
+    };
+  }
+  for (const id of ["chinese", "auto-speak"]) {
+    const control = byId("toggle-" + id);
+    const card = byId("card-" + id);
+    card.onchange = () => {
+      control.checked = card.checked;
+      control.dispatchEvent(new Event("change"));
+    };
+    control.addEventListener("change", () => { card.checked = control.checked; });
   }
 }
 
 function renderAlphaPills() {
   const container = document.getElementById("alpha-pills");
-  const letters = ["ALL", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"];
+  const letters = ["ALL", ...INITIALS];
   container.innerHTML = letters
     .map((ch) => {
       const label = ch === "ALL" ? "全部" : ch;
@@ -760,36 +1046,79 @@ function renderAlphaPills() {
   });
 }
 
+// Wait for release so Alt+Tab and other system shortcuts don't turn a card.
+function bindOptionNavigation() {
+  let tap = null;
+  const cancel = () => { tap = null; };
+
+  function canTurn(e) {
+    return !document.querySelector("dialog[open]") && studyReady && state.activeTab === "study" && state.studyMode === "card" &&
+      !document.hidden && !e.defaultPrevented && !e.isComposing && !e.ctrlKey && !e.metaKey &&
+      !e.getModifierState("AltGraph") && !e.target.isContentEditable &&
+      !e.target.closest?.("#lookup, input:not([type=checkbox]), textarea, select") &&
+      byId("lookup-panel").classList.contains("hidden") &&
+      !document.querySelector(".menu-host > button[aria-expanded=true]");
+  }
+
+  document.addEventListener("keydown", e => {
+    if (e.key === "Shift" && tap) {
+      tap.back = true;
+      return;
+    }
+    if (e.key !== "Alt") {
+      cancel();
+      return;
+    }
+    if (e.repeat) return;
+    if (tap || !canTurn(e)) {
+      cancel();
+      return;
+    }
+    tap = { code: e.code, back: e.shiftKey };
+    e.preventDefault();
+  });
+
+  document.addEventListener("keyup", e => {
+    if (!tap || e.key === "Shift") return;
+    const pending = tap;
+    cancel();
+    if (e.key !== "Alt" || pending.code !== e.code || !canTurn(e)) return;
+    e.preventDefault();
+    stepCard(pending.back || e.shiftKey ? -1 : 1);
+  });
+  window.addEventListener("blur", cancel);
+  document.addEventListener("visibilitychange", cancel);
+  document.addEventListener("pointerdown", cancel, true);
+  document.addEventListener("focusin", cancel);
+  document.addEventListener("compositionstart", cancel);
+}
+
 function bindEvents() {
   renderAlphaPills();
-  document.querySelectorAll(".nav-tab").forEach((btn) => {
+  document.querySelectorAll(".nav-tab[data-tab]").forEach((btn) => {
     btn.addEventListener("click", () => switchTab(btn.dataset.tab));
   });
 
   document.querySelectorAll(".book-pill").forEach((btn) => {
-    btn.addEventListener("click", () => switchBook(btn.dataset.book));
+    btn.addEventListener("click", () => toggleRange("book", btn.dataset.book));
   });
 
-  document.querySelectorAll("[data-order]").forEach((btn) => {
-    btn.addEventListener("click", async () => {
-      resetHistory();
-      state.orderMode = btn.dataset.order;
-      document.querySelectorAll("[data-order]").forEach((b) =>
-        b.classList.toggle("active", b === btn)
-      );
-      await api().update_setting("order_mode", state.orderMode);
-      await loadStudyWords(false);
-    });
-  });
+  bindMenus();
+  bindDictionary();
+  bindOptionNavigation();
 
-  document.querySelectorAll("[data-mode]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      state.studyMode = btn.dataset.mode;
-      document.querySelectorAll("[data-mode]").forEach((b) =>
-        b.classList.toggle("active", b === btn)
-      );
-      renderStudyView();
-    });
+  document.getElementById("toggle-auto-speak").addEventListener("change", async (e) => {
+    const toggle = e.target;
+    state.autoSpeak = toggle.checked;
+    syncCardSpeech();
+    toggle.disabled = byId("card-auto-speak").disabled = true;
+    try {
+      await api().update_setting("auto_speak", state.autoSpeak ? "1" : "0");
+    } catch {
+      showToast("自动发音设置未能保存，本次使用仍然有效");
+    } finally {
+      toggle.disabled = byId("card-auto-speak").disabled = false;
+    }
   });
 
   document.getElementById("toggle-chinese").addEventListener("change", async (e) => {
@@ -808,9 +1137,7 @@ function bindEvents() {
   document.querySelectorAll("[data-rel-type]").forEach((btn) => {
     btn.addEventListener("click", async () => {
       state.relationType = btn.dataset.relType;
-      document.querySelectorAll("[data-rel-type]").forEach((b) =>
-        b.classList.toggle("active", b === btn)
-      );
+      updateControls();
       state.activeClusterId = null;
       await loadClusters();
     });
@@ -819,9 +1146,7 @@ function bindEvents() {
   document.querySelectorAll("[data-min-count]").forEach((btn) => {
     btn.addEventListener("click", async () => {
       state.relationMinCount = Number(btn.dataset.minCount);
-      document.querySelectorAll("[data-min-count]").forEach((b) =>
-        b.classList.toggle("active", b === btn)
-      );
+      updateControls();
       state.activeClusterId = null;
       await loadClusters();
     });
@@ -848,6 +1173,11 @@ function bindEvents() {
       renderClusterDetail();
     });
 
+  byId("toggle-cluster-books").addEventListener("change", e => {
+    state.relationSelectedOnly = e.target.checked;
+    renderClusterDetail();
+  });
+
   let relSearchDebounce = null;
   document.getElementById("relation-search-input").addEventListener("input", (e) => {
     state.relationQuery = e.target.value;
@@ -866,7 +1196,8 @@ function bindEvents() {
     }
   });
 
-  document.getElementById("meaning-panel").addEventListener("click", () => {
+  document.getElementById("meaning-panel").addEventListener("click", e => {
+    if (e.target.closest(".extra-meanings")) return;
     if (!state.showChinese) {
       state.tempRevealCard = !state.tempRevealCard;
       renderStudyCard();
@@ -875,6 +1206,8 @@ function bindEvents() {
 
   document.getElementById("btn-prev").addEventListener("click", () => stepCard(-1));
   document.getElementById("btn-next").addEventListener("click", () => stepCard(1));
+  byId("btn-defer").onclick = deferCurrent;
+  byId("btn-go-deferred").onclick = () => switchTab("deferred");
   document.getElementById("btn-master").addEventListener("click", markCurrentMastered);
   document.getElementById("btn-favorite").addEventListener("click", toggleCurrentFavorite);
   document.getElementById("btn-speak").addEventListener("click", () => {
@@ -889,6 +1222,7 @@ function bindEvents() {
   document.getElementById("btn-load-more-study").addEventListener("click", () => {
     state.studyListLimit += 80;
     renderStudyList();
+    scheduleSave();
   });
 
   document.getElementById("btn-load-more-manage").addEventListener("click", () => {
@@ -896,7 +1230,6 @@ function bindEvents() {
     renderManageView();
   });
 
-  let searchDebounce = null;
   document.getElementById("search-input").addEventListener("input", (e) => {
     state.searchQuery = e.target.value;
     clearTimeout(searchDebounce);
@@ -906,8 +1239,14 @@ function bindEvents() {
   document.getElementById("toast-undo").addEventListener("click", () => queueChange("undo"));
 
   document.addEventListener("keydown", (e) => {
-    if (e.defaultPrevented || e.isComposing || e.target.isContentEditable ||
-        e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+    if (e.key === "Escape") {
+      closeMenus();
+      return;
+    }
+    if (e.target.matches?.(".extra-meanings summary") && e.key === " ") return;
+    if (e.target.closest?.("#lookup") || e.defaultPrevented || e.isComposing || e.target.isContentEditable ||
+        e.target.matches?.("input:not([type=checkbox])") ||
+        (e.target.type === "checkbox" && e.key === " ") || e.target.tagName === "TEXTAREA") return;
     const key = e.key.toLowerCase();
     if (e.ctrlKey && !e.altKey && !e.shiftKey && !e.metaKey && (key === "z" || key === "y")) {
       e.preventDefault();
@@ -915,20 +1254,25 @@ function bindEvents() {
       return;
     }
     if (e.ctrlKey || e.altKey || e.metaKey) return;
+    if (document.querySelector(".menu-host > button[aria-expanded=true]")) return;
+    if (!studyReady) return;
     if (state.activeTab !== "study" || state.studyMode !== "card") return;
 
-    if (["arrowleft", "arrowup", "a", "w"].includes(key)) {
-      e.preventDefault();
-      stepCard(-1);
-    } else if (["arrowright", "arrowdown", "d", "s"].includes(key)) {
-      e.preventDefault();
-      stepCard(1);
-    } else if (e.key === " ") {
+    if (e.key === " ") {
       e.preventDefault();
       if (!state.showChinese) {
         state.tempRevealCard = !state.tempRevealCard;
         renderStudyCard();
       }
+    } else if (key === "n" && !e.shiftKey) {
+      e.preventDefault();
+      if (!e.repeat && state.studyWords[state.studyIndex]) byId("note-new").click();
+    } else if (key === "l" && !e.shiftKey) {
+      e.preventDefault();
+      if (!e.repeat && state.studyWords[state.studyIndex]) byId("link-new").click();
+    } else if (key === "p" && !e.shiftKey) {
+      e.preventDefault();
+      if (!e.repeat) deferCurrent();
     } else if (key === "m") {
       e.preventDefault();
       markCurrentMastered();
@@ -950,22 +1294,33 @@ async function initApp() {
   bindEvents();
 
   const boot = await api().get_bootstrap_state();
+  wordNotes.init(boot.word_notes);
+  for (const button of document.querySelectorAll("#book-pills [data-book]")) {
+    const code = button.dataset.book;
+    const total = boot.book_stats[code]?.total || 0;
+    button.classList.toggle("hidden", !total && code !== "ALL");
+    const count = document.createElement("span");
+    count.className = "book-count";
+    count.textContent = total.toLocaleString("zh-CN");
+    button.append(count);
+  }
+  await personalLinks.init();
   state.showChinese = boot.settings.show_chinese !== "0";
+  state.autoSpeak = boot.settings.auto_speak === "1";
   state.activeBook = boot.settings.last_book || "ALL";
-  state.orderMode = boot.settings.order_mode || "seq";
 
   document.getElementById("toggle-chinese").checked = state.showChinese;
+  document.getElementById("toggle-auto-speak").checked = state.autoSpeak;
   document.getElementById("toggle-autostart").checked = Boolean(boot.autostart_enabled);
 
-  document.querySelectorAll(".book-pill").forEach((el) => {
-    el.classList.toggle("active", el.dataset.book === state.activeBook);
-  });
-  document.querySelectorAll("[data-order]").forEach((el) => {
-    el.classList.toggle("active", el.dataset.order === state.orderMode);
-  });
-
+  byId("card-chinese").checked = state.showChinese;
+  byId("card-auto-speak").checked = state.autoSpeak;
+  byId("toggle-hints").checked = boot.settings.show_hints !== "0";
+  document.querySelector(".shortcut-bar").classList.toggle("hidden", !byId("toggle-hints").checked);
+  byId("toggle-resume").checked = boot.settings.resume_study !== "0";
   updateStatsUI(boot.stats);
-  await loadStudyWords(false);
+  navigation = loadStudyWords({ resume: byId("toggle-resume").checked });
+  await navigation;
 }
 
 window.addEventListener("pywebviewready", initApp);
