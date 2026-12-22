@@ -1,20 +1,25 @@
 # WordBook · 离线背单词
 
-WordBook 是一款 Windows 桌面背单词工具。可以按四级、六级、考研、雅思、托福或 GRE词库逐词学习，也可以把拼写相近的词放在一起比较。词库、收藏和学习进度都保存在本机。
+WordBook 是一款 Windows 桌面背单词工具。可以按四级、六级、考研、雅思、托福或 GRE 词库逐词学习，也可以把拼写相近的词放在一起比较。词库、收藏和学习进度都保存在本机。
 
-**[下载 Windows x64 版 · v1.2.0](https://github.com/mpz-zzz/WordBook/releases/download/v1.2.0/WordBook-v1.2.0-win-x64.zip)**　·　[所有发行版](https://github.com/mpz-zzz/WordBook/releases)
+**[下载 Windows x64 版 · v1.2.1](https://github.com/mpz-zzz/WordBook/releases/download/v1.2.1/WordBook-v1.2.1-win-x64.zip)**　·　[所有发行版](https://github.com/mpz-zzz/WordBook/releases)
 
-完整解压到可写文件夹，双击 `WordBook.exe` 即可体验 9 个示例词，无需安装 Python。请保留 `_internal` 和 `data` 文件夹。
+完整解压到可写文件夹，双击 `WordBook.exe` 即可开始背词。无需安装 Python、联网下载词书或运行建库工具。请保留 `_internal` 和 `data` 文件夹。
+
+**六本考试词书已内置，共 16,195 个不同单词。** 点击右上角「全部词库」即可多选。多本词书中相同的词只学一次，学习进度共享。
+
+| 四级 | 六级 | 考研 | 雅思 | 托福 | GRE |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 3,739 | 2,078 | 4,533 | 3,427 | 9,212 | 7,199 |
+
+按 `Ctrl + F` 即可离线查找所有内置单词。需要查询这些词书以外的词条时，可[安装扩展词典](#背词时查词典)。
+
+**从旧版升级**　先退出软件并备份旧版的整个 `data` 文件夹。请把新版解压到新目录。
+
+- 旧版只有 9 个示例词时，直接打开新版即可。把旧库复制过来会覆盖内置的完整词库。
+- 已有完整词库和进度的 v1.2.0 用户可以继续使用原版。本次更新的是随包词库。若要迁移，复制备份的 `vocab.db` 和 `associations.db`（如有）至新版 `data`，这会沿用旧库及进度，两套数据库不会自动合并。
 
 **修复 v1.0.0 启动报错**　如果看到 `Failed to resolve Python.Runtime.Loader.Initialize`，请下载上方的新版并解压到新目录。新版将 .NET 界面组件封装在主程序中，无需更改 Windows 安全设置。
-
-**导入词库**　压缩包内有 `BuildVocabulary.exe` 和 `使用说明.txt`。完整词书需自行准备。如需沿用旧进度和自建关联，先退出程序并备份旧版的 `data/vocab.db` 和 `data/associations.db`（如有），再将备份的文件复制到新目录的 `data` 文件夹，替换其中的示例库。
-
-**从旧版升级**　保留旧库即可继续学习。旧卡片要补全释义，还需用原始词书重新合并。请先退出 WordBook，在解压的 WordBook 文件夹内打开 PowerShell，按[导入词库](#在本地导入词库)的说明准备原始 ZIP。可选的 ECDICT 文件放在 data 文件夹。运行下方命令后，核对输出并将生成的 vocab-expanded.db 改名为 vocab.db。请先把原来的 vocab.db 移到备份目录。
-
-~~~powershell
-.\BuildVocabulary.exe --extend-from data\vocab.db --output data\vocab-expanded.db
-~~~
 
 **[从源码试用](#从源码试用)** · [卡片快捷键](#卡片快捷键) · [用 Python 导入词库](#在本地导入词库)
 
@@ -97,9 +102,11 @@ WordBook 是一款 Windows 桌面背单词工具。可以按四级、六级、�
 
 [![关联学习界面，左侧选择形近易混词组，右侧对照单词、释义和例句](docs/images/related-words.png)](docs/images/related-words.png)
 
-截图展示的是导入完整词库后的使用效果，界面和按钮位置可能随版本更新而变化。源码附带 9 个自编示例词，试用时无需下载外部词库。
+截图仅供参考，界面和按钮位置可能随版本更新而变化。
 
 ## 从源码试用
+
+以下命令仅供开发者用 9 个自编示例词测试。直接背词请下载页面顶部的 Windows 版，GitHub 的 Source code 压缩包不含预建词库。
 
 建议使用 Python 3.13 和带有 WebView2 运行时的 Windows 系统。项目要求 Python 3.11 或更高版本。在项目根目录打开 PowerShell，依次运行以下命令。
 
@@ -137,7 +144,7 @@ py -3.13 -m venv .venv
 
 ## 在本地导入词库
 
-导入脚本适配 [kajweb/dict](https://github.com/kajweb/dict) 的逐行 JSON 格式。原始词书及由其生成的数据库均未随本项目分发。请只使用有权使用的词库，发布应用时请单独核实数据的再分发许可。
+导入脚本适配 [kajweb/dict](https://github.com/kajweb/dict) 的逐行 JSON 格式。Windows 版已包含六本词书生成的数据库，无需重复导入。以下操作仅供自定义词库或从源码构建使用。原始 ZIP 不随包提供。请只使用有权使用的词库，发布应用时请单独核实数据的再分发许可。
 
 在项目根目录下创建 `raw_books` 文件夹，放入前三个 ZIP 文件。后三个词书可以按需放入，均无需解压。
 
@@ -182,11 +189,13 @@ py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m pytest -q
 ~~~
 
-使用 PyInstaller 生成 Windows 便携版。请在全新的打包目录中执行以下命令。主程序内置界面和 Python.NET 组件，建库工具使用 `_internal` 目录中的运行库。
+使用 PyInstaller 生成 Windows 便携版。请在全新的打包目录中执行以下命令。发行版需备齐上文的六本词书，并在项目根目录的 data 文件夹准备 ECDICT 的 `stardict.db` 和 `LICENSE-ECDICT.txt`。建库脚本会拒绝覆盖已有 data 目录。主程序内置界面和 Python.NET 组件，建库工具使用 `_internal` 目录中的运行库。
 
 ~~~powershell
 .\.venv\Scripts\python.exe -m PyInstaller WordBook.spec
-.\dist\WordBook\BuildVocabulary.exe --demo
+.\.venv\Scripts\python.exe scripts\build_release_vocab.py --dictionary .\data\stardict.db
+New-Item -ItemType Directory -Force -Path .\dist\WordBook\licenses
+Copy-Item -LiteralPath .\data\LICENSE-ECDICT.txt -Destination .\dist\WordBook\licenses
 Copy-Item -LiteralPath .\LICENSE -Destination .\dist\WordBook\LICENSE
 ~~~
 
@@ -197,11 +206,11 @@ Copy-Item -LiteralPath .\LICENSE -Destination .\dist\WordBook\LICENSE
 ## 数据与隐私
 
 - 源码模式在项目根目录读写 `data/vocab.db`，便携版在 EXE 所在目录读写同名文件。
-- 分享前请使用全新生成的示例库。请勿提交个人数据库、备份、原始词书或用过的便携版目录。
+- 分享前请使用仅由原始词书和词典全新生成的学习库。请勿提交个人数据库、备份、原始词书或用过的便携版目录。
 - 开启自启动后，程序会把启动命令写入当前 Windows 用户的启动项。移动或移除程序前可以先在设置中关闭该选项。
 
 ## 开源许可
 
 WordBook 的原创代码采用 [MIT 许可证](LICENSE)。分发软件副本或其中的实质性部分时，请保留版权声明和许可声明。
 
-第三方依赖和外部词库各自适用原有许可。上述 MIT 许可证不涵盖从 [kajweb/dict](https://github.com/kajweb/dict) 导入的词条、释义、例句等内容。
+发行版中的六本有道考试词书来自 [kajweb/dict](https://github.com/kajweb/dict)，部分释义来自 [ECDICT](https://github.com/skywind3000/ECDICT)，其 MIT 许可见发行包中的 `licenses/LICENSE-ECDICT.txt`。第三方依赖和外部词库各自适用原有许可。WordBook 的 MIT 许可证不涵盖从 [kajweb/dict](https://github.com/kajweb/dict) 导入的词条、释义、例句等内容。

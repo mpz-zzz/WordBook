@@ -7,7 +7,36 @@ from pathlib import Path
 
 import pytest
 
-from scripts.build_vocab_db import build_database, parse_word_entry
+from scripts.build_vocab_db import DEFAULT_BOOKS, EXTRA_BOOKS, build_database, parse_word_entry
+from scripts.build_release_vocab import build_release
+
+
+def test_release_requires_six_books_and_preserves_existing_data(tmp_path):
+    from contextlib import closing
+
+    destination = tmp_path / "release"
+    dictionary = tmp_path / "stardict.db"
+    with closing(sqlite3.connect(dictionary)) as db:
+        db.execute("CREATE TABLE stardict(word TEXT, translation TEXT)")
+        db.execute("INSERT INTO stardict VALUES ('sandwich', 'n. 三明治')")
+        db.commit()
+    for i, (_, path) in enumerate(DEFAULT_BOOKS + EXTRA_BOOKS):
+        if i == 5:
+            with pytest.raises(FileNotFoundError):
+                build_release(tmp_path, dictionary, destination)
+            assert not destination.exists()
+        with zipfile.ZipFile(tmp_path / path.name, "w") as archive:
+            archive.writestr("book.json", _make_entry("sandwich", 1, "夹心面包"))
+    build_release(tmp_path, dictionary, destination)
+    output = destination / "data" / "vocab.db"
+    with closing(sqlite3.connect(output)) as db:
+        assert db.execute("SELECT count(DISTINCT book_code) FROM word_books").fetchone() == (6,)
+        assert "三明治" in db.execute("SELECT trans_json FROM words").fetchone()[0]
+        assert not db.execute("SELECT 1 FROM word_progress").fetchone()
+    before = output.read_bytes()
+    with pytest.raises(FileExistsError):
+        build_release(tmp_path, dictionary, destination)
+    assert output.read_bytes() == before
 
 
 def _make_entry(head: str, rank: int, tran: str, sentence: str = "Test sentence.") -> str:
