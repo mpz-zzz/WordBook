@@ -13,6 +13,7 @@ import webview
 from wordbook.api import WordBookAPI
 from wordbook.autostart import AutoStartManager
 from wordbook.db import VocabDB
+from wordbook.floating import FloatingButton, LaunchSignal
 
 
 def resolve_runtime_paths() -> tuple[Path, Path, Path | str]:
@@ -66,13 +67,22 @@ def main() -> None:
     except (OSError, sqlite3.Error) as exc:
         _show_error_dialog("WordBook 无法打开词库", f"请检查目录写入权限和磁盘空间。\n{exc}")
         return
-    autostart = AutoStartManager()
-    api = WordBookAPI(db=db, autostart=autostart, launch_target=launch_target)
+    login = "--autostart" in sys.argv[1:]
+    signal = LaunchSignal(db_path, login)
+    if signal.existing:
+        signal.close()
+        return
+    floating = FloatingButton(db, ui_dir / "wordbook.ico", signal)
+    start_hidden = login and floating.enabled
+    api = WordBookAPI(db=db, autostart=AutoStartManager(), launch_target=launch_target,
+                      floating=floating, quiet_start=start_hidden)
 
     window = webview.create_window(
         title="WordBook · 背单词",
         url=index_html.as_uri(),
         js_api=api,
+        hidden=start_hidden,
+        maximized=True,
         width=1120,
         height=760,
         min_size=(880, 620),
@@ -92,6 +102,9 @@ def main() -> None:
 
     def on_closing():
         nonlocal closing
+        if floating.enabled and not floating.exiting:
+            window.native.Hide()
+            return False
         if flushed.is_set() or not window.events.loaded.is_set():
             return True
         if not closing:
@@ -100,7 +113,11 @@ def main() -> None:
         return False
 
     window.events.closing += on_closing
-    webview.start(debug=False)
+    window.events.before_show += floating.attach
+    try:
+        webview.start(debug=False, icon=str(ui_dir / "wordbook.ico"))
+    finally:
+        signal.close()
 
 
 if __name__ == "__main__":

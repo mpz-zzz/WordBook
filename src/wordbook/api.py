@@ -7,7 +7,7 @@ from pathlib import Path
 from urllib.parse import urlencode
 from typing import Any
 
-from wordbook.autostart import AutoStartManager
+from wordbook.autostart import AutoStartManager, login_command
 from wordbook.db import VALID_BOOKS, VocabDB
 from wordbook.links import PersonalLinks
 from wordbook.dictionary import lookup, normalize_query
@@ -21,8 +21,12 @@ class WordBookAPI:
         db: VocabDB,
         autostart: AutoStartManager,
         launch_target: Path | str,
+        floating=None,
+        quiet_start: bool = False,
     ) -> None:
         self._db = db
+        self._floating = floating
+        self._quiet_start = quiet_start
         self._autostart = autostart
         self._launch_target = launch_target
         self._links = PersonalLinks(db.db_path)
@@ -40,7 +44,33 @@ class WordBookAPI:
         return self._db.save_word_note(word, note)
 
     def lookup(self, text: str) -> dict[str, Any]:
-        return lookup(self._db.db_path, text)
+        query = normalize_query(text)
+        result = self._db.glossary.lookup(query, lookup(self._db.db_path, query))
+        result["card"] = self._db.lookup_card(query) if result["entry"] else None
+        return result
+
+    def get_glossary(self):
+        return self._db.glossary.snapshot()
+
+    def import_glosses(self, files, apply=False):
+        try:
+            return self._db.glossary.batches(files, apply is True)
+        except (ValueError, OSError, RecursionError) as exc:
+            return {"error": str(exc)}
+
+    def undo_glosses(self):
+        try:
+            self._db.glossary.undo()
+            return {"ok": True}
+        except (ValueError, OSError, RecursionError) as exc:
+            return {"error": str(exc)}
+
+    def save_gloss(self, word, entry):
+        try:
+            self._db.glossary.save_personal(word, entry)
+            return {"ok": True}
+        except (ValueError, OSError) as exc:
+            return {"error": str(exc)}
 
     def open_oxford(self, text: str) -> bool:
         """Open the official site in the default browser only on explicit request."""
@@ -59,6 +89,8 @@ class WordBookAPI:
             "stats": self._db.get_stats(active_book),
             "word_notes": self._db.word_notes(),
             "book_stats": {code: self._db.get_stats(code) for code in VALID_BOOKS},
+            "floating_enabled": bool(self._floating and self._floating.enabled),
+            "quiet_start": self._quiet_start,
             "autostart_enabled": self._autostart.is_enabled(),
         }
 
@@ -86,6 +118,8 @@ class WordBookAPI:
         return self._db.open_study(book, order, letter, relation_filter, shuffle, resume)
 
     def save_study(self, book, order, letter, relation_filter, mode, word, index, scroll, limit):
+        if self._floating and self._floating.waiting_for_open:
+            return
         self._db.save_study(book, order, letter, relation_filter, mode, word, index, scroll, limit)
 
     def list_words(
@@ -177,10 +211,24 @@ class WordBookAPI:
         """Return clusters associated with a single word."""
         return self._db.get_word_clusters(int(word_id))
 
+    def set_floating(self, enabled: bool) -> dict[str, Any]:
+        if self._floating is None:
+            return {"ok": False, "enabled": False}
+        result = self._floating.set_enabled(bool(enabled))
+        if result["ok"] and enabled:
+            # Upgrade the old Run entry only if it points to this installation.
+            command = login_command(self._launch_target)
+            try:
+                if self._autostart.store.get_value(self._autostart.value_name) == command.removesuffix(" --autostart"):
+                    self._autostart.enable(command)
+            except OSError:
+                result["error"] = "请重新开启开机自启，以便登录时只显示悬浮窗"
+        return result
+
     def set_autostart(self, enabled: bool) -> dict[str, Any]:
         """Toggle Windows auto-start registration."""
         try:
-            current = self._autostart.set_enabled(bool(enabled), self._launch_target)
+            current = self._autostart.set_enabled(bool(enabled), login_command(self._launch_target))
             return {"ok": True, "enabled": current}
         except OSError as exc:
             return {

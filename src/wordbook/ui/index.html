@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="wordbook.svg" />
   <title>WordBook · 背单词</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="app-shell">
     <header class="topbar">
-      <div class="brand"><span class="brand-icon">W</span><span class="brand-title">WordBook</span></div>
+      <div class="brand"><img class="brand-icon" src="wordbook.svg" alt="" /><span class="brand-title">WordBook</span></div>
       <nav class="nav-tabs" aria-label="主功能导航">
         <button class="nav-tab active" data-tab="study">背单词 <span class="badge" id="badge-study">0</span></button>
         <button class="nav-tab" data-tab="relations">关联学习</button>
@@ -27,8 +28,8 @@
         <div id="lookup" class="search-box">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>
           <input type="search" id="lookup-input" placeholder="中英文查词" aria-label="中文反查、英文查词和拼写建议" autocomplete="off"
-                 aria-controls="lookup-panel" aria-keyshortcuts="Control+F" spellcheck="false" maxlength="100" />
-          <kbd>Ctrl F</kbd>
+                 aria-controls="lookup-panel" spellcheck="false" maxlength="100" />
+          <kbd></kbd>
           <section id="lookup-panel" class="menu hidden" aria-label="查词结果">
             <div class="lookup-head">
               <button id="lookup-back" class="text-btn hidden">← 返回候选</button>
@@ -128,7 +129,11 @@
             <label class="switch-pill">显示中文<input type="checkbox" id="toggle-chinese" checked/><span class="switch-slider"></span></label>
             <label class="switch-pill">自动发音<input type="checkbox" id="toggle-auto-speak"/><span class="switch-slider"></span></label>
             <label class="switch-pill">底部快捷键提示<input type="checkbox" id="toggle-hints" checked/><span class="switch-slider"></span></label>
+            <label class="switch-pill">桌面悬浮窗<input type="checkbox" id="toggle-floating" aria-describedby="floating-help"/><span class="switch-slider"></span></label>
             <label class="switch-pill">开机自启<input type="checkbox" id="toggle-autostart"/><span class="switch-slider"></span></label>
+            <p id="floating-help" hidden>单击 W 打开或收起主窗口，拖动可移动。点 × 收起，右键 W 可退出。开启自启后，登录时只显示悬浮窗。</p>
+            <button id="gloss-open" aria-haspopup="dialog">中文释义管理<span aria-hidden="true">›</span></button>
+            <button id="shortcut-open" aria-haspopup="dialog" aria-controls="shortcut-dialog">自定义快捷键<span aria-hidden="true">›</span></button>
           </section>
         </div>
       </div>
@@ -160,8 +165,8 @@
                 <span class="switch-slider"></span>
                 <span class="switch-label">自动发音</span>
               </label>
-              <button class="icon-btn" id="btn-speak" title="朗读发音 (V)">🔊 发音</button>
-              <button class="icon-btn" id="btn-favorite" title="收藏 / 取消收藏 (F)">☆ 收藏</button>
+              <button class="icon-btn" id="btn-speak" data-action-title="朗读发音">🔊 发音</button>
+              <button class="icon-btn" id="btn-favorite" data-action-title="收藏 / 取消收藏">☆ 收藏</button>
             </div>
           </div>
 
@@ -174,7 +179,7 @@
           <!-- 中文释义与例句区域 -->
           <div class="meaning-panel" id="meaning-panel">
             <div class="meaning-mask" id="meaning-mask">
-              <div class="mask-tip">中文释义已隐藏 — 点击此处或按 <kbd>Space</kbd> 查看</div>
+              <div class="mask-tip">中文释义已隐藏 — 点击此处或按 <kbd></kbd> 查看</div>
             </div>
             <div class="meaning-body" id="meaning-body">
               <div class="trans-list" id="card-trans"></div>
@@ -190,17 +195,17 @@
           </div>
 
           <div class="card-relations">
-            <button id="note-new" class="rel-chip" aria-keyshortcuts="N">＋ 笔记 (N)</button>
-            <button id="link-new" class="rel-chip" aria-keyshortcuts="L">＋ 关联 (L)</button>
+            <button id="note-new" class="rel-chip">＋ 笔记</button>
+            <button id="link-new" class="rel-chip">＋ 关联</button>
             <button id="link-current" class="rel-chip hidden"></button>
             <div id="card-relations" class="hidden"></div>
           </div>
 
           <div class="card-actions">
-            <button class="btn btn-secondary" id="btn-prev" title="上一个 (Shift + Option / Alt)" aria-keyshortcuts="Shift+Alt">← 上一个</button>
-            <button class="btn btn-secondary" id="btn-defer" title="在所有词库暂停学习，可从「我的词库 → 暂不背」移回 (P)" aria-keyshortcuts="P">暂不背</button>
-            <button class="btn btn-master" id="btn-master" title="标熟后将不再显示在背单词界面 (M)">✓ 标熟并移出</button>
-            <button class="btn btn-primary" id="btn-next" title="下一个 (Option / Alt)" aria-keyshortcuts="Alt">下一个 →</button>
+            <button class="btn btn-secondary" id="btn-prev" data-action-title="上一个">← 上一个</button>
+            <button class="btn btn-secondary" id="btn-defer" data-action-title="在所有词库暂停学习，可从「我的词库 → 暂不背」移回">暂不背</button>
+            <button class="btn btn-master" id="btn-master" data-action-title="标熟后将不再显示在背单词界面">✓ 标熟并移出</button>
+            <button class="btn btn-primary" id="btn-next" data-action-title="下一个">下一个 →</button>
           </div>
         </div>
 
@@ -214,17 +219,7 @@
           </div>
         </div>
 
-        <div class="shortcut-bar">
-          <span title="Windows 键盘按 Shift + Alt"><kbd>Shift+Option</kbd> 上一个</span>
-          <span title="Windows 键盘按 Alt"><kbd>Option</kbd> 下一个</span>
-          <span><kbd>Space</kbd> 显隐中文</span>
-          <span><kbd>P</kbd> 暂不背</span>
-          <span><kbd>M</kbd> 标熟移出</span>
-          <span><kbd>Ctrl</kbd>+<kbd>Z</kbd> 撤销</span>
-          <span><kbd>Ctrl</kbd>+<kbd>Y</kbd> 重做</span>
-          <span><kbd>F</kbd> 收藏</span>
-          <span><kbd>V</kbd> 发音</span>
-        </div>
+        <div class="shortcut-bar"></div>
       </section>
 
       <!-- 2. 背单词 · 速览列表模式 -->
@@ -299,7 +294,7 @@
     <!-- Toast 提示（支持撤销误标熟） -->
     <div class="toast hidden" id="toast">
       <span id="toast-msg"></span>
-      <button class="toast-undo hidden" id="toast-undo" aria-keyshortcuts="Control+Z">撤销 (Ctrl+Z)</button>
+      <button class="toast-undo hidden" id="toast-undo">撤销</button>
     </div>
   </div>
 
@@ -331,6 +326,50 @@
       <button class="btn btn-primary btn-sm" id="link-save">保存关联</button>
     </div>
   </dialog>
+  <dialog id="shortcut-dialog" aria-labelledby="shortcut-title">
+    <h2 id="shortcut-title">自定义快捷键</h2>
+    <p>点击右侧按键，再按下新的快捷键。支持 Ctrl、Shift 组合键。</p>
+    <p>Option 对应 Windows 的 Alt。「显隐中文」仅切换当前卡片，换词后按「显示中文」设置显示。</p>
+    <div id="shortcut-grid"></div>
+    <div class="shortcut-feedback">
+      <span id="shortcut-status" role="status"></span>
+      <button id="shortcut-swap" hidden>交换按键</button>
+    </div>
+    <div class="shortcut-actions">
+      <button id="shortcut-reset">恢复默认</button>
+      <button id="shortcut-cancel" class="btn btn-secondary btn-sm">取消</button>
+      <button id="shortcut-save" class="btn btn-primary btn-sm">保存</button>
+    </div>
+  </dialog>
+  <dialog class="gloss-dialog" id="gloss-manager" aria-labelledby="gloss-title">
+    <h2 id="gloss-title">中文释义管理</h2>
+    <p id="gloss-count"></p>
+    <p>选择校订结果 JSON 文件，可一次导入多批。个人修正优先显示，原词库和学习记录保留。</p>
+    <input id="gloss-files" type="file" multiple accept=".json" hidden>
+    <button id="gloss-pick" class="btn btn-secondary btn-sm">选择校订文件…</button>
+    <p id="gloss-info" role="status"></p>
+    <div id="gloss-sample"></div>
+    <div class="gloss-actions">
+      <button id="gloss-undo" class="gloss-link">撤销上次导入</button>
+      <button id="gloss-close" class="btn btn-secondary btn-sm">关闭</button>
+      <button id="gloss-apply" class="btn btn-primary btn-sm" disabled>确认导入</button>
+    </div>
+  </dialog>
+  <dialog class="gloss-dialog" id="gloss-editor" aria-labelledby="gloss-edit-title">
+    <h2 id="gloss-edit-title"></h2>
+    <p>个人修正只保存在本机，优先于导入的释义。原词库始终可查看。</p>
+    <label>核心提示（可选）<input id="gloss-core" maxlength="50" placeholder="一句话概括单词的核心意思"></label>
+    <div id="gloss-rows"></div>
+    <button class="gloss-link" id="gloss-add">＋ 添加义项</button>
+    <p id="gloss-msg" role="status"></p>
+    <div class="gloss-actions">
+      <button class="gloss-link" id="gloss-reset">清除个人修正</button>
+      <button id="gloss-cancel" class="btn btn-secondary btn-sm">取消</button>
+      <button id="gloss-save" class="btn btn-primary btn-sm">保存修正</button>
+    </div>
+  </dialog>
+  <script src="glossary.js"></script>
+  <script src="shortcuts.js"></script>
   <script src="notes.js"></script>
   <script src="links.js"></script>
   <script src="dictionary.js"></script>

@@ -14,6 +14,7 @@ gui = EXE(
     app.datas,
     [],
     name='WordBook',
+    icon='src/wordbook/ui/wordbook.ico',
     console=False,
     upx=False,
 )

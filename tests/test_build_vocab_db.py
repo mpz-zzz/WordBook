@@ -9,6 +9,7 @@ import pytest
 
 from scripts.build_vocab_db import DEFAULT_BOOKS, EXTRA_BOOKS, build_database, parse_word_entry
 from scripts.build_release_vocab import build_release
+from wordbook.glossary import Glossary, batch_id
 
 
 def test_release_requires_six_books_and_preserves_existing_data(tmp_path):
@@ -27,8 +28,15 @@ def test_release_requires_six_books_and_preserves_existing_data(tmp_path):
             assert not destination.exists()
         with zipfile.ZipFile(tmp_path / path.name, "w") as archive:
             archive.writestr("book.json", _make_entry("sandwich", 1, "夹心面包"))
-    build_release(tmp_path, dictionary, destination)
+    revised = {"sandwich": {"core": "", "main": [["n", "三明治"]], "extra": [["v", "把…夹在中间"]]}}
+    batch = tmp_path / f"batch_0001_{batch_id(revised)}.json"
+    batch.write_text(json.dumps(revised), encoding="utf8")
+    build_release(tmp_path, dictionary, destination, glossary_dir=tmp_path)
     output = destination / "data" / "vocab.db"
+    assert {f.name for f in output.parent.iterdir()} == {"vocab.db", "meanings.json"}
+    glossary = Glossary(output.parent, revised)
+    assert glossary.entries == revised
+    assert not glossary.snapshot()["canUndo"]
     with closing(sqlite3.connect(output)) as db:
         assert db.execute("SELECT count(DISTINCT book_code) FROM word_books").fetchone() == (6,)
         assert "三明治" in db.execute("SELECT trans_json FROM words").fetchone()[0]

@@ -11,6 +11,7 @@ from string import ascii_uppercase
 from typing import Any
 
 from wordbook.schema import init_schema
+from wordbook.glossary import Glossary
 
 VALID_BOOKS = ("ALL", "CET4", "CET6", "KaoYan", "IELTS", "TOEFL", "GRE")
 VALID_SCOPES = ("study", "favorite", "mastered", "deferred", "all")
@@ -101,10 +102,15 @@ class VocabDB:
             raise FileNotFoundError(f"词库数据库不存在: {self.db_path}")
         with self._connect() as conn:
             init_schema(conn)
+            words = [r[0] for r in conn.execute("SELECT head_word_lower FROM words")]
+        self.glossary = Glossary(self.db_path.parent, words)
 
     def _connect(self) -> sqlite3.Connection:
         conn = sqlite3.connect(self.db_path)
         conn.row_factory = sqlite3.Row
+        # Use a snapshot for each query. A newly imported batch takes effect on the next connection.
+        search = getattr(self, "glossary", None)
+        conn.create_function("wb_gloss", 1, (search.search if search else {}).get)
         conn.execute("PRAGMA foreign_keys = ON")
         return conn
 
@@ -270,6 +276,13 @@ class VocabDB:
             relation_filter=relation_filter,
         )
 
+    def lookup_card(self, spelling: str) -> dict[str, Any] | None:
+        """Match a book headword even if it is hidden from the current study queue."""
+        rows = self._query_words("all", "ALL", "", exact=spelling.lower())
+        if rows and set(rows[0]["books"]).intersection(VALID_BOOKS[1:]):
+            return rows[0]
+        return None
+
     def _query_words(
         self,
         scope: str,
@@ -278,6 +291,7 @@ class VocabDB:
         limit: int | None = None,
         letter: str = "ALL",
         relation_filter: str = "ALL",
+        exact: str | None = None,
     ) -> list[dict[str, Any]]:
         if scope not in VALID_SCOPES:
             raise ValueError(f"Invalid scope: {scope}")
@@ -324,11 +338,14 @@ class VocabDB:
             )
             params.append(relation_filter)
 
+        if exact is not None:
+            conditions.append("w.head_word_lower = ?")
+            params.append(exact)
         q = query.strip().lower()
         if q:
-            conditions.append("(w.head_word_lower LIKE ? OR w.trans_json LIKE ?)")
+            conditions.append("(w.head_word_lower LIKE ? OR w.trans_json LIKE ? OR wb_gloss(w.head_word_lower) LIKE ?)")
             like = f"%{q}%"
-            params.extend([like, like])
+            params.extend([like, like, like])
 
         where_clause = f"WHERE {' AND '.join(conditions)}" if conditions else ""
 
@@ -497,10 +514,10 @@ class VocabDB:
                 """(LOWER(visible_title) LIKE ? OR LOWER(visible_subtitle) LIKE ? OR EXISTS (
                     SELECT 1 FROM study_members m4 JOIN words w4 ON w4.id = m4.word_id
                     WHERE m4.cluster_id = c.id
-                      AND (w4.head_word_lower LIKE ? OR w4.trans_json LIKE ?)
+                      AND (w4.head_word_lower LIKE ? OR w4.trans_json LIKE ? OR wb_gloss(w4.head_word_lower) LIKE ?)
                 ))"""
             )
-            params.extend([f"%{q}%"] * 4)
+            params.extend([f"%{q}%"] * 5)
         if hide_completed:
             having.append("remaining_count > 0")
         limit_clause = f"LIMIT {int(limit)}" if limit and limit > 0 else ""

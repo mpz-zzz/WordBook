@@ -174,7 +174,7 @@ const personalLinks = (() => {
         renderDetail(group);
       });
       node.classList.toggle("active", focus === m.key);
-      node.title = m.word + "\n" + m.meaning;
+      node.title = m.word + "\n" + glossUI.meaning(m);
       node.style.left = pos.get(m.key).x + "px";
       node.style.top = pos.get(m.key).y + "px";
       canvas.append(node);
@@ -191,7 +191,7 @@ const personalLinks = (() => {
     row.append(make("strong", "", selected.word),
       button("rel-chip", "发音", () => speakWord(selected.word)),
       button("btn btn-primary btn-sm", "＋ 继续关联", () => open(selected.word)));
-    header.append(row, wordNotes.control(selected.word), make("p", "link-meaning", selected.meaning),
+    header.append(row, wordNotes.control(selected.word), make("p", "link-meaning", glossUI.meaning(selected)),
       graph(group), make("p", "link-caption", "点击单词查看释义或继续关联 · " +
         group.members.length + " 个单词，" + group.edges.length + " 条关联"));
     pane.replaceChildren(header);
@@ -215,7 +215,7 @@ const personalLinks = (() => {
   function render() {
     const list = byId("link-list"), pane = byId("link-detail");
     const q = key(byId("link-filter").value);
-    const matches = groups.filter(g => g.members.some(m => m.key.includes(q) || key(m.meaning).includes(q))
+    const matches = groups.filter(g => g.members.some(m => m.key.includes(q) || key(m.meaning).includes(q) || key(glossUI.meaning(m)).includes(q))
       || g.edges.some(e => key(e.note).includes(q)));
     list.replaceChildren();
     if (!matches.length) {
@@ -276,10 +276,9 @@ const personalLinks = (() => {
       : first || second ? "将加入已有的关联组（当前 " + (first || second).members.length + " 词）。"
       : "保存后可在「关联学习 → 我的关联」中查看。";
   }
-  function search() {
+  function search(query = byId("link-search").value.trim()) {
     resetSearch();
     target = "";
-    const query = byId("link-search").value.trim();
     const status = byId("link-status");
     byId("link-to").textContent = "待选择";
     byId("link-note").disabled = true;
@@ -301,7 +300,7 @@ const personalLinks = (() => {
         const k = key(word);
         if (k !== key(source) && !choices.get(k)?.gloss) choices.set(k, {word, gloss});
       }
-      if (result.entry) add(result.entry.word, result.entry.translation || result.entry.definition);
+      if (result.entry) add(result.entry.word, result.entry.revised || result.entry.translation || result.entry.definition);
       for (const m of result.matches) add(m.word, m.translation);
       for (const word of result.suggestions) add(word, "");
       for (const {word, gloss} of choices.values()) {
@@ -353,7 +352,7 @@ const personalLinks = (() => {
     }
     dialog.close();
     if (state.activeTab === "study") {
-      const current = state.studyWords[state.studyIndex];
+      const current = currentCard();
       if (current) card(current.head_word);
     } else {
       focus = groupOf(key(source)) ? key(source) : key(target);
@@ -384,7 +383,13 @@ const personalLinks = (() => {
       next.scrollTo(scrollLeft, scrollTop);
     });
     const dialog = byId("link-dialog");
-    dialog.onclose = () => { if (!dialog.open) resetSearch(); };
+    let composing = false;
+    dialog.onclose = () => {
+      if (!dialog.open) {
+        composing = false;
+        resetSearch();
+      }
+    };
     dialog.oncancel = e => { if (busy) e.preventDefault(); };
     dialog.onkeydown = e => {
       e.stopPropagation();
@@ -400,10 +405,21 @@ const personalLinks = (() => {
     byId("link-save").onclick = () => save(false);
     byId("link-remove").onclick = () => save(true);
     const input = byId("link-search");
-    input.oninput = e => { if (!e.isComposing) search(); };
-    input.oncompositionend = search;
+    // WebView2 may send the last input while the IME is still composing.
+    // Invalidate the previous selection and pending lookup before the new commit.
+    input.addEventListener("compositionstart", () => {
+      composing = true;
+      search("");
+    });
+    input.addEventListener("compositionend", () => {
+      composing = false;
+      if (dialog.open) search();
+    });
+    input.addEventListener("input", e => {
+      if (!composing && !e.isComposing) search();
+    });
     input.onkeydown = e => {
-      if (e.isComposing || e.keyCode === 229 || e.ctrlKey) return;
+      if (composing || e.isComposing || e.keyCode === 229 || e.ctrlKey) return;
       const rows = [...byId("link-results").children];
       if (!rows.length) return;
       if (e.key === "Enter") {

@@ -10,6 +10,14 @@ RUN_KEY_PATH = r"Software\Microsoft\Windows\CurrentVersion\Run"
 APP_VALUE_NAME = "WordBook"
 
 
+def login_command(target: Path | str) -> str:
+    """Accept the executable path or a quoted Python + script command."""
+    command = str(target).strip()
+    if not command.startswith('"'):
+        command = f'"{command}"'
+    return command + " --autostart"
+
+
 class RegistryStore(Protocol):
     """Minimal registry value adapter for testability."""
 

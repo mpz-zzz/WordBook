@@ -1,4 +1,4 @@
-// This panel has its own keyboard handling and never changes the study queue.
+// Looking up a word is read-only. Only an explicit jump moves the study position.
 function bindDictionary() {
   const host = byId("lookup");
   const input = byId("lookup-input");
@@ -12,9 +12,24 @@ function bindDictionary() {
   let timer;
   let revision = 0;
   let highlighted = -1;
+  let resultCard = null;
+  let jumpRequested = false;
+  let jumpKey, jumpLabel;
+
+  function setShortcut(combo, label) {
+    jumpKey = combo.replace("Ctrl", "Control");
+    jumpLabel = label;
+    const button = body.querySelector(".lookup-jump");
+    if (button) {
+      button.querySelector("kbd").textContent = label;
+      button.setAttribute("aria-keyshortcuts", jumpKey);
+    }
+  }
 
   function close() {
     ++revision;
+    resultCard = null;
+    jumpRequested = false;
     clearTimeout(timer);
     panel.classList.add("hidden");
     returnQuery = input.value = "";
@@ -30,12 +45,12 @@ function bindDictionary() {
     return element;
   }
 
-  function select(term) {
+  function select(term, jump = false) {
     if (!returnQuery) returnQuery = input.value;
     input.value = term;
     input.focus();
     input.select();
-    search(0);
+    search(0, jump);
   }
 
   back.onclick = () => {
@@ -46,10 +61,46 @@ function bindDictionary() {
     search(0);
   };
 
+  function jumpToCard() {
+    if (!resultCard || composing || !studyReady || state.activeTab !== "study") return;
+    const word = resultCard;
+    close();
+    queueChange("jump", word);
+  }
+
+  function preview(word) {
+    const box = add(body, "div", "", "lookup-card");
+    const header = add(box, "div", "", "lookup-card-head");
+    const tags = add(header, "div", "", "book-tags");
+    tags.innerHTML = bookTags(word);
+    const index = state.studyWords.findIndex(w => w.id === word.id);
+    const here = state.studyMode === "card" && currentCard()?.id === word.id;
+    const status = index < 0 ? cardStatus(word) + " · 临时查看" : "待背 · 第 " + (index + 1) + " 词";
+    add(header, "span", (word.is_favorite ? "★ " : "") + (here ? "当前卡片" : status));
+    const senses = glossUI.rows(word).filter(t => !t.more).slice(0, 3);
+    for (const sense of senses) {
+      const row = add(box, "div", "", "lookup-sense");
+      if (sense.pos) add(row, "b", sense.pos + ".");
+      row.append(sense.tranCn);
+    }
+    const example = word.sentences?.[0];
+    const phrase = word.phrases?.[0];
+    if (example || phrase) {
+      const detail = add(box, "div", "", "lookup-example");
+      add(detail, "div", example ? example.sContent : phrase.pContent);
+      add(detail, "div", example ? example.sCn : phrase.pCn);
+    }
+    const jump = add(box, "button", here ? "返回当前卡片" : "跳转到背词卡片", "lookup-jump");
+    add(jump, "kbd", jumpLabel);
+    jump.setAttribute("aria-keyshortcuts", jumpKey);
+    jump.onclick = jumpToCard;
+  }
+
   function showResult(data) {
     body.replaceChildren();
     body.scrollTop = 0;
     const {entry, matches, reverse} = data;
+    resultCard = data.card;
     const shown = new Set(matches.map(match => match.word));
     const related = data.suggestions.filter(word => !shown.has(word));
     source.textContent = data.source === "WordBook" ? "WordBook · 本地词库"
@@ -57,6 +108,15 @@ function bindDictionary() {
     if (reverse) source.textContent = "中文反查";
     if (data.indexing) {
       add(body, "p", "正在准备离线索引，请稍后再试。", "lookup-note");
+    }
+    if (resultCard) {
+      const heading = add(body, "div", "", "lookup-term");
+      add(heading, "strong", resultCard.head_word);
+      add(heading, "button", "🔊 发音", "mini-btn").onclick = () => speakWord(resultCard.head_word);
+      const phone = formatPhone(resultCard);
+      if (phone) add(body, "p", phone, "lookup-phone");
+      preview(resultCard);
+      body.append(wordNotes.control(resultCard.head_word));
     }
     if (matches.length) {
       add(body, "p", reverse ? "匹配的英文词条" : "你是不是想查", "lookup-label");
@@ -69,13 +129,19 @@ function bindDictionary() {
       }
     }
     if (entry) {
-      if (matches.length) add(body, "p", "原拼写的词条", "lookup-label");
-      const heading = add(body, "div", "", "lookup-term");
-      add(heading, "strong", entry.word);
-      const play = add(heading, "button", "🔊 发音", "mini-btn");
-      play.onclick = () => speakWord(entry.word);
-      if (entry.phonetic) add(body, "p", "/" + entry.phonetic + "/", "lookup-phone");
-      body.append(wordNotes.control(entry.word));
+      if (!resultCard) {
+        if (matches.length) add(body, "p", "原拼写的词条", "lookup-label");
+        const heading = add(body, "div", "", "lookup-term");
+        add(heading, "strong", entry.word);
+        add(heading, "button", "🔊 发音", "mini-btn").onclick = () => speakWord(entry.word);
+        if (entry.phonetic) add(body, "p", "/" + entry.phonetic + "/", "lookup-phone");
+        body.append(wordNotes.control(entry.word));
+      }
+      if (entry.revised && !resultCard) {
+        add(body, "p", "背词释义", "lookup-label");
+        add(body, "p", entry.revised, "lookup-gloss");
+        add(body, "p", "原词典", "lookup-label");
+      } else if (resultCard) add(body, "p", data.source === "WordBook" ? "词书原释义" : "词典释义", "lookup-label");
       if (entry.translation) add(body, "p", entry.translation, "lookup-gloss");
       if (entry.definition && entry.translation) {
         const details = add(body, "details", "");
@@ -104,9 +170,11 @@ function bindDictionary() {
     }
   }
 
-  function search(delay) {
+  function search(delay, jump = false) {
     clearTimeout(timer);
     const current = ++revision;
+    resultCard = null;
+    jumpRequested = jump;
     const query = input.value.trim();
     highlighted = -1;
     panel.classList.remove("hidden");
@@ -119,7 +187,10 @@ function bindDictionary() {
     timer = setTimeout(async () => {
       try {
         const data = await api().lookup(query);
-        if (current === revision) showResult(data);
+        if (current !== revision) return;
+        showResult(data);
+        if (jumpRequested && resultCard) jumpToCard();
+        else if (jumpRequested) showToast("六本词书中没有这个词，请先选择收录的词条");
       } catch {
         if (current === revision) body.textContent = "查词失败，请重试或使用牛津词典。";
       }
@@ -143,6 +214,7 @@ function bindDictionary() {
   }
   input.addEventListener("compositionstart", () => {
     composing = true;
+    resultCard = null;
     clearTimeout(timer);
     ++revision;
   });
@@ -153,11 +225,29 @@ function bindDictionary() {
   input.oninput = e => {
     if (!composing && !e.isComposing) edited();
   };
-  input.onkeydown = e => {
+  function handleKey(e, jump) {
     if (composing || e.isComposing || e.keyCode === 229) return;
+    if (e.target !== input) {
+      if (jump && resultCard) {
+        e.preventDefault();
+        if (!e.repeat) jumpToCard();
+      }
+      return;
+    }
     const choices = body.querySelectorAll(".lookup-suggestion");
+    if (jump) {
+      e.preventDefault();
+      if (e.repeat) return;
+      const choice = choices[highlighted];
+      if (choice) select(choice.querySelector("strong")?.textContent || choice.textContent, true);
+      else if (resultCard) jumpToCard();
+      else if (input.value.trim()) search(0, true);
+      return;
+    }
+    if (e.ctrlKey || e.shiftKey || e.altKey || e.metaKey) return;
     if (e.key === "Enter") {
       e.preventDefault();
+      if (e.repeat) return;
       if (choices[highlighted]) choices[highlighted].click();
       else if (choices.length && !body.querySelector(".lookup-term")) choices[0].click();
       else search(0);
@@ -169,14 +259,10 @@ function bindDictionary() {
       choices.forEach((el, i) => el.classList.toggle("selected", i === highlighted));
       choices[highlighted].scrollIntoView({ block: "nearest" });
     }
-  };
+  }
   document.addEventListener("keydown", e => {
     if (composing || e.isComposing || e.keyCode === 229) return;
-    if (state.activeTab === "study" && e.ctrlKey && !e.altKey && e.key.toLowerCase() === "f") {
-      e.preventDefault();
-      input.focus();
-      input.select();
-    } else if (e.key === "Escape" && !panel.classList.contains("hidden")) {
+    if (e.key === "Escape" && !panel.classList.contains("hidden")) {
       e.preventDefault();
       close();
     }
@@ -187,4 +273,5 @@ function bindDictionary() {
   }
   document.addEventListener("pointerdown", closeOutside);
   document.addEventListener("focusin", closeOutside);
+  return {setShortcut, handleKey};
 }

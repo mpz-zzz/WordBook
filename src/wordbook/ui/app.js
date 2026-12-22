@@ -45,9 +45,11 @@ const state = {
   showChinese: true,
   autoSpeak: false,
   autoSpokenId: null,
-  tempRevealCard: false,
+  cardChineseOverride: null,
   studyWords: [],
   studyIndex: 0,
+  // A card outside the deck leaves the saved position and the deck itself intact.
+  peek: null,
   studyListLimit: 80,
   manageWords: [],
   manageListLimit: 100,
@@ -110,10 +112,22 @@ function speakWord(headWord) {
   window.speechSynthesis.speak(utter);
 }
 
+let quietStart = false;
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    window.speechSynthesis?.cancel();
+    window.flushStudy?.();
+  }
+});
+
+function currentCard() {
+  return state.peek?.word ?? state.studyWords[state.studyIndex];
+}
+
 function syncCardSpeech() {
   // Only changes to the visible word should trigger speech, not a favorite or translation refresh.
-  const word = state.autoSpeak && state.activeTab === "study" && state.studyMode === "card"
-    ? state.studyWords[state.studyIndex]
+  const word = !quietStart && !document.hidden && state.autoSpeak && state.activeTab === "study" && state.studyMode === "card"
+    ? currentCard()
     : null;
   const id = word?.id ?? null;
   if (id === state.autoSpokenId) return;
@@ -172,7 +186,7 @@ function saveStudy() {
   if (state.studyMode === "list") listScroll = main.scrollTop;
   const args = [
     state.activeBook, state.orderMode, state.activeLetter, state.activeRelationFilter,
-    state.studyMode, state.studyWords[state.studyIndex]?.head_word ?? null,
+    state.peek?.origin.mode ?? state.studyMode, state.studyWords[state.studyIndex]?.head_word ?? null,
     state.studyIndex, Math.round(listScroll), state.studyListLimit,
   ];
   writeTail = writeTail.then(() => api().save_study(...args)).catch(() => {
@@ -211,7 +225,7 @@ async function loadStudyWords(options = {}) {
   state.studyMode = result.mode;
   state.studyWords = result.words;
   state.studyIndex = result.index;
-  state.tempRevealCard = false;
+  state.cardChineseOverride = null;
   state.studyListLimit = result.limit;
   listScroll = result.scroll;
   updateControls();
@@ -254,12 +268,24 @@ function renderStudyView() {
   }
 }
 
+function updateCardMask() {
+  const masked = !(state.cardChineseOverride ?? state.showChinese);
+  byId("meaning-panel").classList.toggle("is-masked", masked);
+  byId("meaning-body").inert = masked;
+}
+
+function toggleCardChinese() {
+  state.cardChineseOverride = !(state.cardChineseOverride ?? state.showChinese);
+  updateCardMask();
+}
+
 function renderStudyCard() {
   syncCardSpeech();
   const cardEl = document.getElementById("word-card");
   const emptyEl = document.getElementById("study-empty");
 
-  if (!state.studyWords.length) {
+  const word = currentCard();
+  if (!word) {
     cardEl.classList.add("hidden");
     emptyEl.classList.remove("hidden");
     const filtered = state.activeLetter !== "ALL" || state.activeRelationFilter !== "ALL";
@@ -276,8 +302,12 @@ function renderStudyCard() {
   cardEl.classList.remove("hidden");
   emptyEl.classList.add("hidden");
 
-  const word = state.studyWords[state.studyIndex];
-  document.getElementById("card-index").textContent =
+  for (const id of ["btn-master", "btn-defer", "btn-prev"]) {
+    byId(id).classList.toggle("hidden", !!state.peek);
+  }
+  byId("btn-next").textContent = state.peek ? "返回原进度" : "下一个 →";
+  syncTemporaryHints();
+  byId("card-index").textContent = state.peek ? "临时查看 · " + cardStatus(word) :
     `${state.studyIndex + 1} / ${state.studyWords.length}`;
 
   document.getElementById("card-books").innerHTML = bookTags(word);
@@ -289,7 +319,7 @@ function renderStudyCard() {
   favBtn.textContent = word.is_favorite ? "★ 已收藏" : "☆ 收藏";
   favBtn.classList.toggle("fav-active", word.is_favorite);
 
-  document.getElementById("card-trans").innerHTML = formatTransHtml(word.trans);
+  glossUI.renderCard(word);
 
   const sentencesWrap = document.getElementById("card-sentences-wrap");
   const sentencesEl = document.getElementById("card-sentences");
@@ -319,9 +349,7 @@ function renderStudyCard() {
     phrasesWrap.classList.add("hidden");
   }
 
-  const shouldMask = !state.showChinese && !state.tempRevealCard;
-  document.getElementById("meaning-panel").classList.toggle("is-masked", shouldMask);
-  byId("meaning-body").inert = shouldMask;
+  updateCardMask();
   wordNotes.card(word.head_word);
   personalLinks.card(word.head_word);
   renderCardRelations(word.id);
@@ -333,7 +361,7 @@ async function renderCardRelations(wordId) {
   relEl.innerHTML = "";
 
   const clusters = await api().get_word_clusters(wordId);
-  const current = state.studyWords[state.studyIndex];
+  const current = currentCard();
   if (!current || current.id !== wordId || !clusters.length) return;
 
   const label = document.createElement("span");
@@ -504,7 +532,7 @@ function renderClusterDetail() {
     const hideMeaning = !state.showChinese;
     const firstSentence = word.sentences && word.sentences[0] ? word.sentences[0] : null;
     const meaningHtml = `
-      <div>${formatTransHtml(word.trans)}</div>
+      <div>${formatTransHtml(glossUI.rows(word))}</div>
       ${
         firstSentence
           ? `<div class="cluster-card-sentence">${escapeHtml(firstSentence.sContent)}<br>${escapeHtml(firstSentence.sCn)}</div>`
@@ -557,7 +585,7 @@ function buildWordRowElement(word) {
   const phone = formatPhone(word);
   const tagsHtml = bookTags(word);
 
-  const inlineMeaning = formatTransHtml(word.trans, true);
+  const inlineMeaning = formatTransHtml(glossUI.rows(word), true);
   const hideMeaning = !state.showChinese;
 
   row.innerHTML = `
@@ -684,11 +712,38 @@ function renderManageView() {
   }
 }
 
+function cardStatus(word) {
+  return word.is_deferred ? "暂不背" : word.is_mastered ? "已标熟" : "范围外";
+}
+
+function studyPosition() {
+  return {
+    mode: state.studyMode, id: state.studyWords[state.studyIndex]?.id,
+    peek: state.peek, chinese: state.cardChineseOverride, scroll: main.scrollTop,
+    expanded: !!document.querySelector("#card-trans details.extra-meanings[open]"),
+  };
+}
+
+function restorePosition(pos) {
+  const index = state.studyWords.findIndex(item => item.id === pos.id);
+  if (index >= 0) state.studyIndex = index;
+  state.studyMode = pos.mode;
+  state.peek = pos.peek;
+  state.cardChineseOverride = pos.chinese;
+  updateControls();
+  renderStudyView();
+  const details = document.querySelector("#card-trans details.extra-meanings");
+  if (details && pos.expanded) details.open = true;
+  main.scrollTop = pos.scroll;
+  scheduleSave();
+}
+
 function stepCard(delta) {
+  if (studyReady && state.peek) return restorePosition(state.peek.origin);
   if (!studyReady || !state.studyWords.length) return;
   const len = state.studyWords.length;
   state.studyIndex = (state.studyIndex + delta + len) % len;
-  state.tempRevealCard = false;
+  state.cardChineseOverride = null;
   renderStudyCard();
   main.scrollTop = 0;
   scheduleSave();
@@ -699,6 +754,7 @@ let pendingChange = Promise.resolve();
 let searchDebounce = null;
 
 function resetHistory() {
+  state.peek = null;
   state.history = { undo: [], redo: [] };
   document.getElementById("toast").classList.add("hidden");
 }
@@ -708,10 +764,23 @@ function queueChange(kind, word) {
   const history = state.history;
   pendingChange = pendingChange.then(async () => {
     if (history !== state.history) return;
+    if (kind === "jump") {
+      if (!studyReady || state.activeTab !== "study") return;
+      if (state.studyMode === "card" && currentCard()?.id === word.id) return;
+      const before = studyPosition();
+      if (before.mode === "list") listScroll = before.scroll;
+      const inDeck = state.studyWords.some(item => item.id === word.id);
+      const after = {
+        mode: "card", id: inDeck ? word.id : before.id, chinese: null, scroll: 0,
+        peek: inDeck ? null : {word, origin: before.peek?.origin ?? before},
+      };
+      return applyChange({kind, word, before, after}, kind, history);
+    }
     const replay = kind === "undo" || kind === "redo";
     const change = replay ? history[kind].at(-1) : {
       word, kind,
       previous: word[`is_${kind}`],
+      preview: state.peek?.word === word ? studyPosition() : null,
       index: state.activeTab === "study" ? state.studyWords.indexOf(word) : -1,
     };
     if (!change) {
@@ -726,28 +795,41 @@ function queueChange(kind, word) {
   return pendingChange;
 }
 
-async function applyChange(change, operation, history) {
-  const undo = operation === "undo";
-  const redo = operation === "redo";
-  const { word, kind, previous, index } = change;
-  if (!undo && state.activeTab === "study" && index < 0) return;
-  const value = undo ? previous : !previous;
-  const res = await api()[`set_${kind}`](word.id, value, state.activeBook);
-  if (history !== state.history) return;
-  word[`is_${kind}`] = value;
-  if (undo) {
+function recordChange(change, operation, history) {
+  if (operation === "undo") {
     history.undo.pop();
     history.redo.push(change);
   } else {
-    if (redo) history.redo.pop();
+    if (operation === "redo") history.redo.pop();
     else history.redo.length = 0;
     history.undo.push(change);
     if (history.undo.length > 50) history.undo.shift();
   }
+}
+
+async function applyChange(change, operation, history) {
+  const undo = operation === "undo";
+  const redo = operation === "redo";
+  const { word, kind, previous, index } = change;
+  if (kind === "jump") {
+    restorePosition(undo ? change.before : change.after);
+    recordChange(change, operation, history);
+    showToast(undo ? "已撤销跳转" : "已跳转到「" + word.head_word + "」", !undo);
+    return;
+  }
+  if (!undo && state.activeTab === "study" && index < 0 && !change.preview) return;
+  const value = undo ? previous : !previous;
+  const res = await api()[`set_${kind}`](word.id, value, state.activeBook);
+  if (history !== state.history) return;
+  word[`is_${kind}`] = value;
+  recordChange(change, operation, history);
   updateStatsUI(res.stats);
   const changesDeck = kind === "mastered" || kind === "deferred";
 
-  if (state.activeTab === "study") {
+  if (change.preview) {
+    // Only favorites are editable on a temporary card. Never splice it into the deck.
+    restorePosition(change.preview);
+  } else if (state.activeTab === "study") {
     if (kind === "deferred" && state.activeRelationFilter !== "ALL") {
       // Hiding one member can also leave its partner without a group.
       const { order, letter, relation } = studyContext();
@@ -763,7 +845,7 @@ async function applyChange(change, operation, history) {
     if (undo || redo) state.studyIndex = index;
     if (kind === "favorite" && state.studyWords[index]) state.studyWords[index].is_favorite = value;
     state.studyIndex = Math.max(0, Math.min(state.studyIndex, state.studyWords.length - 1));
-    if (undo || redo || changesDeck) state.tempRevealCard = false;
+    if (undo || redo || changesDeck) state.cardChineseOverride = null;
     renderStudyView();
     await saveStudy();
   } else if (state.activeTab === "relations") {
@@ -789,17 +871,19 @@ async function applyChange(change, operation, history) {
 }
 
 function deferCurrent() {
+  if (state.peek) return;
   const word = state.studyWords[state.studyIndex];
   if (word) return queueChange("deferred", word);
 }
 
 function markCurrentMastered() {
+  if (state.peek) return;
   const word = state.studyWords[state.studyIndex];
   if (word) return queueChange("mastered", word);
 }
 
 function toggleCurrentFavorite() {
-  const word = state.studyWords[state.studyIndex];
+  const word = currentCard();
   if (word) return queueChange("favorite", word);
 }
 
@@ -1000,8 +1084,9 @@ function bindMenus() {
   document.querySelectorAll("[data-mode]").forEach(button => {
     button.onclick = () => navigate(async () => {
       if (state.studyMode === button.dataset.mode) return;
+      state.peek = null;
       state.studyMode = button.dataset.mode;
-      state.tempRevealCard = false;
+      state.cardChineseOverride = null;
       renderStudyView();
       main.scrollTop = state.studyMode === "list" ? listScroll : 0;
       await saveStudy();
@@ -1046,53 +1131,6 @@ function renderAlphaPills() {
   });
 }
 
-// Wait for release so Alt+Tab and other system shortcuts don't turn a card.
-function bindOptionNavigation() {
-  let tap = null;
-  const cancel = () => { tap = null; };
-
-  function canTurn(e) {
-    return !document.querySelector("dialog[open]") && studyReady && state.activeTab === "study" && state.studyMode === "card" &&
-      !document.hidden && !e.defaultPrevented && !e.isComposing && !e.ctrlKey && !e.metaKey &&
-      !e.getModifierState("AltGraph") && !e.target.isContentEditable &&
-      !e.target.closest?.("#lookup, input:not([type=checkbox]), textarea, select") &&
-      byId("lookup-panel").classList.contains("hidden") &&
-      !document.querySelector(".menu-host > button[aria-expanded=true]");
-  }
-
-  document.addEventListener("keydown", e => {
-    if (e.key === "Shift" && tap) {
-      tap.back = true;
-      return;
-    }
-    if (e.key !== "Alt") {
-      cancel();
-      return;
-    }
-    if (e.repeat) return;
-    if (tap || !canTurn(e)) {
-      cancel();
-      return;
-    }
-    tap = { code: e.code, back: e.shiftKey };
-    e.preventDefault();
-  });
-
-  document.addEventListener("keyup", e => {
-    if (!tap || e.key === "Shift") return;
-    const pending = tap;
-    cancel();
-    if (e.key !== "Alt" || pending.code !== e.code || !canTurn(e)) return;
-    e.preventDefault();
-    stepCard(pending.back || e.shiftKey ? -1 : 1);
-  });
-  window.addEventListener("blur", cancel);
-  document.addEventListener("visibilitychange", cancel);
-  document.addEventListener("pointerdown", cancel, true);
-  document.addEventListener("focusin", cancel);
-  document.addEventListener("compositionstart", cancel);
-}
-
 function bindEvents() {
   renderAlphaPills();
   document.querySelectorAll(".nav-tab[data-tab]").forEach((btn) => {
@@ -1104,8 +1142,6 @@ function bindEvents() {
   });
 
   bindMenus();
-  bindDictionary();
-  bindOptionNavigation();
 
   document.getElementById("toggle-auto-speak").addEventListener("change", async (e) => {
     const toggle = e.target;
@@ -1123,7 +1159,7 @@ function bindEvents() {
 
   document.getElementById("toggle-chinese").addEventListener("change", async (e) => {
     state.showChinese = e.target.checked;
-    state.tempRevealCard = false;
+    state.cardChineseOverride = null;
     await api().update_setting("show_chinese", state.showChinese ? "1" : "0");
     if (state.activeTab === "study") {
       renderStudyView();
@@ -1185,6 +1221,24 @@ function bindEvents() {
     relSearchDebounce = setTimeout(loadClusters, 180);
   });
 
+  byId("toggle-floating").addEventListener("change", async (e) => {
+    const toggle = e.target;
+    const desired = toggle.checked;
+    toggle.disabled = true;
+    try {
+      const res = await api().set_floating(desired);
+      toggle.checked = res.enabled;
+      showToast(res.error || (!res.ok ? "悬浮窗设置失败" :
+        res.enabled ? "已开启悬浮窗，右键 W 可退出" : "已关闭悬浮窗"));
+    } catch {
+      toggle.checked = !desired;
+      showToast("悬浮窗设置失败");
+    } finally {
+      byId("floating-help").hidden = !toggle.checked;
+      toggle.disabled = false;
+    }
+  });
+
   document.getElementById("toggle-autostart").addEventListener("change", async (e) => {
     const targetState = e.target.checked;
     const res = await api().set_autostart(targetState);
@@ -1198,10 +1252,8 @@ function bindEvents() {
 
   document.getElementById("meaning-panel").addEventListener("click", e => {
     if (e.target.closest(".extra-meanings")) return;
-    if (!state.showChinese) {
-      state.tempRevealCard = !state.tempRevealCard;
-      renderStudyCard();
-    }
+    if (e.target.closest(".gloss-tools, .gloss-original")) return;
+    if (!state.showChinese || e.target.closest("#meaning-mask")) toggleCardChinese();
   });
 
   document.getElementById("btn-prev").addEventListener("click", () => stepCard(-1));
@@ -1211,7 +1263,7 @@ function bindEvents() {
   document.getElementById("btn-master").addEventListener("click", markCurrentMastered);
   document.getElementById("btn-favorite").addEventListener("click", toggleCurrentFavorite);
   document.getElementById("btn-speak").addEventListener("click", () => {
-    const w = state.studyWords[state.studyIndex];
+    const w = currentCard();
     if (w) speakWord(w.head_word);
   });
 
@@ -1237,54 +1289,6 @@ function bindEvents() {
   });
 
   document.getElementById("toast-undo").addEventListener("click", () => queueChange("undo"));
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-      closeMenus();
-      return;
-    }
-    if (e.target.matches?.(".extra-meanings summary") && e.key === " ") return;
-    if (e.target.closest?.("#lookup") || e.defaultPrevented || e.isComposing || e.target.isContentEditable ||
-        e.target.matches?.("input:not([type=checkbox])") ||
-        (e.target.type === "checkbox" && e.key === " ") || e.target.tagName === "TEXTAREA") return;
-    const key = e.key.toLowerCase();
-    if (e.ctrlKey && !e.altKey && !e.shiftKey && !e.metaKey && (key === "z" || key === "y")) {
-      e.preventDefault();
-      if (!e.repeat) queueChange(key === "z" ? "undo" : "redo");
-      return;
-    }
-    if (e.ctrlKey || e.altKey || e.metaKey) return;
-    if (document.querySelector(".menu-host > button[aria-expanded=true]")) return;
-    if (!studyReady) return;
-    if (state.activeTab !== "study" || state.studyMode !== "card") return;
-
-    if (e.key === " ") {
-      e.preventDefault();
-      if (!state.showChinese) {
-        state.tempRevealCard = !state.tempRevealCard;
-        renderStudyCard();
-      }
-    } else if (key === "n" && !e.shiftKey) {
-      e.preventDefault();
-      if (!e.repeat && state.studyWords[state.studyIndex]) byId("note-new").click();
-    } else if (key === "l" && !e.shiftKey) {
-      e.preventDefault();
-      if (!e.repeat && state.studyWords[state.studyIndex]) byId("link-new").click();
-    } else if (key === "p" && !e.shiftKey) {
-      e.preventDefault();
-      if (!e.repeat) deferCurrent();
-    } else if (key === "m") {
-      e.preventDefault();
-      markCurrentMastered();
-    } else if (key === "f") {
-      e.preventDefault();
-      toggleCurrentFavorite();
-    } else if (key === "v") {
-      e.preventDefault();
-      const w = state.studyWords[state.studyIndex];
-      if (w) speakWord(w.head_word);
-    }
-  });
 }
 
 async function initApp() {
@@ -1294,6 +1298,10 @@ async function initApp() {
   bindEvents();
 
   const boot = await api().get_bootstrap_state();
+  quietStart = Boolean(boot.quiet_start);
+  byId("toggle-floating").checked = Boolean(boot.floating_enabled);
+  byId("floating-help").hidden = !boot.floating_enabled;
+  bindShortcuts(boot.settings.shortcuts, bindDictionary());
   wordNotes.init(boot.word_notes);
   for (const button of document.querySelectorAll("#book-pills [data-book]")) {
     const code = button.dataset.book;
@@ -1304,6 +1312,7 @@ async function initApp() {
     count.textContent = total.toLocaleString("zh-CN");
     button.append(count);
   }
+  await glossUI.init();
   await personalLinks.init();
   state.showChinese = boot.settings.show_chinese !== "0";
   state.autoSpeak = boot.settings.auto_speak === "1";
@@ -1321,6 +1330,7 @@ async function initApp() {
   updateStatsUI(boot.stats);
   navigation = loadStudyWords({ resume: byId("toggle-resume").checked });
   await navigation;
+  quietStart = false;
 }
 
 window.addEventListener("pywebviewready", initApp);

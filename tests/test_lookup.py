@@ -40,6 +40,27 @@ def test_general_lookup(tmp_path):
     assert api.get_stats()["total"] == 3
 
 
+def test_lookup_card_is_exact_and_independent_of_deck(tmp_path):
+    api = make_api(tmp_path)
+    with sqlite3.connect(tmp_path / "stardict.db") as conn:
+        conn.execute("""CREATE TABLE stardict(word TEXT COLLATE NOCASE UNIQUE, phonetic TEXT,
+                        translation TEXT, definition TEXT, exchange TEXT)""")
+        conn.executemany("INSERT INTO stardict(word,translation) VALUES(?,?)",
+                         [("abandon", "词典释义"), ("abandonment", "放弃")])
+    api.set_mastered(1, True)
+    api.set_deferred(2, True)
+    before = api.open_study("CET4", "random", "C")
+    result = api.lookup("  ABANDON ")
+    assert result["entry"]["translation"] == "词典释义"
+    card = result["card"]
+    assert card["is_mastered"] and card["books"] == ["CET4", "KaoYan"]
+    assert card["sentences"][0]["sContent"] == "Example abandon."
+    assert api.lookup("benevolent")["card"]["is_deferred"]
+    for query in ["abandonment", "aban", "放弃", ""]:
+        assert api.lookup(query)["card"] is None
+    assert api.open_study("CET4", "random", "C") == before
+
+
 def test_without_dictionary(tmp_path):
     api = make_api(tmp_path)
     api.set_deferred(1, True)

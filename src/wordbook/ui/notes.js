@@ -54,7 +54,7 @@ const wordNotes = (() => {
       for (const el of document.querySelectorAll(".word-note")) {
         if (key(el.dataset.word) === key(editing)) paint(el);
       }
-      const current = state.studyWords[state.studyIndex];
+      const current = currentCard();
       if (current && key(current.head_word) === key(editing)) card(current.head_word);
       dialog.close();
       showToast(text ? "笔记已保存" : "笔记已清除");

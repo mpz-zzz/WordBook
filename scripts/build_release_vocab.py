@@ -13,7 +13,11 @@ else:
     from build_vocab_db import DEFAULT_BOOKS, EXTRA_BOOKS, ROOT_DIR, build_database
 
 
-def build_release(raw_books: Path, dictionary: Path, destination: Path) -> None:
+from wordbook.glossary import Glossary
+
+
+def build_release(raw_books: Path, dictionary: Path, destination: Path, *,
+                  glossary_dir: Path = ROOT_DIR / "glossary") -> None:
     books = [(code, raw_books / path.name) for code, path in DEFAULT_BOOKS + EXTRA_BOOKS]
     for path in [dictionary, *(path for _, path in books)]:
         if not path.is_file():
@@ -37,8 +41,16 @@ def build_release(raw_books: Path, dictionary: Path, destination: Path) -> None:
                     raise ValueError(f"发行库中存在个人数据 {table}")
             if db.execute("SELECT 1 FROM words WHERE trans_json = '[]' LIMIT 1").fetchone():
                 raise ValueError("存在缺少释义的单词")
+            glossary = Glossary(output.parent, (row[0] for row in db.execute("SELECT head_word_lower FROM words")))
+        batches = [{"name": path.name, "text": path.read_text("utf8")}
+                   for path in sorted(glossary_dir.glob("batch_*.json"))]
+        glossary.batches(batches, apply=True)
+        if not glossary.edited:
+            raise ValueError("发行版缺少校订释义")
         data.mkdir(parents=True)
         shutil.copyfile(output, data / "vocab.db")
+        shutil.copyfile(glossary.path, data / "meanings.json")
+        print("已内置校订释义", len(glossary.edited), "词")
     print(summary["book_counts"], "去重后", summary["unique_words"])
 
 
