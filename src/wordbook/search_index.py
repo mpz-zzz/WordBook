@@ -1,9 +1,11 @@
 """Rebuildable, offline search index for ECDICT. The source database stays read-only."""
 
+import hashlib
 import re
 import sqlite3
 import tempfile
 from contextlib import closing
+from functools import lru_cache
 from pathlib import Path
 
 HAN = re.compile(r"[\u3400-\u9fff]+")
@@ -29,9 +31,18 @@ def _tokens(word, translation, common):
     return " ".join(tokens)
 
 
+@lru_cache(maxsize=4)
+def _digest(path, identity):
+    # The stat tuple invalidates the in-process cache, not the shipped index.
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
 def fingerprint(path):
+    # ZIP extraction can change file times while preserving the exact bytes.
     stat = path.stat()
-    return str((VERSION, stat.st_size, stat.st_mtime_ns))
+    identity = (stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns)
+    return f"{VERSION}:{_digest(path, identity)}"
 
 
 def build_index(dictionary: Path, target: Path):

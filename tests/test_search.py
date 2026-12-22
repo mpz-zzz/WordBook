@@ -1,9 +1,15 @@
 """Chinese and spelling lookup must work with or without the large ECDICT file."""
 
+import os
 import sqlite3
+from contextlib import closing
+
+import pytest
 
 from tests.test_lookup import make_api
-from wordbook.search_index import build_index
+from scripts.build_release_dictionary import build_dictionary
+from wordbook.dictionary import lookup
+from wordbook.search_index import build_index, fingerprint
 
 
 def sample(folder):
@@ -31,6 +37,35 @@ def test_reverse_lookup(tmp_path):
     assert api.lookup("电脑")["matches"][0]["word"] == "computer"
     assert api.lookup("机器苹果")["matches"] == []
     assert not api.lookup("苹果%'")["matches"]
+
+
+def test_release_dictionary_is_ready_after_extraction(tmp_path):
+    sample(tmp_path)
+    (tmp_path / "LICENSE-ECDICT.txt").write_text("test license")
+    source = tmp_path / "stardict.db"
+    bundle = tmp_path / "bundle"
+    with closing(sqlite3.connect(source)) as db:
+        db.execute("CREATE TABLE private_data (note TEXT)")
+        db.commit()
+    assert build_dictionary(source, bundle) == 10
+    assert (bundle / "licenses" / "LICENSE-ECDICT.txt").read_text() == "test license"
+    data = bundle / "data"
+    make_api(data)
+    dictionary = data / "stardict.db"
+    os.utime(dictionary, (1600000000, 1600000000))
+    stamp = fingerprint(dictionary)
+    with closing(sqlite3.connect(data / "ecdict-search.db")) as db:
+        assert db.execute("SELECT source FROM metadata").fetchone() == (stamp,)
+    assert lookup(data / "vocab.db", "machine learning")["source"] == "ECDICT"
+    assert lookup(data / "vocab.db", "机器学习")["matches"][0]["word"] == "machine learning"
+    assert lookup(data / "vocab.db", "recieve")["matches"][0]["word"] == "receive"
+    with pytest.raises(FileExistsError):
+        build_dictionary(source, bundle)
+    with closing(sqlite3.connect(dictionary)) as db:
+        assert not db.execute("SELECT 1 FROM sqlite_master WHERE name='private_data'").fetchone()
+        db.execute("UPDATE stardict SET frq=1 WHERE word='apple'")
+        db.commit()
+    assert fingerprint(dictionary) != stamp
 
 
 def test_spelling(tmp_path):

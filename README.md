@@ -2,9 +2,9 @@
 
 WordBook 是一款 Windows 桌面背单词工具。可以按四级、六级、考研、雅思、托福或 GRE 词库逐词学习，也可以把拼写相近的词放在一起比较。词库、收藏和学习进度都保存在本机。
 
-**[下载 Windows x64 版 · v1.2.1](https://github.com/mpz-zzz/WordBook/releases/download/v1.2.1/WordBook-v1.2.1-win-x64.zip)**　·　[所有发行版](https://github.com/mpz-zzz/WordBook/releases)
+**[下载 Windows x64 版 · v1.2.2](https://github.com/mpz-zzz/WordBook/releases/download/v1.2.2/WordBook-v1.2.2-win-x64.zip)**　·　[所有发行版](https://github.com/mpz-zzz/WordBook/releases)
 
-完整解压到可写文件夹，双击 `WordBook.exe` 即可开始背词。无需安装 Python、联网下载词书或运行建库工具。请保留 `_internal` 和 `data` 文件夹。
+完整解压到可写文件夹，双击 `WordBook.exe` 即可开始背词。六本词书、离线词典和搜索索引已随包提供，无需安装 Python 或另行下载数据。请保留 `_internal` 和 `data` 文件夹。
 
 **六本考试词书已内置，共 16,195 个不同单词。** 点击右上角「全部词库」即可多选。多本词书中相同的词只学一次，学习进度共享。
 
@@ -12,12 +12,12 @@ WordBook 是一款 Windows 桌面背单词工具。可以按四级、六级、�
 | ---: | ---: | ---: | ---: | ---: | ---: |
 | 3,739 | 2,078 | 4,533 | 3,427 | 9,212 | 7,199 |
 
-按 `Ctrl + F` 即可离线查找所有内置单词。需要查询这些词书以外的词条时，可[安装扩展词典](#背词时查词典)。
+**按 `Ctrl + F` 即可[离线查词](#背词时查词典)。** 内置 ECDICT 英汉词典，共 3,402,564 个词条，支持中文反查和拼写建议。查词范围独立于学习词库，不会增加待背数量。
 
 **从旧版升级**　先退出软件并备份旧版的整个 `data` 文件夹。请把新版解压到新目录。
 
 - 旧版只有 9 个示例词时，直接打开新版即可。把旧库复制过来会覆盖内置的完整词库。
-- 已有完整词库和进度的 v1.2.0 用户可以继续使用原版。本次更新的是随包词库。若要迁移，复制备份的 `vocab.db` 和 `associations.db`（如有）至新版 `data`，这会沿用旧库及进度，两套数据库不会自动合并。
+- 已有完整学习库的用户，如需保留进度、笔记和自建关联，请将备份的 `vocab.db` 和 `associations.db`（如有）复制到新版 `data`。这样会沿用旧学习库，两套学习库不会自动合并。请保留新版的 `stardict.db` 和 `ecdict-search.db`，无需从旧版复制词典或索引。
 
 **修复 v1.0.0 启动报错**　如果看到 `Failed to resolve Python.Runtime.Loader.Initialize`，请下载上方的新版并解压到新目录。新版将 .NET 界面组件封装在主程序中，无需更改 Windows 安全设置。
 
@@ -41,9 +41,11 @@ WordBook 是一款 Windows 桌面背单词工具。可以按四级、六级、�
 - 英文拼写不确定时，输入大致拼法。例如输入 `recieve` 可以看到 `receive` 的拼写建议。候选旁显示简短的中文释义，原拼写有词条时仍可查看。
 - 点击候选，或按上下键选择后回车查看详情。点击「返回候选」继续比较，按 Esc 回到背词。查词不会改变学习队列、标熟状态或进度。
 
-要查询学习词库以外的词条，可从 [ECDICT 增强版](https://github.com/skywind3000/ECDICT/releases/tag/1.0.28) 下载 `ecdict-sqlite-28.zip`。解压后将 `stardict.db` 放到 `data/vocab.db` 旁边，保留原有学习数据库。词典文件单独存放，约 812 MiB，无需导入或合并。缺少这个文件时，离线搜索只查学习数据库中的所有单词。
+例如，输入 `quokka` 可以查看「短尾矮袋鼠」的释义。它不在六本考试词书里，切换词库或筛选条件都不影响查询。
 
-中文反查按释义中的文字匹配，换用较短的关键词可以扩大范围。拼写建议适用于 3 至 40 个字母的英文单词，优先考虑相近拼写和常用词，可能遗漏部分词条。软件在词典旁使用独立的 `ecdict-search.db` 本地索引。完整词典缺少索引或被替换后，首次相关查询会在后台创建索引，期间仍可使用精确查词。词典目录需可写，SQLite 需支持 FTS5。
+Windows 版的 `data/stardict.db` 保存词典，`data/ecdict-search.db` 是预先生成的搜索索引。解压后可直接查词。缺少词典时仍可查询学习库中的单词。
+
+中文反查按释义中的文字匹配，换用较短的关键词可以扩大范围。拼写建议适用于 3 至 40 个字母的英文单词，优先考虑相近拼写和常用词，可能遗漏部分词条。索引缺失或词典内容变化后，首次相关查询会在后台创建索引，期间仍可使用精确查词。词典目录需可写，SQLite 需支持 FTS5。
 
 输入时仅查询本地文件。主动点击「牛津词典 ↗」会用默认浏览器将当前搜索词提交给 Oxford Learner’s Dictionaries。离线释义来自 [ECDICT](https://github.com/skywind3000/ECDICT) 或学习词库，与牛津官网内容可能不同。
 
@@ -189,15 +191,16 @@ py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m pytest -q
 ~~~
 
-使用 PyInstaller 生成 Windows 便携版。请在全新的打包目录中执行以下命令。发行版需备齐上文的六本词书，并在项目根目录的 data 文件夹准备 ECDICT 的 `stardict.db` 和 `LICENSE-ECDICT.txt`。建库脚本会拒绝覆盖已有 data 目录。主程序内置界面和 Python.NET 组件，建库工具使用 `_internal` 目录中的运行库。
+使用 PyInstaller 生成 Windows 便携版。请在全新的打包目录中执行以下命令。发行版需备齐上文的六本词书，并在项目根目录的 data 文件夹准备 [ECDICT 增强版](https://github.com/skywind3000/ECDICT/releases/tag/1.0.28) 的 `stardict.db`（解压 `ecdict-sqlite-28.zip`）和 [LICENSE](https://github.com/skywind3000/ECDICT/blob/master/LICENSE)（保存为 `LICENSE-ECDICT.txt`）。建库脚本会拒绝覆盖已有 data 目录。主程序内置界面和 Python.NET 组件，建库工具使用 `_internal` 目录中的运行库。
 
 ~~~powershell
 .\.venv\Scripts\python.exe -m PyInstaller WordBook.spec
 .\.venv\Scripts\python.exe scripts\build_release_vocab.py --dictionary .\data\stardict.db
-New-Item -ItemType Directory -Force -Path .\dist\WordBook\licenses
-Copy-Item -LiteralPath .\data\LICENSE-ECDICT.txt -Destination .\dist\WordBook\licenses
+.\.venv\Scripts\python.exe scripts\build_release_dictionary.py --dictionary .\data\stardict.db
 Copy-Item -LiteralPath .\LICENSE -Destination .\dist\WordBook\LICENSE
 ~~~
+
+词典打包脚本保留所有词条和 WordBook 用到的字段，生成中文反查和拼写建议索引，并复制词典许可证。
 
 使用便携版时，请保留整个 `dist\WordBook` 目录，包括 `WordBook.exe`、`BuildVocabulary.exe`、`_internal`、`data\vocab.db` 和 `LICENSE`。下一次构建可能会替换打包目录，请把日常使用的程序放到其他可写目录中。
 
@@ -213,4 +216,4 @@ Copy-Item -LiteralPath .\LICENSE -Destination .\dist\WordBook\LICENSE
 
 WordBook 的原创代码采用 [MIT 许可证](LICENSE)。分发软件副本或其中的实质性部分时，请保留版权声明和许可声明。
 
-发行版中的六本有道考试词书来自 [kajweb/dict](https://github.com/kajweb/dict)，部分释义来自 [ECDICT](https://github.com/skywind3000/ECDICT)，其 MIT 许可见发行包中的 `licenses/LICENSE-ECDICT.txt`。第三方依赖和外部词库各自适用原有许可。WordBook 的 MIT 许可证不涵盖从 [kajweb/dict](https://github.com/kajweb/dict) 导入的词条、释义、例句等内容。
+发行版中的六本有道考试词书来自 [kajweb/dict](https://github.com/kajweb/dict)，内置英汉词典和部分考试词释义来自 [ECDICT](https://github.com/skywind3000/ECDICT)，其 MIT 许可见发行包中的 `licenses/LICENSE-ECDICT.txt`。第三方依赖和外部词库各自适用原有许可。WordBook 的 MIT 许可证不涵盖从 [kajweb/dict](https://github.com/kajweb/dict) 导入的词条、释义、例句等内容。
