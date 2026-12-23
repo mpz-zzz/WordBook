@@ -273,5 +273,11 @@ function bindDictionary() {
   }
   document.addEventListener("pointerdown", closeOutside);
   document.addEventListener("focusin", closeOutside);
-  return {setShortcut, handleKey};
+  function jumpLinked(term) {
+    const target = term.toLowerCase();
+    const word = state.studyWords.find(w => w.head_word.toLowerCase() === target);
+    if (word) queueChange("jump", word);
+    else select(term, true); // Outside the deck, use the lookup preview or dictionary entry.
+  }
+  return {setShortcut, handleKey, jumpLinked};
 }

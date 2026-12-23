@@ -1,6 +1,6 @@
 // Keep the original book data on each word. Revisions are a separate, replaceable layer.
 const glossUI = (() => {
-  let entries = new Map(), personal = new Set(), info, shortcut, shortcutLabel;
+  let entries = new Map(), personal = new Set(), info;
   let files = [], busy = false, editing = "", confirmAction = "";
   const spelling = word => word.head_word.toLowerCase();
   const button = (text, handler) => {
@@ -24,34 +24,12 @@ const glossUI = (() => {
     return entry ? describe(entry) : member.meaning;
   }
 
-  function setShortcut(combo, label) {
-    shortcut = combo;
-    shortcutLabel = label;
-    const summary = document.querySelector("#card-trans .extra-meanings > summary");
-    if (!summary) return;
-    summary.setAttribute("aria-keyshortcuts", combo.replace("Ctrl", "Control"));
-    const kbd = document.createElement("kbd");
-    kbd.textContent = label;
-    summary.replaceChildren("更多释义 ", kbd);
-  }
-  function toggle() {
-    const details = document.querySelector("#card-trans .extra-meanings");
-    if (!details) return showToast("这个单词没有更多释义");
-    if (byId("meaning-body").inert) {
-      state.cardChineseOverride = true;
-      updateCardMask();
-      details.open = true;
-    } else {
-      details.open = !details.open;
-    }
-    if (details.open) details.scrollIntoView({block:"nearest"});
-  }
   function renderCard(word) {
     const root = byId("card-trans"), key = spelling(word), entry = entries.get(key);
     const tools = document.createElement("div");
     tools.className = "gloss-tools";
     const title = document.createElement("span");
-    title.textContent = personal.has(key) ? "我的释义" : entry ? "校订释义" : "常用释义";
+    title.textContent = personal.has(key) ? "我的释义" : entry ? "校订释义" : "释义";
     tools.append(title);
     let original;
     if (entry) {
@@ -75,9 +53,8 @@ const glossUI = (() => {
       core.textContent = entry.core;
       root.append(core);
     }
-    root.insertAdjacentHTML("beforeend", formatTransHtml(rows(word)));
+    root.insertAdjacentHTML("beforeend", formatTransHtml(rows(word), {showAll:true}));
     if (original) root.append(original);
-    setShortcut(shortcut, shortcutLabel);
   }
   async function read() {
     info = await api().get_glossary();
@@ -244,5 +221,5 @@ const glossUI = (() => {
     manager();
     editor();
   }
-  return {init, setShortcut, toggle, renderCard, rows, meaning};
+  return {init, renderCard, rows, meaning};
 })();

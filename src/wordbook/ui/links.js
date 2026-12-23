@@ -21,16 +21,30 @@ const personalLinks = (() => {
     groups = data;
     byId("link-mine").textContent = "我的关联 (" + groups.length + ")";
   }
+  let targets = [];
   function card(word) {
+    targets = [];
     const k = key(word), group = groupOf(k);
     byId("link-new").onclick = () => open(word);
-    const chip = byId("link-current");
-    chip.classList.toggle("hidden", !group);
+    const pairs = byId("card-pairs");
+    pairs.replaceChildren();
+    byId("card-links").classList.toggle("hidden", !group);
     if (!group) return;
-    const others = group.members.filter(m => m.key !== k).map(m => m.word);
-    chip.textContent = "我的关联 · " + others.slice(0, 2).join("、") + (others.length > 2 ? " 等" : "");
-    chip.title = "查看 " + group.members.length + " 个单词的关联图和说明";
-    chip.onclick = () => {
+    // Notes describe individual edges, not every member of the connected group.
+    const names = new Map(group.members.map(m => [m.key, m.word]));
+    for (const edge of group.edges) {
+      if (!connects(edge, k)) continue;
+      const other = names.get(edge.a === k ? edge.b : edge.a);
+      targets.push({word: other, note: edge.note});
+      const row = button("card-pair", "", () => open(word, other));
+      row.append(make("strong", "", other));
+      if (edge.note) row.append(make("span", "card-pair-note", edge.note));
+      row.title = edge.note ? "编辑关联说明：" + edge.note : "添加关联说明";
+      pairs.append(row);
+    }
+    const graphButton = byId("link-current");
+    graphButton.title = "查看 " + group.members.length + " 个单词的关联图和说明";
+    graphButton.onclick = () => {
       focus = k;
       byId("link-filter").value = "";
       setMode(true);
@@ -269,7 +283,7 @@ const personalLinks = (() => {
     if (existing) note.value = existing.note;
     note.focus();
     byId("link-save").disabled = false;
-    byId("link-save").textContent = existing ? "保存说明" : "保存关联";
+    byId("link-save-label").textContent = existing ? "保存说明" : "保存关联";
     byId("link-status").textContent = existing ? "这两个词已经关联，可以修改说明。"
       : first && second && first !== second ? "保存后会合并两个已有的关联组，保留原来的说明。"
       : first && first === second ? "为同组的两个词添加一条直接连线。"
@@ -322,8 +336,8 @@ const personalLinks = (() => {
     byId("link-search").value = byId("link-note").value = "";
     byId("link-picker").classList.remove("hidden");
     byId("link-remove").classList.add("hidden");
-    byId("link-remove").textContent = "解除关联";
-    byId("link-save").textContent = "保存关联";
+    byId("link-remove-label").textContent = "解除关联";
+    byId("link-save-label").textContent = "保存关联";
     search();
     byId("link-dialog").showModal();
     if (other) choose(other);
@@ -333,8 +347,8 @@ const personalLinks = (() => {
     if (busy || !target) return;
     if (remove && !confirmRemove) {
       confirmRemove = true;
-      byId("link-remove").textContent = "确认解除";
-      byId("link-status").textContent = "将删除这条连线和说明。失去连接的词会分组或移出，学习记录保留。";
+      byId("link-remove-label").textContent = "确认解除";
+      byId("link-status").textContent = "再按 Ctrl+D 确认删除连线和说明，学习记录会保留。";
       return;
     }
     busy = true;
@@ -361,7 +375,56 @@ const personalLinks = (() => {
     }
     showToast(remove ? "已解除这条关联" : "已保存到「我的关联」");
   }
-  async function init() {
+  function bindCardActions(jump) {
+    const dialog = byId("link-jump-dialog");
+    const list = byId("link-jump-list");
+    function selectTarget(action, apply) {
+      if (byId("meaning-body").inert) return showToast("请先显示中文，再" + action + "关联词");
+      if (!targets.length) return showToast("当前单词没有自建关联");
+      if (targets.length === 1) return apply(targets[0].word);
+      byId("link-jump-title").textContent = "选择要" + action + "的关联词";
+      byId("link-jump-help").textContent = "↑ ↓ 选择，Enter " + action + "，数字 1–9 直接选择";
+      list.replaceChildren();
+      targets.forEach(({word, note}, i) => {
+        const row = button("link-choice", "", () => {
+          dialog.close();
+          apply(word);
+        });
+        if (i < 9) row.append(make("kbd", "", String(i + 1)));
+        row.append(make("strong", "", word));
+        if (note) row.append(make("span", "card-pair-note", note));
+        list.append(row);
+      });
+      dialog.showModal();
+      list.firstElementChild.focus();
+    }
+    byId("link-jump").onclick = () => selectTarget("跳转", jump);
+    byId("link-edit").onclick = () => {
+      const word = currentCard().head_word;
+      selectTarget("编辑", other => open(word, other));
+    };
+    byId("link-jump-cancel").onclick = () => dialog.close();
+    dialog.onkeydown = e => {
+      if (e.isComposing || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      const rows = [...list.children];
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        const i = rows.indexOf(document.activeElement);
+        const next = e.key === "ArrowDown" ? i + 1 : (i <= 0 ? rows.length - 1 : i - 1);
+        rows[next % rows.length].focus();
+      } else if (/^[1-9]$/.test(e.key)) {
+        e.preventDefault();
+        if (!e.repeat) rows[Number(e.key) - 1]?.click();
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        if (!e.repeat) document.activeElement.closest("button")?.click();
+      } else if (e.key === " ") {
+        e.preventDefault();
+      }
+    };
+  }
+  async function init(jump) {
+    bindCardActions(jump);
     byId("link-auto").onclick = () => {
       if (!mine) return;
       setMode(false);
@@ -393,12 +456,22 @@ const personalLinks = (() => {
     dialog.oncancel = e => { if (busy) e.preventDefault(); };
     dialog.onkeydown = e => {
       e.stopPropagation();
-      if (e.isComposing || e.keyCode === 229) return;
-      if (e.ctrlKey && e.key.toLowerCase() === "f") e.preventDefault();
-      if (e.ctrlKey && e.key === "Enter") {
-        e.preventDefault();
-        if (!e.repeat) save(false);
-      }
+      if (composing || e.isComposing || e.keyCode === 229 || e.altKey || e.metaKey || e.shiftKey) return;
+      const key = e.key.toLowerCase();
+      if (e.ctrlKey && key === "f") e.preventDefault();
+      let action;
+      if (!e.ctrlKey && key === "escape") action = "link-cancel";
+      if (e.ctrlKey && key === "enter") action = "link-save";
+      if (e.ctrlKey && key === "d" && !byId("link-remove").classList.contains("hidden")) action = "link-remove";
+      if (!action) return;
+      e.preventDefault();
+      if (!busy && !e.repeat) byId(action).click();
+    };
+    byId("link-note").oninput = () => {
+      if (!confirmRemove) return;
+      confirmRemove = false;
+      byId("link-remove-label").textContent = "解除关联";
+      byId("link-status").textContent = "已取消解除，按 Ctrl+Enter 保存说明。";
     };
     byId("link-cancel").onclick = () => dialog.close();
     byId("link-save").title = "Ctrl + Enter 保存";

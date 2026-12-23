@@ -176,6 +176,15 @@
           </div>
 
           <div id="card-note"></div>
+          <div id="card-links" class="hidden">
+            <span class="card-links-label">关联</span>
+            <div id="card-pairs"></div>
+            <div class="card-link-actions">
+              <button id="link-edit">编辑 <kbd>Shift+L</kbd></button>
+              <button id="link-jump">跳转 <kbd>Ctrl+L</kbd></button>
+              <button id="link-current">查看关联图</button>
+            </div>
+          </div>
           <!-- 中文释义与例句区域 -->
           <div class="meaning-panel" id="meaning-panel">
             <div class="meaning-mask" id="meaning-mask">
@@ -183,21 +192,23 @@
             </div>
             <div class="meaning-body" id="meaning-body">
               <div class="trans-list" id="card-trans"></div>
-              <div class="extra-section" id="card-sentences-wrap">
-                <div class="section-title">例句</div>
-                <div class="sentences-list" id="card-sentences"></div>
-              </div>
-              <div class="extra-section" id="card-phrases-wrap">
-                <div class="section-title">短语</div>
-                <div class="phrases-list" id="card-phrases"></div>
-              </div>
+              <details id="card-usage" hidden>
+                <summary id="usage-toggle"><span id="usage-label"></span> <kbd></kbd></summary>
+                <div class="extra-section" id="card-sentences-wrap">
+                  <div class="section-title">例句</div>
+                  <div class="sentences-list" id="card-sentences"></div>
+                </div>
+                <div class="extra-section" id="card-phrases-wrap">
+                  <div class="section-title">短语</div>
+                  <div class="phrases-list" id="card-phrases"></div>
+                </div>
+              </details>
             </div>
           </div>
 
           <div class="card-relations">
             <button id="note-new" class="rel-chip">＋ 笔记</button>
             <button id="link-new" class="rel-chip">＋ 关联</button>
-            <button id="link-current" class="rel-chip hidden"></button>
             <div id="card-relations" class="hidden"></div>
           </div>
 
@@ -309,6 +320,14 @@
       <button class="btn btn-primary btn-sm" id="note-save">保存笔记</button>
     </div>
   </dialog>
+  <dialog id="link-jump-dialog" aria-labelledby="link-jump-title" aria-describedby="link-jump-help">
+    <h2 id="link-jump-title">选择关联词</h2>
+    <p id="link-jump-help">↑ ↓ 选择，Enter 跳转，数字 1–9 直达</p>
+    <div id="link-jump-list"></div>
+    <div class="link-actions">
+      <button class="btn btn-secondary btn-sm" id="link-jump-cancel">取消 (Esc)</button>
+    </div>
+  </dialog>
   <dialog id="link-dialog" aria-labelledby="link-title">
     <h2 id="link-title">添加关联</h2>
     <div class="link-pair"><strong id="link-from"></strong><span></span><strong id="link-to"></strong></div>
@@ -321,9 +340,9 @@
     <textarea id="link-note" rows="3" maxlength="500" placeholder="例如，beside 在旁边，behind 在后面，都是方位介词。"></textarea>
     <p id="link-status" role="status"></p>
     <div class="link-actions">
-      <button class="text-btn hidden" id="link-remove">解除关联</button>
-      <button class="btn btn-secondary btn-sm" id="link-cancel">取消</button>
-      <button class="btn btn-primary btn-sm" id="link-save">保存关联</button>
+      <button class="text-btn hidden" id="link-remove" aria-keyshortcuts="Control+D"><span id="link-remove-label">解除关联</span> <kbd>Ctrl+D</kbd></button>
+      <button class="btn btn-secondary btn-sm" id="link-cancel" aria-keyshortcuts="Escape">取消 <kbd>Esc</kbd></button>
+      <button class="btn btn-primary btn-sm" id="link-save" aria-keyshortcuts="Control+Enter"><span id="link-save-label">保存关联</span> <kbd>Ctrl+Enter</kbd></button>
     </div>
   </dialog>
   <dialog id="shortcut-dialog" aria-labelledby="shortcut-title">

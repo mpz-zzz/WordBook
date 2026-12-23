@@ -4,7 +4,7 @@ function bindShortcuts(saved, dictionary) {
     prev: ["上一个", "Shift+Space", "btn-prev"],
     next: ["下一个", "Space", "btn-next"],
     reveal: ["显隐中文", "Alt", "meaning-mask"],
-    expand: ["更多释义", "E"],
+    expand: ["例句与短语", "E", "usage-toggle"],
     speak: ["发音", "V", "btn-speak"],
     favorite: ["收藏", "F", "btn-favorite"],
     defer: ["暂不背", "P", "btn-defer"],
@@ -13,6 +13,8 @@ function bindShortcuts(saved, dictionary) {
     jump: ["查词跳转", "Ctrl+Enter"],
     note: ["笔记", "N", "note-new"],
     link: ["关联", "L", "link-new"],
+    linkEdit: ["编辑关联", "Shift+L", "link-edit"],
+    linkJump: ["关联词跳转", "Ctrl+L", "link-jump"],
     undo: ["撤销", "Ctrl+Z", "toast-undo"],
     redo: ["重做", "Ctrl+Y"],
   };
@@ -37,6 +39,8 @@ function bindShortcuts(saved, dictionary) {
     }
     migrate("expand", ["Shift+E", ..."DRTGHJKOUIBXC"]);
     migrate("jump", ["Ctrl+Shift+Enter", "Shift+Enter", "Enter", ..."JGBKLDIRUOPMN".split("").map(k => "Ctrl+" + k)]);
+    migrate("linkJump", ["Ctrl+Shift+L", "Ctrl+J", ..."JGKRTUIOBDXCA"]);
+    migrate("linkEdit", ["Ctrl+Shift+L", ..."LEJKRTUIOBDXCAG".split("").map(k => "Shift+" + k)]);
     const keys = ids.map(id => overrides[id] ?? defaults[id]);
     if (keys.every(valid) && usableJump(overrides.jump ?? defaults.jump) && new Set(keys).size === ids.length) {
       ids.forEach((id, i) => { active[id] = keys[i]; });
@@ -44,7 +48,6 @@ function bindShortcuts(saved, dictionary) {
   } catch { /* Ignore malformed preferences without interrupting startup. */ }
 
   function hints() {
-    glossUI.setShortcut(active.expand, label(active.expand));
     const bar = document.querySelector(".shortcut-bar");
     bar.replaceChildren();
     for (const id of ids) {
@@ -57,11 +60,13 @@ function bindShortcuts(saved, dictionary) {
         el.title = (el.dataset.actionTitle || name) + " (" + help + ")";
       }
       if (id === "note" || id === "link") el.textContent = "＋ " + name + " (" + key + ")";
+      else if (id === "linkJump" || id === "linkEdit") el.querySelector("kbd").textContent = key;
       else if (id === "lookup") document.querySelector("#lookup > kbd").textContent = key;
       else if (id === "jump") dictionary.setShortcut(active.jump, key);
       else {
         if (id === "undo") el.textContent = "撤销 (" + key + ")";
         if (id === "reveal") document.querySelector(".mask-tip kbd").textContent = key;
+        if (id === "expand") el.querySelector("kbd").textContent = key;
         const hint = document.createElement("span");
         hint.dataset.action = id;
         const kbd = document.createElement("kbd");
@@ -206,7 +211,7 @@ function bindShortcuts(saved, dictionary) {
       e.preventDefault();
       if (e.repeat) return;
       if (id === "reveal") toggleCardChinese();
-      else if (id === "expand") glossUI.toggle();
+      else if (id === "expand") toggleCardUsage();
       else byId(actions[id][2]).click();
     }
   }
@@ -242,8 +247,8 @@ function bindShortcuts(saved, dictionary) {
     if (e.key === "Tab" || e.key === "Control" || e.key === "Meta") return;
     if (e.altKey || e.metaKey || e.getModifierState("AltGraph")) return;
     if (!dialog.open && !inLookup(e) && (e.key === " " || e.key === "Enter")) {
-      // Keep card shortcuts after clicking More meanings. Enter still toggles the details.
-      const cardSpace = e.key === " " && e.target.matches?.("#card-trans .extra-meanings > summary");
+      // Space still turns cards after a click on the summary. Enter toggles it.
+      const cardSpace = e.key === " " && e.target.id === "usage-toggle";
       if (!cardSpace && e.target.matches?.("input, summary")) return;
       if (e.key === "Enter" && e.target.closest?.("button")) return;
     }

@@ -353,11 +353,11 @@ body {
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 18px 20px;
-  min-height: 170px;
   user-select: text;
 }
 
 .meaning-panel.is-masked {
+  min-height: 104px;
   cursor: pointer;
 }
 
@@ -381,6 +381,11 @@ body {
   display: flex;
 }
 
+/* Follow the current card's mask, including temporary reveals and late cluster results. */
+.word-card:has(> .meaning-panel.is-masked) > :is(#card-note, #card-links, .card-relations) {
+  display: none;
+}
+
 .mask-tip {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -395,7 +400,6 @@ body {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  margin-bottom: 14px;
 }
 
 .trans-item {
@@ -412,9 +416,10 @@ body {
   margin-right: 6px;
 }
 
-/* Primary meanings stay visible. Secondary and technical senses open in place. */
+/* Compact lists collapse secondary senses. Study cards only collapse usage. */
 .extra-meanings { margin-top: 4px; overflow-wrap: anywhere }
-.extra-meanings summary {
+#card-usage { margin-top: 12px }
+.extra-meanings summary, #usage-toggle {
   width: fit-content;
   font-size: 13px;
   font-weight: 600;
@@ -423,7 +428,7 @@ body {
   cursor: pointer;
   user-select: none;
 }
-.extra-meanings summary:hover { text-decoration: underline }
+.extra-meanings summary:hover, #usage-toggle:hover { text-decoration: underline }
 .extra-senses {
   display: grid;
   gap: 5px;
@@ -433,6 +438,19 @@ body {
   color: #475569;
 }
 .extra-senses .trans-item { font-size: 14px }
+#card-trans > .extra-senses {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  gap: 6px;
+}
+#card-trans .trans-item {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  align-items: baseline;
+}
+#card-trans .trans-item:not(:has(.pos-tag))::before { content: "" }
+#card-trans > .extra-senses .trans-item { font-size: 15px }
 .row-meaning .extra-senses .trans-item { font-size: 13px }
 .row-meaning .trans-item, .cluster-card-meaning .trans-item, #card-trans .trans-item { overflow-wrap: anywhere }
 .row-meaning .extra-meanings, .cluster-card-meaning .extra-meanings { margin-top: 4px }
@@ -1147,7 +1165,41 @@ kbd {
 #card-relations { display:contents }
 #link-new { background:white; border-style:dashed }
 #link-new:hover { background:var(--primary) }
-#link-current { max-width:100%; text-overflow:ellipsis; overflow:hidden; white-space:nowrap }
+#card-links {
+  display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:14px;
+  align-items:baseline; padding:6px 15px; border:1px solid #dcd4fa;
+  border-left:4px solid #9673eb; border-radius:10px; background:#f6f3ff;
+  color:#6745ad; font-size:13px; font-weight:700;
+}
+.card-pair, .card-link-actions button {
+  background:none; border:0; font:inherit; color:inherit; cursor:pointer; line-height:1.55;
+}
+.card-pair {
+  display:flex; align-items:baseline; gap:12px; width:100%; padding:4px 0;
+  text-align:left; overflow-wrap:anywhere;
+}
+.card-pair + .card-pair { border-top:1px solid #e5def8 }
+.card-pair strong { color:#4f318f; font-size:16px; font-weight:600 }
+.card-pair-note {
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;
+  overflow:hidden; white-space:pre-line; color:#51466c; font-size:14px; font-weight:400;
+}
+#link-current { flex:none; font-size:12px; font-weight:500 }
+.card-pair:hover strong, #link-current:hover { text-decoration:underline }
+.card-link-actions { display:flex; align-items:baseline; gap:10px }
+#link-edit, #link-jump { padding:2px 6px; border-radius:6px; background:#ebe4ff }
+#link-edit:hover, #link-jump:hover { background:#ded2fc }
+.card-link-actions kbd, .link-choice kbd { font-size:11px; color:#6241ab; border-color:#d9ccfa }
+#link-jump-help { margin-top:6px; font-size:13px; color:var(--text-muted) }
+#link-jump-list { display:grid; gap:6px; margin:14px -3px; padding:3px; max-height:50vh; overflow:auto }
+.link-choice {
+  display:flex; gap:10px; align-items:baseline; padding:10px 12px; text-align:left;
+  color:#4f318f; background:#faf9ff; border:1px solid #e5def8; border-radius:9px;
+  font:inherit; cursor:pointer; overflow-wrap:anywhere;
+}
+.link-choice:hover { background:#f6f3ff }
+.link-choice:focus { outline:2px solid #9673eb; outline-offset:-2px; background:#f1ecff }
+.link-choice strong { font-size:16px }
 .link-tabs { margin:10px; padding:3px; background:var(--surface-alt) }
 .link-tabs button { flex:1; padding:7px 2px; font-size:13px }
 .link-tabs .active { background:white; box-shadow:0 1px 5px #1734771a }
@@ -1197,9 +1249,9 @@ kbd {
 .link-record.lit { border-color:#c0d6ff }
 .link-record strong { font-size:16px }
 .link-record p { color:#455572 }
-#link-dialog { margin:auto; width:min(470px,94vw); max-height:92vh; padding:23px; color:var(--text); border:none; border-radius:18px; box-shadow:0 15px 64px #12285c26 }
-#link-dialog::backdrop { background:#0f1c384d }
-#link-dialog h2 { font-size:19px }
+#link-dialog, #link-jump-dialog { margin:auto; width:min(470px,94vw); max-height:92vh; padding:23px; color:var(--text); border:none; border-radius:18px; box-shadow:0 15px 64px #12285c26 }
+#link-dialog::backdrop, #link-jump-dialog::backdrop { background:#0f1c384d }
+#link-dialog h2, #link-jump-dialog h2 { font-size:19px }
 .link-pair { margin:15px 0; padding:14px; background:var(--primary-soft); color:var(--primary); border-radius:12px }
 .link-pair strong { flex:1; text-align:center; font-size:17px; overflow-wrap:anywhere }
 .link-pair span { width:52px; height:2px; background:#9bbcfb }
@@ -1216,6 +1268,11 @@ kbd {
 .link-actions { justify-content:flex-end }
 .link-actions .btn { padding:9px 16px }
 #link-remove { margin:0 auto 0 0; color:#b42318 }
+#link-dialog .link-actions { flex-wrap:wrap; gap:8px }
+#link-dialog .link-actions .btn { padding:9px 11px }
+#link-dialog .link-actions kbd { margin-left:3px; padding:1px 4px; font-weight:500; color:inherit }
+#link-save kbd { background:#ffffff24; border-color:#ffffff60 }
+#link-remove kbd { background:#fff7f6; border-color:#f4cfca }
 #link-save:disabled { opacity:.48; cursor:default }
 
 /* Book labels stay inside the card when an entry belongs to several exams. */
@@ -1261,7 +1318,7 @@ kbd {
 #note-error { color:#b42318; font-size:13px }
 #note-save:disabled { opacity:.5; cursor:default }
 
-.word-card:has(#card-note .filled) { gap:14px }
+.word-card:has(#card-note .filled, #card-links:not(.hidden)):not(:has(.meaning-panel.is-masked)) { gap:14px }
 #card-note .word-note.filled { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center }
 #card-note .word-note.filled::after { content:"编辑 (N)"; margin-left:14px; color:#a05a09; font-size:12px; font-weight:500 }
 #note-new { border-style:dashed; background:white }
@@ -1324,7 +1381,7 @@ kbd {
 .gloss-core { border-left:3px solid #9773ec; background:#f2edff; color:#55349a; padding:9px 12px; border-radius:6px; font-size:15px; line-height:1.55 }
 .gloss-original { border-top:1px dashed var(--border); padding:10px 0; color:var(--text-muted); max-height:190px; overflow:auto }
 .gloss-original .trans-item { font-size:14px }
-.extra-meanings summary kbd { margin-left:3px; color:var(--text-muted); font-weight:400 }
+#usage-toggle kbd { margin-left:3px; color:var(--text-muted); font-weight:400 }
 .gloss-dialog { margin:auto; padding:24px; border:none; border-radius:18px; width:min(590px,94vw); max-height:90vh; overflow:auto; color:var(--text); font-size:14px; box-shadow:0 18px 65px #12285c24 }
 .gloss-dialog::backdrop { background:#0f1c384d }
 .gloss-dialog h2 { font-size:20px }

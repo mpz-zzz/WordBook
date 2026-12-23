@@ -78,7 +78,7 @@ function escapeHtml(text) {
   return div.innerHTML;
 }
 
-function formatTransHtml(trans, inline = false) {
+function formatTransHtml(trans, {inline = false, showAll = false} = {}) {
   if (!trans?.length) return '<div class="trans-item">暂无释义</div>';
   const primary = trans.filter(t => !t.more);
   const extra = trans.filter(t => t.more);
@@ -90,8 +90,9 @@ function formatTransHtml(trans, inline = false) {
     ? primary.map(t => escapeHtml((t.pos ? t.pos + ". " : "") + t.tranCn)).join("；")
     : primary.map(row).join("");
   if (!extra.length) return main;
-  return main + '<details class="extra-meanings"><summary>更多释义</summary>' +
-    '<div class="extra-senses">' + extra.map(row).join("") + '</div></details>';
+  const more = '<div class="extra-senses">' + extra.map(row).join("") + '</div>';
+  if (showAll) return main + more;
+  return main + '<details class="extra-meanings"><summary>更多释义</summary>' + more + '</details>';
 }
 
 function formatPhone(word) {
@@ -279,6 +280,19 @@ function toggleCardChinese() {
   updateCardMask();
 }
 
+function toggleCardUsage() {
+  const usage = byId("card-usage");
+  if (usage.hidden) return showToast("这个单词暂无例句或短语");
+  if (byId("meaning-body").inert) {
+    state.cardChineseOverride = true;
+    updateCardMask();
+    usage.open = true;
+  } else {
+    usage.open = !usage.open;
+  }
+  if (usage.open) usage.scrollIntoView({block:"nearest"});
+}
+
 function renderStudyCard() {
   syncCardSpeech();
   const cardEl = document.getElementById("word-card");
@@ -320,39 +334,33 @@ function renderStudyCard() {
   favBtn.classList.toggle("fav-active", word.is_favorite);
 
   glossUI.renderCard(word);
-
-  const sentencesWrap = document.getElementById("card-sentences-wrap");
-  const sentencesEl = document.getElementById("card-sentences");
-  if (word.sentences && word.sentences.length) {
-    sentencesWrap.classList.remove("hidden");
-    sentencesEl.innerHTML = word.sentences
-      .map(
-        (s) =>
-          `<div class="sentence-item"><div class="sentence-en">${escapeHtml(s.sContent)}</div><div class="sentence-cn">${escapeHtml(s.sCn)}</div></div>`
-      )
-      .join("");
-  } else {
-    sentencesWrap.classList.add("hidden");
-  }
-
-  const phrasesWrap = document.getElementById("card-phrases-wrap");
-  const phrasesEl = document.getElementById("card-phrases");
-  if (word.phrases && word.phrases.length) {
-    phrasesWrap.classList.remove("hidden");
-    phrasesEl.innerHTML = word.phrases
-      .map(
-        (p) =>
-          `<span class="phrase-chip"><strong>${escapeHtml(p.pContent)}</strong> ${escapeHtml(p.pCn)}</span>`
-      )
-      .join("");
-  } else {
-    phrasesWrap.classList.add("hidden");
-  }
-
+  renderCardUsage(word);
   updateCardMask();
   wordNotes.card(word.head_word);
   personalLinks.card(word.head_word);
   renderCardRelations(word.id);
+}
+
+function renderCardUsage(word) {
+  // Preserve expansion when refreshing this card (e.g. after a favorite change).
+  const usage = byId("card-usage");
+  const sections = [];
+  const sentences = word.sentences || [];
+  const phrases = word.phrases || [];
+  if (sentences.length) sections.push("例句");
+  if (phrases.length) sections.push("短语");
+  usage.hidden = !sections.length;
+  if (usage.hidden || usage.dataset.wordId !== String(word.id)) usage.open = false;
+  usage.dataset.wordId = word.id;
+  byId("usage-label").textContent = sections.join("与");
+  byId("card-sentences-wrap").hidden = !sentences.length;
+  byId("card-phrases-wrap").hidden = !phrases.length;
+  byId("card-sentences").innerHTML = sentences.map(s =>
+    `<div class="sentence-item"><div class="sentence-en">${escapeHtml(s.sContent)}</div><div class="sentence-cn">${escapeHtml(s.sCn)}</div></div>`
+  ).join("");
+  byId("card-phrases").innerHTML = phrases.map(p =>
+    `<span class="phrase-chip"><strong>${escapeHtml(p.pContent)}</strong> ${escapeHtml(p.pCn)}</span>`
+  ).join("");
 }
 
 async function renderCardRelations(wordId) {
@@ -585,7 +593,7 @@ function buildWordRowElement(word) {
   const phone = formatPhone(word);
   const tagsHtml = bookTags(word);
 
-  const inlineMeaning = formatTransHtml(glossUI.rows(word), true);
+  const inlineMeaning = formatTransHtml(glossUI.rows(word), {inline:true});
   const hideMeaning = !state.showChinese;
 
   row.innerHTML = `
@@ -720,7 +728,7 @@ function studyPosition() {
   return {
     mode: state.studyMode, id: state.studyWords[state.studyIndex]?.id,
     peek: state.peek, chinese: state.cardChineseOverride, scroll: main.scrollTop,
-    expanded: !!document.querySelector("#card-trans details.extra-meanings[open]"),
+    usageOpen: state.studyMode === "card" && byId("card-usage").open,
   };
 }
 
@@ -732,8 +740,8 @@ function restorePosition(pos) {
   state.cardChineseOverride = pos.chinese;
   updateControls();
   renderStudyView();
-  const details = document.querySelector("#card-trans details.extra-meanings");
-  if (details && pos.expanded) details.open = true;
+  const usage = byId("card-usage");
+  usage.open = !usage.hidden && !!pos.usageOpen;
   main.scrollTop = pos.scroll;
   scheduleSave();
 }
@@ -1251,8 +1259,7 @@ function bindEvents() {
   });
 
   document.getElementById("meaning-panel").addEventListener("click", e => {
-    if (e.target.closest(".extra-meanings")) return;
-    if (e.target.closest(".gloss-tools, .gloss-original")) return;
+    if (e.target.closest("#card-usage, .gloss-tools, .gloss-original")) return;
     if (!state.showChinese || e.target.closest("#meaning-mask")) toggleCardChinese();
   });
 
@@ -1301,7 +1308,8 @@ async function initApp() {
   quietStart = Boolean(boot.quiet_start);
   byId("toggle-floating").checked = Boolean(boot.floating_enabled);
   byId("floating-help").hidden = !boot.floating_enabled;
-  bindShortcuts(boot.settings.shortcuts, bindDictionary());
+  const dictionary = bindDictionary();
+  bindShortcuts(boot.settings.shortcuts, dictionary);
   wordNotes.init(boot.word_notes);
   for (const button of document.querySelectorAll("#book-pills [data-book]")) {
     const code = button.dataset.book;
@@ -1313,7 +1321,7 @@ async function initApp() {
     button.append(count);
   }
   await glossUI.init();
-  await personalLinks.init();
+  await personalLinks.init(dictionary.jumpLinked);
   state.showChinese = boot.settings.show_chinese !== "0";
   state.autoSpeak = boot.settings.auto_speak === "1";
   state.activeBook = boot.settings.last_book || "ALL";
