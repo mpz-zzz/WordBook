@@ -1,0 +1,375 @@
+{
+  "predator": {
+    "core": "",
+    "main": [
+      ["n", "捕食者，食肉动物"],
+      ["n", "掠夺者，剥削者"]
+    ],
+    "extra": []
+  },
+  "predatory": {
+    "core": "",
+    "main": [
+      ["adj", "捕食性的，食肉的"],
+      ["adj", "掠夺性的（如恶意压价竞争）"]
+    ],
+    "extra": []
+  },
+  "predestine": {
+    "core": "",
+    "main": [
+      ["v", "注定，预先决定"]
+    ],
+    "extra": []
+  },
+  "predetermine": {
+    "core": "",
+    "main": [
+      ["v", "预先确定，事先决定"]
+    ],
+    "extra": []
+  },
+  "predetermined": {
+    "core": "",
+    "main": [
+      ["adj", "预先确定的，注定的"]
+    ],
+    "extra": []
+  },
+  "predial": {
+    "core": "",
+    "main": [
+      ["adj", "土地的，农田的，不动产的（法律、书面）"]
+    ],
+    "extra": []
+  },
+  "predicament": {
+    "core": "",
+    "main": [
+      ["n", "困境，窘境（难以摆脱）"]
+    ],
+    "extra": []
+  },
+  "predictability": {
+    "core": "",
+    "main": [
+      ["n", "可预测性，可预见性"]
+    ],
+    "extra": []
+  },
+  "predictable": {
+    "core": "",
+    "main": [
+      ["adj", "可预测的，不出所料的"],
+      ["adj", "平淡乏味的，缺乏新意的（含贬义）"]
+    ],
+    "extra": []
+  },
+  "predictably": {
+    "core": "",
+    "main": [
+      ["adv", "不出所料地，可预见地"]
+    ],
+    "extra": []
+  },
+  "predigest": {
+    "core": "",
+    "main": [
+      ["v", "预先消化（食物）"],
+      ["v", "简化，加工得易于理解（信息等）"]
+    ],
+    "extra": []
+  },
+  "predilection": {
+    "core": "",
+    "main": [
+      ["n", "偏爱，偏好，嗜好"]
+    ],
+    "extra": []
+  },
+  "predispose": {
+    "core": "",
+    "main": [
+      ["v", "使易于患病，使易受影响"],
+      ["v", "使预先倾向于（某种态度或行为）"]
+    ],
+    "extra": []
+  },
+  "predisposition": {
+    "core": "",
+    "main": [
+      ["n", "易患病体质，易感性（如遗传因素）"],
+      ["n", "偏好，倾向性"]
+    ],
+    "extra": []
+  },
+  "predominance": {
+    "core": "",
+    "main": [
+      ["n", "优势，主导地位，占多数"]
+    ],
+    "extra": []
+  },
+  "predominantly": {
+    "core": "",
+    "main": [
+      ["adv", "主要地，占多数地"]
+    ],
+    "extra": []
+  },
+  "predominate": {
+    "core": "",
+    "main": [
+      ["v", "占主导地位，占优势（数量或影响）"]
+    ],
+    "extra": []
+  },
+  "preem": {"core":"","main":[["n","首映，首演（娱乐业用语）"]],"extra":[]},
+  "preeminent": {
+    "core": "",
+    "main": [
+      ["adj", "卓越的，出类拔萃的，居首位的"]
+    ],
+    "extra": []
+  },
+  "preempt": {
+    "core": "",
+    "main": [
+      ["v", "抢先阻止，先发制人"],
+      ["v", "抢先占有，优先取得"],
+      ["v", "取代，占据（原有的地位或时段）"]
+    ],
+    "extra": []
+  },
+  "preemption": {
+    "core": "",
+    "main": [
+      ["n", "优先购买权，先占"],
+      ["n", "抢先阻止，先发制人"],
+      ["n", "取代，优先适用（法律）"]
+    ],
+    "extra": []
+  },
+  "preen": {
+    "core": "",
+    "main": [
+      ["v", "（鸟）用喙梳理羽毛"],
+      ["v", "精心打扮，对镜梳妆"],
+      ["v", "沾沾自喜，自鸣得意"]
+    ],
+    "extra": []
+  },
+  "preexist": {
+    "core": "",
+    "main": [
+      ["v", "预先存在，先于…存在"]
+    ],
+    "extra": []
+  },
+  "preferably": {
+    "core": "",
+    "main": [
+      ["adv", "最好，更可取地"]
+    ],
+    "extra": []
+  },
+  "preferential": {
+    "core": "",
+    "main": [
+      ["adj", "优惠的，优待的，优先的"]
+    ],
+    "extra": []
+  },
+  "preferentially": {
+    "core": "",
+    "main": [
+      [
+        "adv",
+        "优先地，优先于其他人或事物"
+      ]
+    ],
+    "extra": []
+  },
+  "prefigure": {
+    "core": "",
+    "main": [
+      ["v", "预示，成为…的前兆"],
+      ["v", "预想，事先构想"]
+    ],
+    "extra": []
+  },
+  "preform": {
+    "core": "",
+    "main": [
+      ["v", "预先成形，事先形成"],
+      ["n", "预成型品，毛坯"]
+    ],
+    "extra": []
+  },
+  "pregnancy": {
+    "core": "",
+    "main": [
+      ["n", "怀孕，妊娠期"]
+    ],
+    "extra": []
+  },
+  "prehistoric": {
+    "core": "",
+    "main": [
+      ["adj", "史前的（有文字记载以前的）"],
+      ["adj", "极其陈旧过时的（非正式）"]
+    ],
+    "extra": []
+  },
+  "prehistory": {
+    "core": "",
+    "main": [
+      ["n", "史前时期，史前史"],
+      ["n", "前史，事件背景"]
+    ],
+    "extra": []
+  },
+  "preindustrial": {
+    "core": "",
+    "main": [
+      ["adj", "工业化前的，前工业时代的"]
+    ],
+    "extra": []
+  },
+  "prejudicial": {
+    "core": "",
+    "main": [
+      ["adj", "有损害的，不利的（法律、正式）"],
+      ["adj", "引起偏见的，带有偏见的"]
+    ],
+    "extra": []
+  },
+  "prelibation": {
+    "core": "",
+    "main": [
+      ["n", "先尝，预尝（文学或古旧）"]
+    ],
+    "extra": []
+  },
+  "preliterate": {
+    "core": "",
+    "main": [
+      ["adj", "尚未产生文字的（社会、文化）"],
+      ["adj", "未识字的"]
+    ],
+    "extra": []
+  },
+  "prelude": {
+    "core": "",
+    "main": [
+      ["n", "序幕，开端（重大事件前的）"],
+      ["n", "前奏曲，序曲（音乐）"],
+      ["v", "作为…的前奏或开端"]
+    ],
+    "extra": []
+  },
+  "premature": {
+    "core": "",
+    "main": [
+      ["adj", "过早的，仓促的"],
+      ["adj", "早产的（婴儿）"],
+      ["n", "早产儿"]
+    ],
+    "extra": []
+  },
+  "premeditated": {
+    "core": "",
+    "main": [
+      ["adj", "预谋的，蓄意的（常指犯罪）"]
+    ],
+    "extra": []
+  },
+  "premiere": {
+    "core": "",
+    "main": [
+      ["n", "首映，首演"],
+      ["v", "首映，首次公演"],
+      ["adj", "首位的，最杰出的"]
+    ],
+    "extra": []
+  },
+  "preoccupation": {
+    "core": "",
+    "main": [
+      ["n", "全神贯注，入神，心事重重"],
+      ["n", "最挂心的事，当务之急"]
+    ],
+    "extra": []
+  },
+  "preoccupied": {
+    "core": "",
+    "main": [
+      ["adj", "心事重重的，全神贯注于…的（因而忽略周围）"]
+    ],
+    "extra": []
+  },
+  "preparedness": {
+    "core": "",
+    "main": [
+      ["n", "有准备的状态，戒备状态"]
+    ],
+    "extra": []
+  },
+  "prepay": {
+    "core": "",
+    "main": [
+      ["v", "预付，预先支付"]
+    ],
+    "extra": []
+  },
+  "preponderance": {
+    "core": "",
+    "main": [
+      ["n", "优势，多数（数量、力量或重要性上）"]
+    ],
+    "extra": []
+  },
+  "preponderate": {
+    "core": "",
+    "main": [
+      ["v", "占优势，占主导地位（数量或重要性）"]
+    ],
+    "extra": []
+  },
+  "prepossessing": {
+    "core": "",
+    "main": [
+      ["adj", "给人好感的，讨人喜欢的（外观等）"]
+    ],
+    "extra": []
+  },
+  "preposterous": {
+    "core": "",
+    "main": [
+      ["adj", "荒谬的，荒唐可笑的"]
+    ],
+    "extra": []
+  },
+  "preprandial": {
+    "core": "",
+    "main": [
+      ["adj", "餐前的，饭前的"]
+    ],
+    "extra": []
+  },
+  "prerecord": {
+    "core": "",
+    "main": [
+      ["v", "预先录制，事先录音"]
+    ],
+    "extra": []
+  },
+  "prerequisite": {
+    "core": "",
+    "main": [
+      ["n", "先决条件，必备条件"],
+      ["adj", "先决条件的，必需的"]
+    ],
+    "extra": []
+  }
+}

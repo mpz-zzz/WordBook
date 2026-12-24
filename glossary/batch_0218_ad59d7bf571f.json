@@ -1,0 +1,395 @@
+{
+  "intensely": {
+    "core": "",
+    "main": [
+      ["adv", "强烈地，剧烈地"],
+      ["adv", "热切地，专注地"]
+    ],
+    "extra": []
+  },
+  "intensify": {
+    "core": "",
+    "main": [
+      ["v", "加剧，增强（程度、冲突等）"],
+      ["v", "使强烈，强化"]
+    ],
+    "extra": []
+  },
+  "intensively": {
+    "core": "",
+    "main": [
+      ["adv", "密集地，集中地"],
+      ["adv", "深入地，彻底地"]
+    ],
+    "extra": []
+  },
+  "intentionally": {
+    "core": "",
+    "main": [
+      ["adv", "故意地，有意地"]
+    ],
+    "extra": []
+  },
+  "intently": {
+    "core": "",
+    "main": [
+      ["adv", "专注地，聚精会神地"]
+    ],
+    "extra": []
+  },
+  "inter": {
+    "core": "",
+    "main": [
+      ["v", "埋葬，安葬"]
+    ],
+    "extra": []
+  },
+  "interactive": {
+    "core": "",
+    "main": [
+      ["adj", "交互式的（计算机、展览等）"],
+      ["adj", "相互作用的，互动的"]
+    ],
+    "extra": []
+  },
+  "intercede": {
+    "core": "",
+    "main": [
+      ["v", "说情，代为求情"],
+      ["v", "调解，从中斡旋"]
+    ],
+    "extra": []
+  },
+  "intercept": {
+    "core": "",
+    "main": [
+      ["v", "拦截，中途截住"],
+      ["n", "拦截，截获"],
+      ["n", "截距（数学）"]
+    ],
+    "extra": []
+  },
+  "interchangeable": {
+    "core": "",
+    "main": [
+      ["adj", "可互换的，可替代的"]
+    ],
+    "extra": []
+  },
+  "intercity": {
+    "core": "",
+    "main": [
+      ["adj", "城市间的，城际的"]
+    ],
+    "extra": []
+  },
+  "intercommunity": {
+    "core": "",
+    "main": [
+      ["adj", "群体间的，社区间的"],
+      ["n", "共有，共同性"]
+    ],
+    "extra": []
+  },
+  "interdependence": {
+    "core": "",
+    "main": [
+      ["n", "相互依赖，相互依存"]
+    ],
+    "extra": []
+  },
+  "interdependent": {
+    "core": "",
+    "main": [
+      ["adj", "相互依赖的，相互依存的"]
+    ],
+    "extra": []
+  },
+  "interdict": {
+    "core": "",
+    "main": [
+      ["v", "阻断，封锁，拦截"],
+      ["v", "禁止，制止"],
+      ["n", "禁令，禁止"]
+    ],
+    "extra": []
+  },
+  "interestingly": {
+    "core": "",
+    "main": [
+      [
+        "adv",
+        "有趣的是，值得注意的是"
+      ]
+    ],
+    "extra": [
+      [
+        "adv",
+        "饶有趣味地"
+      ]
+    ]
+  },
+  "interferometer": {
+    "core": "",
+    "main": [
+      ["n", "干涉仪（测量波动的仪器）"]
+    ],
+    "extra": []
+  },
+  "intergalactic": {
+    "core": "",
+    "main": [
+      ["adj", "星系间的"]
+    ],
+    "extra": []
+  },
+  "interglacial": {
+    "core": "",
+    "main": [
+      ["adj", "间冰期的（地质）"]
+    ],
+    "extra": []
+  },
+  "interject": {
+    "core": "",
+    "main": [
+      ["v", "插嘴，突然插话"]
+    ],
+    "extra": []
+  },
+  "interlace": {
+    "core": "",
+    "main": [
+      ["v", "交织，交错，编织在一起"]
+    ],
+    "extra": []
+  },
+  "interlock": {
+    "core": "",
+    "main": [
+      ["v", "互锁，紧密扣合"],
+      ["v", "相互关联，连锁"],
+      ["n", "互锁装置，连锁"]
+    ],
+    "extra": []
+  },
+  "interlocutor": {
+    "core": "",
+    "main": [
+      ["n", "对话者，交谈对象"]
+    ],
+    "extra": []
+  },
+  "interlude": {
+    "core": "",
+    "main": [
+      ["n", "插曲，间歇（两段时期之间）"],
+      ["n", "幕间休息，幕间演出"]
+    ],
+    "extra": []
+  },
+  "intermediary": {
+    "core": "",
+    "main": [
+      ["n", "中间人，调解人"],
+      ["n", "媒介，中间机构"],
+      ["adj", "中间的，媒介的"]
+    ],
+    "extra": []
+  },
+  "interminable": {
+    "core": "",
+    "main": [
+      ["adj", "冗长乏味的，没完没了的"]
+    ],
+    "extra": []
+  },
+  "intermingle": {
+    "core": "",
+    "main": [
+      ["v", "混合，交融，掺杂"]
+    ],
+    "extra": []
+  },
+  "intermission": {
+    "core": "",
+    "main": [
+      ["n", "中场休息（演出、电影等）"],
+      ["n", "间歇，中断"]
+    ],
+    "extra": []
+  },
+  "intermittently": {
+    "core": "",
+    "main": [
+      ["adv", "间歇地，断断续续地"]
+    ],
+    "extra": []
+  },
+  "intern": {
+    "core": "",
+    "main": [
+      ["n", "实习生"],
+      ["n", "实习医师"],
+      ["v", "做实习生"],
+      ["v", "拘留，收容（战时或政治原因）"]
+    ],
+    "extra": []
+  },
+  "internally": {
+    "core": "",
+    "main": [
+      ["adv", "内部地，在内心"],
+      ["adv", "国内地"]
+    ],
+    "extra": []
+  },
+  "internationally": {
+    "core": "",
+    "main": [
+      ["adv", "在国际上，全球性地"]
+    ],
+    "extra": []
+  },
+  "internecine": {
+    "core": "",
+    "main": [
+      ["adj", "内部自相残杀的，两败俱伤的"]
+    ],
+    "extra": []
+  },
+  "internment": {
+    "core": "",
+    "main": [
+      ["n", "拘留，收容禁闭（尤指战时）"]
+    ],
+    "extra": []
+  },
+  "interpersonal": {
+    "core": "",
+    "main": [
+      ["adj", "人际的，人与人之间的"]
+    ],
+    "extra": []
+  },
+  "interplanetary": {
+    "core": "",
+    "main": [
+      ["adj", "行星间的"]
+    ],
+    "extra": []
+  },
+  "interplay": {
+    "core": "",
+    "main": [
+      ["n", "相互作用，相互影响"],
+      ["v", "相互作用"]
+    ],
+    "extra": []
+  },
+  "interpolate": {
+    "core": "",
+    "main": [
+      ["v", "插入（文字、话语）"],
+      ["v", "插值，内插（数学）"],
+      ["v", "篡改（插入伪造内容）"]
+    ],
+    "extra": []
+  },
+  "interpolation": {
+    "core": "",
+    "main": [
+      ["n", "插值，内插法（数学）"],
+      ["n", "插入，添写"],
+      ["n", "篡改"]
+    ],
+    "extra": []
+  },
+  "interpose": {
+    "core": "",
+    "main": [
+      ["v", "插话，插入（意见、阻隔等）"],
+      ["v", "介入，调解"],
+      ["v", "使介于两者之间"]
+    ],
+    "extra": []
+  },
+  "interposition": {
+    "core": "",
+    "main": [
+      ["n", "插入，置于中间"],
+      ["n", "介入，干涉"]
+    ],
+    "extra": []
+  },
+  "interregnum": {
+    "core": "",
+    "main": [
+      ["n", "空位期，权力真空期"],
+      ["n", "中断期，过渡期"]
+    ],
+    "extra": []
+  },
+  "interrelate": {
+    "core": "",
+    "main": [
+      ["v", "（使）相互关联，（使）互相影响"]
+    ],
+    "extra": []
+  },
+  "interrelationship": {
+    "core": "",
+    "main": [
+      ["n", "相互关系，相互关联"]
+    ],
+    "extra": []
+  },
+  "interrogate": {
+    "core": "",
+    "main": [
+      ["v", "审问，讯问"],
+      ["v", "质问，详细询问"]
+    ],
+    "extra": []
+  },
+  "interrogative": {
+    "core": "",
+    "main": [
+      ["adj", "疑问的（语法）"],
+      ["adj", "质问的，探究的"],
+      ["n", "疑问词"]
+    ],
+    "extra": []
+  },
+  "intersect": {
+    "core": "",
+    "main": [
+      ["v", "相交，交叉（线条、道路等）"],
+      ["v", "横穿，贯穿"]
+    ],
+    "extra": []
+  },
+  "intersperse": {
+    "core": "",
+    "main": [
+      ["v", "散布，穿插"],
+      ["v", "点缀（某物于…之间）"]
+    ],
+    "extra": []
+  },
+  "interstate": {
+    "core": "",
+    "main": [
+      ["adj", "州际的（尤指美国）"],
+      ["n", "州际公路（美国）"]
+    ],
+    "extra": []
+  },
+  "interstellar": {
+    "core": "",
+    "main": [
+      ["adj", "星际的，恒星之间的"]
+    ],
+    "extra": []
+  }
+}

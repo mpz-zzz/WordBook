@@ -1,0 +1,384 @@
+{
+  "prolific": {
+    "core": "",
+    "main": [
+      ["adj", "多产的（作家、艺术家等）"],
+      ["adj", "大量繁殖的，丰产的"]
+    ],
+    "extra": []
+  },
+  "prolifically": {
+    "core": "",
+    "main": [
+      ["adv", "多产地，丰富地"]
+    ],
+    "extra": []
+  },
+  "prolix": {
+    "core": "",
+    "main": [
+      ["adj", "冗长啰唆的（文章、谈话）"]
+    ],
+    "extra": []
+  },
+  "prologue": {
+    "core": "",
+    "main": [
+      ["n", "序言，开场白（作品、戏剧等）"],
+      ["n", "序幕，开端"]
+    ],
+    "extra": []
+  },
+  "prolonged": {
+    "core": "",
+    "main": [
+      ["adj", "持续很久的，长期的"]
+    ],
+    "extra": []
+  },
+  "promenade": {
+    "core": "",
+    "main": [
+      ["n", "散步道（尤指海滨的）"],
+      ["n", "散步，漫步"],
+      ["v", "散步，漫步"]
+    ],
+    "extra": []
+  },
+  "prominence": {
+    "core": "",
+    "main": [
+      ["n", "显要，著名，重要性"],
+      ["n", "突起，隆起物"]
+    ],
+    "extra": []
+  },
+  "promiscuity": {
+    "core": "",
+    "main": [
+      ["n", "滥交，乱交"],
+      ["n", "混杂，不加区分"]
+    ],
+    "extra": []
+  },
+  "promiscuous": {
+    "core": "",
+    "main": [
+      ["adj", "混杂的，不加选择的"],
+      ["adj", "性关系混乱的，滥交的"]
+    ],
+    "extra": []
+  },
+  "promontory": {
+    "core": "",
+    "main": [
+      ["n", "海角，岬（伸入海中的高地）"]
+    ],
+    "extra": []
+  },
+  "promoter": {
+    "core": "",
+    "main": [
+      ["n", "促进者，推广者，发起人"],
+      ["n", "助催化剂（化学）"]
+    ],
+    "extra": []
+  },
+  "prompting": {
+    "core": "",
+    "main": [
+      ["n", "提示，提醒，催促"],
+      ["n", "激励，推动"]
+    ],
+    "extra": []
+  },
+  "promptness": {
+    "core": "",
+    "main": [
+      ["n", "敏捷，及时，迅速"]
+    ],
+    "extra": []
+  },
+  "promulgate": {
+    "core": "",
+    "main": [
+      ["v", "颁布，公布（法律、准则等）"],
+      ["v", "传播，宣扬（观念、信仰）"]
+    ],
+    "extra": []
+  },
+  "pronounced": {
+    "core": "",
+    "main": [
+      ["adj", "显著的，明显的（口音、差异等）"]
+    ],
+    "extra": []
+  },
+  "prop": {
+    "core": "",
+    "main": [
+      ["n", "支柱，支撑物"],
+      ["n", "道具（戏剧、影视）"],
+      ["v", "支撑，撑住"]
+    ],
+    "extra": []
+  },
+  "propensity": {
+    "core": "",
+    "main": [
+      ["n", "倾向，习性（自然产生的）"]
+    ],
+    "extra": []
+  },
+  "properly": {
+    "core": "",
+    "main": [
+      ["adv", "适当地，正确地，正常地"],
+      ["adv", "像样地，妥善地"]
+    ],
+    "extra": []
+  },
+  "prophylactic": {
+    "core": "",
+    "main": [
+      ["adj", "预防疾病的，预防性的"],
+      ["n", "预防药，预防措施"],
+      ["n", "避孕套"]
+    ],
+    "extra": []
+  },
+  "propinquity": {
+    "core": "",
+    "main": [
+      ["n", "接近，邻近"],
+      ["n", "血缘接近，亲近关系"]
+    ],
+    "extra": []
+  },
+  "propitiate": {
+    "core": "",
+    "main": [
+      ["v", "安抚，讨好（以平息怒气）"]
+    ],
+    "extra": []
+  },
+  "propitiatory": {
+    "core": "",
+    "main": [
+      ["adj", "安抚的，赔罪的，讨好的"]
+    ],
+    "extra": []
+  },
+  "propitious": {
+    "core": "",
+    "main": [
+      ["adj", "有利的，吉利的（时机、条件等）"]
+    ],
+    "extra": []
+  },
+  "proponent": {
+    "core": "",
+    "main": [
+      ["n", "支持者，倡导者"]
+    ],
+    "extra": []
+  },
+  "proportionally": {
+    "core": "",
+    "main": [
+      ["adv", "成比例地，相称地"]
+    ],
+    "extra": []
+  },
+  "proportionately": {
+    "core": "",
+    "main": [
+      ["adv", "成比例地，相应地"]
+    ],
+    "extra": []
+  },
+  "proprietary": {
+    "core": "",
+    "main": [
+      ["adj", "专有的，受专利或版权保护的"],
+      ["adj", "私人所有的，所有的"]
+    ],
+    "extra": []
+  },
+  "proprietor": {
+    "core": "",
+    "main": [
+      ["n", "业主，所有者，经营者"]
+    ],
+    "extra": []
+  },
+  "proprietorship": {
+    "core": "",
+    "main": [
+      ["n", "所有权，业主身份"],
+      ["n", "独资企业（美国）"]
+    ],
+    "extra": []
+  },
+  "propriety": {
+    "core": "",
+    "main": [
+      ["n", "得体，礼节，正当性（言行符合规范）"]
+    ],
+    "extra": []
+  },
+  "prorogation": {
+    "core": "",
+    "main": [
+      ["n", "休会，闭会（议会未解散而暂停）"]
+    ],
+    "extra": []
+  },
+  "prorogue": {
+    "core": "",
+    "main": [
+      ["v", "使（议会等）休会，暂停开会"],
+      ["n", "休会（非正式或新闻用法）"]
+    ],
+    "extra": []
+  },
+  "prosaic": {
+    "core": "",
+    "main": [
+      ["adj", "平淡无奇的，枯燥乏味的"],
+      ["adj", "散文体的"]
+    ],
+    "extra": []
+  },
+  "prosecutor": {
+    "core": "",
+    "main": [
+      ["n", "检察官，公诉人"]
+    ],
+    "extra": []
+  },
+  "proselyte": {
+    "core": "",
+    "main": [
+      ["n", "改宗者，新皈依者"],
+      ["v", "劝诱改宗"]
+    ],
+    "extra": []
+  },
+  "proselytize": {
+    "core": "",
+    "main": [
+      ["v", "劝诱改宗，大力宣扬（宗教或政治信仰）"]
+    ],
+    "extra": []
+  },
+  "prosody": {
+    "core": "",
+    "main": [
+      ["n", "韵律学，诗体学"],
+      ["n", "韵律，语调模式（语言学）"]
+    ],
+    "extra": []
+  },
+  "prospector": {
+    "core": "",
+    "main": [
+      ["n", "勘探者，探矿者"]
+    ],
+    "extra": []
+  },
+  "prospectus": {
+    "core": "",
+    "main": [
+      ["n", "招生简章，简介手册"],
+      ["n", "招股说明书，募股书（金融）"]
+    ],
+    "extra": []
+  },
+  "prostrate": {
+    "core": "",
+    "main": [
+      ["adj", "俯卧的，平躺的"],
+      ["adj", "筋疲力尽的，沮丧垮掉的"],
+      ["v", "使俯卧，使拜倒"],
+      ["v", "使衰竭，使屈服"]
+    ],
+    "extra": []
+  },
+  "protagonist": {
+    "core": "",
+    "main": [
+      ["n", "主角，主人公（文学、戏剧）"],
+      ["n", "主要参与者，倡导者"]
+    ],
+    "extra": []
+  },
+  "protean": {
+    "core": "",
+    "main": [
+      ["adj", "变化多端的，多才多艺的"]
+    ],
+    "extra": []
+  },
+  "protectionist": {
+    "core": "",
+    "main": [
+      ["n", "贸易保护主义者"],
+      ["adj", "贸易保护主义的"]
+    ],
+    "extra": []
+  },
+  "protector": {
+    "core": "",
+    "main": [
+      ["n", "保护者，护卫者"],
+      ["n", "保护装置，保护器"]
+    ],
+    "extra": []
+  },
+  "proterozoic": {
+    "core": "指地质年代时首字母通常大写。",
+    "main": [
+      ["n", "元古代（地质年代）"],
+      ["adj", "元古代的"]
+    ],
+    "extra": []
+  },
+  "protocol": {
+    "core": "",
+    "main": [
+      ["n", "协议，通信规程（计算机）"],
+      ["n", "礼仪，外交礼节"],
+      ["n", "草案，条约议定书"]
+    ],
+    "extra": []
+  },
+  "protract": {
+    "core": "",
+    "main": [
+      ["v", "延长，拖长（时间）"]
+    ],
+    "extra": []
+  },
+  "protrude": {
+    "core": "",
+    "main": [
+      ["v", "突出，伸出，鼓出"]
+    ],
+    "extra": []
+  },
+  "protrusive": {
+    "core": "",
+    "main": [
+      ["adj", "突出的，凸出的，伸出的"]
+    ],
+    "extra": []
+  },
+  "protuberance": {
+    "core": "",
+    "main": [
+      ["n", "隆起，凸出物"]
+    ],
+    "extra": []
+  }
+}

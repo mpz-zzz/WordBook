@@ -9,6 +9,7 @@ from functools import lru_cache
 from pathlib import Path
 from threading import Lock, Thread
 
+from wordbook.glossary import builtin_translations
 from wordbook.search_index import ENGLISH, HAN, build_index, fingerprint, trigrams
 
 _build_lock = Lock()
@@ -121,12 +122,17 @@ def _candidates(dictionary, q, chinese, result):
 def _local(vocab, q, chinese):
     with closing(sqlite3.connect(vocab.resolve().as_uri() + "?mode=ro", uri=True)) as db:
         if chinese:
-            rows = db.execute("SELECT head_word, trans_json FROM words WHERE instr(trans_json, ?) > 0", (q,))
+            rows = db.execute("SELECT head_word, trans_json FROM words WHERE trans_json = '[]' OR instr(trans_json, ?) > 0", (q,))
         else:
             rows = db.execute("""SELECT head_word, trans_json FROM words
                                  WHERE abs(length(head_word) - ?) <= 3""", (len(q),))
-        return [(word, "；".join(t.get("tranCn", "") for t in json.loads(trans)), 0, 0)
-                for word, trans in rows]
+        matches = []
+        for word, trans in rows:
+            gloss = (builtin_translations().get(word.lower(), "") if trans == "[]" else
+                     "；".join(t.get("tranCn", "") for t in json.loads(trans)))
+            if not chinese or q in gloss:
+                matches.append((word, gloss, 0, 0))
+        return matches
 
 
 def _sound_key(word):

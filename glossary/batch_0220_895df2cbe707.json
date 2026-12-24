@@ -1,0 +1,378 @@
+{
+  "invidious": {
+    "core": "",
+    "main": [
+      ["adj", "不公平的，惹人反感的（比较、处境等）"],
+      ["adj", "易招怨恨或嫉妒的"]
+    ],
+    "extra": []
+  },
+  "invigilate": {
+    "core": "",
+    "main": [
+      ["v", "监考"]
+    ],
+    "extra": []
+  },
+  "invigorate": {
+    "core": "",
+    "main": [
+      ["v", "使精力充沛，振兴，鼓舞"]
+    ],
+    "extra": []
+  },
+  "invincible": {
+    "core": "",
+    "main": [
+      ["adj", "不可战胜的，无敌的"]
+    ],
+    "extra": []
+  },
+  "inviolable": {
+    "core": "",
+    "main": [
+      ["adj", "不可侵犯的，不可违背的（权利、规则等）"]
+    ],
+    "extra": []
+  },
+  "inviolate": {
+    "core": "",
+    "main": [
+      ["adj", "未受侵犯的，完好无损的"]
+    ],
+    "extra": []
+  },
+  "invisibly": {
+    "core": "",
+    "main": [
+      ["adv", "看不见地，暗中地"]
+    ],
+    "extra": []
+  },
+  "inviting": {
+    "core": "",
+    "main": [
+      ["adj", "诱人的，吸引人的"]
+    ],
+    "extra": []
+  },
+  "invocation": {
+    "core": "",
+    "main": [
+      ["n", "祈祷，祈求（向神明等）"],
+      ["n", "调用（计算机）"],
+      ["n", "援引（法规、原则等）"]
+    ],
+    "extra": []
+  },
+  "invoke": {
+    "core": "",
+    "main": [
+      ["v", "援引，借助（法律、原则等）"],
+      ["v", "祈求，呼吁"],
+      ["v", "调用（程序、服务等）"]
+    ],
+    "extra": []
+  },
+  "involuntary": {
+    "core": "",
+    "main": [
+      ["adj", "不自觉的，下意识的"],
+      ["adj", "非自愿的，被迫的"],
+      ["adj", "不随意的（生理反应）"]
+    ],
+    "extra": []
+  },
+  "involute": {
+    "core": "",
+    "main": [
+      ["adj", "复杂的，繁复的"],
+      ["adj", "内卷的（生物，指叶缘、螺壳）"]
+    ],
+    "extra": []
+  },
+  "involved": {
+    "core": "",
+    "main": [
+      ["adj", "涉及的，参与的"],
+      ["adj", "复杂的，棘手的"],
+      ["adj", "有恋爱关系的"]
+    ],
+    "extra": []
+  },
+  "involvement": {
+    "core": "",
+    "main": [
+      ["n", "参与，介入"],
+      ["n", "卷入，牵连"],
+      ["n", "恋爱关系，感情纠葛"]
+    ],
+    "extra": []
+  },
+  "invulnerable": {
+    "core": "",
+    "main": [
+      ["adj", "不会受伤害的，无懈可击的"]
+    ],
+    "extra": []
+  },
+  "iodine": {
+    "core": "",
+    "main": [
+      ["n", "碘（化学元素）"],
+      ["n", "碘酒"]
+    ],
+    "extra": []
+  },
+  "ionize": {
+    "core": "",
+    "main": [
+      ["v", "（使）电离，（使）离子化"]
+    ],
+    "extra": []
+  },
+  "iota": {
+    "core": "",
+    "main": [
+      ["n", "极微量，丝毫（常用于否定句）"],
+      ["n", "希腊字母第九位"]
+    ],
+    "extra": []
+  },
+  "iraq": {
+    "core": "",
+    "main": [
+      ["n", "伊拉克（国家，首字母通常大写）"]
+    ],
+    "extra": []
+  },
+  "irascible": {
+    "core": "",
+    "main": [
+      ["adj", "易怒的，暴躁的"]
+    ],
+    "extra": []
+  },
+  "irate": {
+    "core": "",
+    "main": [
+      ["adj", "非常生气的，勃然大怒的"]
+    ],
+    "extra": []
+  },
+  "ireful": {
+    "core": "",
+    "main": [
+      ["adj", "愤怒的，发怒的"]
+    ],
+    "extra": []
+  },
+  "iridescent": {
+    "core": "",
+    "main": [
+      ["adj", "彩虹色的，随角度闪彩光的"]
+    ],
+    "extra": []
+  },
+  "iridium": {
+    "core": "",
+    "main": [
+      ["n", "铱（金属元素）"]
+    ],
+    "extra": []
+  },
+  "iris": {
+    "core": "",
+    "main": [
+      ["n", "虹膜（眼睛）"],
+      ["n", "鸢尾花"]
+    ],
+    "extra": []
+  },
+  "irish": {
+    "core": "",
+    "main": [
+      ["adj", "爱尔兰的，爱尔兰人的（首字母通常大写）"],
+      ["n", "爱尔兰人（首字母通常大写）"],
+      ["n", "爱尔兰语（首字母通常大写）"]
+    ],
+    "extra": []
+  },
+  "irk": {
+    "core": "",
+    "main": [
+      ["v", "使厌烦，使恼火"]
+    ],
+    "extra": []
+  },
+  "irksome": {
+    "core": "",
+    "main": [
+      ["adj", "令人厌烦的，讨厌的"]
+    ],
+    "extra": []
+  },
+  "ironclad": {
+    "core": "",
+    "main": [
+      ["adj", "铁定的，无懈可击的（保证、证据等）"],
+      ["adj", "装甲的，包铁的"]
+    ],
+    "extra": []
+  },
+  "ironic": {
+    "core": "",
+    "main": [
+      ["adj", "具有讽刺意味的，出乎意料的"],
+      ["adj", "讽刺的，说反话的"]
+    ],
+    "extra": []
+  },
+  "ironically": {
+    "core": "",
+    "main": [
+      ["adv", "讽刺的是，出乎意料的是"],
+      ["adv", "反讽地，挖苦地"]
+    ],
+    "extra": []
+  },
+  "ironwork": {
+    "core": "",
+    "main": [
+      ["n", "铁制品，铁艺构件（栏杆、大门等）"]
+    ],
+    "extra": []
+  },
+  "iroquois": {
+    "core": "",
+    "main": [
+      ["n", "易洛魁人（北美原住民，首字母通常大写）"]
+    ],
+    "extra": []
+  },
+  "irradiate": {
+    "core": "",
+    "main": [
+      ["v", "照射，辐照（射线等）"],
+      ["v", "照耀，启发"]
+    ],
+    "extra": []
+  },
+  "irrational": {
+    "core": "",
+    "main": [
+      ["adj", "不理性的，不合理的"],
+      ["n", "无理数（数学）"]
+    ],
+    "extra": []
+  },
+  "irrationally": {
+    "core": "",
+    "main": [
+      ["adv", "不理性地，不合理地"]
+    ],
+    "extra": []
+  },
+  "irreconcilable": {
+    "core": "",
+    "main": [
+      ["adj", "不可调和的，矛盾对立的"]
+    ],
+    "extra": []
+  },
+  "irregularly": {
+    "core": "",
+    "main": [
+      ["adv", "不规则地，不定期地"]
+    ],
+    "extra": []
+  },
+  "irrelevant": {
+    "core": "",
+    "main": [
+      ["adj", "不相关的，无关紧要的"]
+    ],
+    "extra": []
+  },
+  "irreparable": {
+    "core": "",
+    "main": [
+      ["adj", "无法修复的，不可挽回的"]
+    ],
+    "extra": []
+  },
+  "irreproachable": {
+    "core": "",
+    "main": [
+      ["adj", "无可指责的，完美无瑕的"]
+    ],
+    "extra": []
+  },
+  "irresistible": {
+    "core": "",
+    "main": [
+      ["adj", "不可抗拒的，无法阻挡的"],
+      ["adj", "极具吸引力的"]
+    ],
+    "extra": []
+  },
+  "irresponsible": {
+    "core": "",
+    "main": [
+      ["adj", "不负责任的，草率的"]
+    ],
+    "extra": []
+  },
+  "irresponsibly": {
+    "core": "",
+    "main": [
+      ["adv", "不负责任地"]
+    ],
+    "extra": []
+  },
+  "irreverence": {
+    "core": "",
+    "main": [
+      ["n", "不敬，无礼"],
+      ["n", "不敬言行，戏谑（有时含赞赏）"]
+    ],
+    "extra": []
+  },
+  "irreverent": {
+    "core": "",
+    "main": [
+      ["adj", "不敬的，玩世不恭的（有时含幽默或赞赏）"]
+    ],
+    "extra": []
+  },
+  "irreversible": {
+    "core": "",
+    "main": [
+      ["adj", "不可逆的，无法挽回的"]
+    ],
+    "extra": []
+  },
+  "irrevocable": {
+    "core": "",
+    "main": [
+      ["adj", "不可撤销的，无法改变的"]
+    ],
+    "extra": []
+  },
+  "irritability": {
+    "core": "",
+    "main": [
+      ["n", "易怒，烦躁"],
+      ["n", "应激性，敏感性（生物、医学）"]
+    ],
+    "extra": []
+  },
+  "irritable": {
+    "core": "",
+    "main": [
+      ["adj", "易怒的，急躁的"],
+      ["adj", "过敏的，易受刺激的（医学）"]
+    ],
+    "extra": []
+  }
+}

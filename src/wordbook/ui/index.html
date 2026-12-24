@@ -263,6 +263,12 @@
             <button id="link-mine" class="seg-btn" aria-pressed="false">我的关联</button>
           </div>
           <div id="link-list" class="cluster-list"></div>
+          <div id="link-keys" aria-label="我的关联快捷键">
+            <span><kbd>↑ ↓</kbd>切换组</span><span><kbd>← →</kbd>选词</span>
+            <span><kbd data-key="lookup"></kbd>搜索</span><span><kbd data-key="linkJump"></kbd>跳转</span>
+            <span><kbd data-key="speak"></kbd>发音</span><span><kbd data-key="note"></kbd>笔记</span>
+            <span><kbd data-key="link"></kbd>继续关联</span><span><kbd data-key="linkEdit"></kbd>编辑</span>
+          </div>
           <div class="cluster-pane-head" id="cluster-summary">共 0 组关联词</div>
           <div class="cluster-list" id="cluster-list"></div>
           <div class="cluster-pane-foot hidden" id="cluster-pane-foot">
@@ -363,9 +369,14 @@
   <dialog class="gloss-dialog" id="gloss-manager" aria-labelledby="gloss-title">
     <h2 id="gloss-title">中文释义管理</h2>
     <p id="gloss-count"></p>
-    <p>选择校订结果 JSON 文件，可一次导入多批。个人修正优先显示，原词库和学习记录保留。</p>
+    <p>六本词书共用内置校订释义，无需导入。释义按词性分组，<span class="extra-sense">灰色文字</span>表示补充释义。</p>
+    <section class="gloss-help" aria-labelledby="gloss-help-title">
+      <h3 id="gloss-help-title">如何修正单词释义</h3>
+      <p>在背词卡片的释义区右上角点击<strong>「修正」</strong>，可修改中文释义和词性、增删义项或填写核心提示。点击<strong>「保存修正」</strong>后，同一个词在各本词书中都优先显示你的版本。</p>
+      <p>个人修正只保存在本机。想恢复默认释义，再次打开「修正」，点击<strong>「清除个人修正」</strong>并确认即可。</p>
+    </section>
     <input id="gloss-files" type="file" multiple accept=".json" hidden>
-    <button id="gloss-pick" class="btn btn-secondary btn-sm">选择校订文件…</button>
+    <button id="gloss-pick" class="btn btn-secondary btn-sm">导入其他校订文件…</button>
     <p id="gloss-info" role="status"></p>
     <div id="gloss-sample"></div>
     <div class="gloss-actions">
@@ -376,7 +387,7 @@
   </dialog>
   <dialog class="gloss-dialog" id="gloss-editor" aria-labelledby="gloss-edit-title">
     <h2 id="gloss-edit-title"></h2>
-    <p>个人修正只保存在本机，优先于导入的释义。原词库始终可查看。</p>
+    <p>个人修正只保存在本机，优先于内置和导入的释义。</p>
     <label>核心提示（可选）<input id="gloss-core" maxlength="50" placeholder="一句话概括单词的核心意思"></label>
     <div id="gloss-rows"></div>
     <button class="gloss-link" id="gloss-add">＋ 添加义项</button>

@@ -90,5 +90,5 @@ const wordNotes = (() => {
     byId("note-save").onclick = save;
     byId("note-cancel").onclick = () => { if (!busy) dialog.close(); };
   }
-  return {init, card, control};
+  return {init, card, control, open};
 })();

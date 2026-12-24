@@ -1,0 +1,369 @@
+{
+  "nonfiction": {
+    "core": "",
+    "main": [
+      ["n", "非虚构文学，纪实作品"]
+    ],
+    "extra": []
+  },
+  "nonflammable": {
+    "core": "",
+    "main": [
+      ["adj", "不易燃的，不燃的"]
+    ],
+    "extra": []
+  },
+  "nonfunctional": {
+    "core": "",
+    "main": [
+      ["adj", "无功能的，不起作用的，故障的"]
+    ],
+    "extra": []
+  },
+  "nonhuman": {
+    "core": "",
+    "main": [
+      ["adj", "非人类的"]
+    ],
+    "extra": []
+  },
+  "nonliving": {
+    "core": "",
+    "main": [
+      ["adj", "无生命的，非生物的"]
+    ],
+    "extra": []
+  },
+  "nonnative": {
+    "core": "",
+    "main": [
+      ["adj", "非本土的，外来的（物种等）"],
+      ["adj", "非母语的"],
+      ["n", "非本土人，外来物种"]
+    ],
+    "extra": []
+  },
+  "nonobservance": {
+    "core": "",
+    "main": [
+      ["n", "不遵守，违反"]
+    ],
+    "extra": []
+  },
+  "nonpareil": {
+    "core": "",
+    "main": [
+      ["adj", "无与伦比的，无比的"],
+      ["n", "无与伦比的人或物"]
+    ],
+    "extra": []
+  },
+  "nonplus": {
+    "core": "",
+    "main": [
+      ["v", "使困惑，使不知所措"],
+      ["n", "困惑，束手无策"]
+    ],
+    "extra": []
+  },
+  "nonporous": {
+    "core": "",
+    "main": [
+      ["adj", "无孔的，不透水的"]
+    ],
+    "extra": []
+  },
+  "nonproductive": {
+    "core": "",
+    "main": [
+      ["adj", "非生产性的，无效益的"]
+    ],
+    "extra": []
+  },
+  "nonself": {
+    "core": "",
+    "main": [
+      ["n", "非我，异物（免疫学等）"]
+    ],
+    "extra": []
+  },
+  "nonskid": {
+    "core": "",
+    "main": [
+      ["adj", "防滑的"]
+    ],
+    "extra": []
+  },
+  "nonstop": {
+    "core": "",
+    "main": [
+      ["adj", "直达的，不停顿的"],
+      ["adj", "连续不断的"],
+      ["adv", "连续不断地，直达地"]
+    ],
+    "extra": []
+  },
+  "nonsuit": {
+    "core": "",
+    "main": [
+      ["n", "驳回诉讼（法律）"],
+      ["v", "驳回（诉讼）"]
+    ],
+    "extra": []
+  },
+  "nonthreatening": {
+    "core": "",
+    "main": [
+      ["adj", "无威胁的，温和无害的"]
+    ],
+    "extra": []
+  },
+  "nontraditional": {
+    "core": "",
+    "main": [
+      ["adj", "非传统的，不循旧规的"]
+    ],
+    "extra": []
+  },
+  "nonviolent": {
+    "core": "",
+    "main": [
+      ["adj", "非暴力的"]
+    ],
+    "extra": []
+  },
+  "nook": {
+    "core": "",
+    "main": [
+      ["n", "角落，隐蔽舒适的小空间"]
+    ],
+    "extra": []
+  },
+  "noose": {
+    "core": "",
+    "main": [
+      ["n", "活套，套索（尤指绞索）"],
+      ["v", "用套索套住"]
+    ],
+    "extra": []
+  },
+  "norman": {
+    "core": "",
+    "main": [
+      ["n", "诺曼人（首字母通常大写）"],
+      ["adj", "诺曼人的，诺曼式的（首字母通常大写）"]
+    ],
+    "extra": []
+  },
+  "normative": {
+    "core": "",
+    "main": [
+      ["adj", "规范性的，标准的"]
+    ],
+    "extra": []
+  },
+  "northeastern": {
+    "core": "",
+    "main": [
+      ["adj", "东北的，东北部的"]
+    ],
+    "extra": []
+  },
+  "northerner": {
+    "core": "",
+    "main": [
+      ["n", "北方人"]
+    ],
+    "extra": []
+  },
+  "northward": {
+    "core": "",
+    "main": [
+      ["adv", "向北"],
+      ["adj", "向北的"]
+    ],
+    "extra": []
+  },
+  "norway": {
+    "core": "",
+    "main": [
+      ["n", "挪威（国家，首字母通常大写）"]
+    ],
+    "extra": []
+  },
+  "norwegian": {
+    "core": "",
+    "main": [
+      ["adj", "挪威的，挪威人的（首字母通常大写）"],
+      ["n", "挪威人（首字母通常大写）"],
+      ["n", "挪威语（首字母通常大写）"]
+    ],
+    "extra": []
+  },
+  "nosedive": {
+    "core": "",
+    "main": [
+      ["v", "暴跌，急剧下降"],
+      ["v", "俯冲（飞机）"],
+      ["n", "俯冲，暴跌"]
+    ],
+    "extra": []
+  },
+  "nosegay": {
+    "core": "",
+    "main": [
+      ["n", "小花束（尤指芬芳的）"]
+    ],
+    "extra": []
+  },
+  "nostalgia": {
+    "core": "",
+    "main": [
+      ["n", "怀旧，留恋往昔"],
+      ["n", "乡愁"]
+    ],
+    "extra": []
+  },
+  "nostalgic": {
+    "core": "",
+    "main": [
+      ["adj", "怀旧的，思乡的"]
+    ],
+    "extra": []
+  },
+  "nostril": {
+    "core": "",
+    "main": [
+      ["n", "鼻孔"]
+    ],
+    "extra": []
+  },
+  "nostrum": {
+    "core": "",
+    "main": [
+      ["n", "偏方，未经证实的妙方"],
+      ["n", "华而不实的方案"]
+    ],
+    "extra": []
+  },
+  "notability": {
+    "core": "",
+    "main": [
+      ["n", "显要，著名"],
+      ["n", "知名人士"]
+    ],
+    "extra": []
+  },
+  "notably": {
+    "core": "",
+    "main": [
+      ["adv", "尤其，特别"],
+      ["adv", "显著地，明显地"]
+    ],
+    "extra": []
+  },
+  "notary": {
+    "core": "",
+    "main": [
+      ["n", "公证人，公证员"]
+    ],
+    "extra": []
+  },
+  "notation": {
+    "core": "",
+    "main": [
+      ["n", "符号，记号，表示法"],
+      ["n", "注释，批注"]
+    ],
+    "extra": []
+  },
+  "notch": {
+    "core": "",
+    "main": [
+      ["n", "缺口，槽口，刻痕"],
+      ["n", "等级，档次"],
+      ["v", "刻出凹痕"],
+      ["v", "取得，赢得（胜利、得分等）"]
+    ],
+    "extra": []
+  },
+  "notched": {
+    "core": "",
+    "main": [
+      ["adj", "有缺口的，锯齿状的"]
+    ],
+    "extra": []
+  },
+  "noticeably": {
+    "core": "",
+    "main": [
+      ["adv", "显著地，明显地"]
+    ],
+    "extra": []
+  },
+  "notoriety": {
+    "core": "",
+    "main": [
+      ["n", "恶名，臭名昭著"]
+    ],
+    "extra": []
+  },
+  "notoriously": {
+    "core": "",
+    "main": [
+      ["adv", "臭名昭著地"],
+      ["adv", "众所周知地（多含贬义）"]
+    ],
+    "extra": []
+  },
+  "nouveau": {
+    "core": "",
+    "main": [
+      ["adj", "新兴的，新近出现的"]
+    ],
+    "extra": []
+  },
+  "novelist": {
+    "core": "",
+    "main": [
+      ["n", "小说家"]
+    ],
+    "extra": []
+  },
+  "novice": {
+    "core": "",
+    "main": [
+      ["n", "新手，初学者"]
+    ],
+    "extra": []
+  },
+  "nowcasting": {
+    "core": "",
+    "main": [
+      ["n", "临近预报（短时气象预报等）"]
+    ],
+    "extra": []
+  },
+  "noxious": {
+    "core": "",
+    "main": [
+      ["adj", "有毒的，有害的"]
+    ],
+    "extra": []
+  },
+  "nozzle": {
+    "core": "",
+    "main": [
+      ["n", "喷嘴，管口"]
+    ],
+    "extra": []
+  },
+  "nss": {"core":"缩写含义随语境而变","main":[["abbr","卫星导航系统"]],"extra":[]},
+  "nuance": {
+    "core": "",
+    "main": [
+      ["n", "细微差别（语气、意义、色彩等）"]
+    ],
+    "extra": []
+  }
+}

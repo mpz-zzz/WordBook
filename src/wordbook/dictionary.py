@@ -5,6 +5,7 @@ import sqlite3
 from contextlib import closing
 from pathlib import Path
 
+from wordbook.glossary import builtin_translations
 from wordbook.search import add_matches
 
 FORM_NAMES = {
@@ -75,7 +76,8 @@ def lookup(vocab_path: Path, text: str) -> dict:
             ]
             result.update(source="WordBook", entry={
                 "word": row["word"], "phonetic": row["us_phone"] or row["uk_phone"] or "",
-                "translation": "\n".join(meanings), "definition": "", "forms": [],
+                "translation": "\n".join(meanings) or builtin_translations().get(query.lower(), ""),
+                "definition": "", "forms": [],
             })
         if not result["suggestions"]:
             result["suggestions"] = [r["word"] for r in rows[:6]]

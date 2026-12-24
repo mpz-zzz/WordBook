@@ -1,0 +1,376 @@
+{
+  "miry": {
+    "core": "",
+    "main": [
+      ["adj", "泥泞的"]
+    ],
+    "extra": []
+  },
+  "misanthrope": {
+    "core": "",
+    "main": [
+      ["n", "厌世者，讨厌人类的人"]
+    ],
+    "extra": []
+  },
+  "misappropriate": {
+    "core": "",
+    "main": [
+      ["v", "挪用，侵占（公款等）"],
+      ["v", "误用，滥用"]
+    ],
+    "extra": []
+  },
+  "miscarriage": {
+    "core": "",
+    "main": [
+      ["n", "流产"],
+      ["n", "失误，误判（如司法误判）"],
+      ["n", "失败，落空"]
+    ],
+    "extra": []
+  },
+  "miscellaneous": {
+    "core": "",
+    "main": [
+      ["adj", "混杂的，各种各样的"],
+      ["adj", "杂项的（费用等）"]
+    ],
+    "extra": []
+  },
+  "miscellany": {
+    "core": "",
+    "main": [
+      ["n", "大杂烩，杂物"],
+      ["n", "杂集，文集"]
+    ],
+    "extra": []
+  },
+  "mischance": {
+    "core": "",
+    "main": [
+      ["n", "不幸，倒霉事"]
+    ],
+    "extra": []
+  },
+  "mischievous": {
+    "core": "",
+    "main": [
+      ["adj", "淘气的，爱恶作剧的"],
+      ["adj", "恶意的，有害的"]
+    ],
+    "extra": []
+  },
+  "miscible": {
+    "core": "",
+    "main": [
+      ["adj", "可混溶的，易混合的"]
+    ],
+    "extra": []
+  },
+  "misconceive": {
+    "core": "",
+    "main": [
+      ["v", "误解，产生错误认识"]
+    ],
+    "extra": []
+  },
+  "misconception": {
+    "core": "",
+    "main": [
+      ["n", "误解，错误观念"]
+    ],
+    "extra": []
+  },
+  "misconstrue": {
+    "core": "",
+    "main": [
+      ["v", "误解，曲解"]
+    ],
+    "extra": []
+  },
+  "miscreant": {
+    "core": "",
+    "main": [
+      ["n", "恶棍，不法之徒"],
+      ["adj", "邪恶的，卑劣的"]
+    ],
+    "extra": []
+  },
+  "misdeed": {
+    "core": "",
+    "main": [
+      ["n", "恶行，不端行为，罪行"]
+    ],
+    "extra": []
+  },
+  "misgiving": {
+    "core": "",
+    "main": [
+      ["n", "疑虑，担忧（常用复数）"]
+    ],
+    "extra": []
+  },
+  "misguided": {
+    "core": "",
+    "main": [
+      ["adj", "误入歧途的，被误导的，失策的"]
+    ],
+    "extra": []
+  },
+  "mishap": {
+    "core": "",
+    "main": [
+      ["n", "小事故，不幸的小意外"]
+    ],
+    "extra": []
+  },
+  "misinterpret": {
+    "core": "",
+    "main": [
+      ["v", "误解，曲解"]
+    ],
+    "extra": []
+  },
+  "misinterprete": {"core":"词头拼写存疑，请结合语境核对","main":[["v","误解，曲解"]],"extra":[]},
+  "mismatch": {
+    "core": "",
+    "main": [
+      ["n", "不匹配，错配"],
+      ["v", "错配，使不相配"]
+    ],
+    "extra": []
+  },
+  "misoneist": {
+    "core": "",
+    "main": [
+      ["n", "厌新者，守旧者"]
+    ],
+    "extra": []
+  },
+  "misprision": {
+    "core": "",
+    "main": [
+      ["n", "知情不报罪（法律）"],
+      ["n", "渎职，玩忽职守"]
+    ],
+    "extra": []
+  },
+  "misrepresent": {
+    "core": "",
+    "main": [
+      ["v", "误传，歪曲"]
+    ],
+    "extra": []
+  },
+  "mississippi": {
+    "core": "",
+    "main": [
+      ["n", "密西西比河（首字母通常大写）"],
+      ["n", "密西西比州（首字母通常大写）"]
+    ],
+    "extra": []
+  },
+  "mississippian": {
+    "core": "",
+    "main": [
+      ["n", "密西西比纪（首字母通常大写）"],
+      ["n", "密西西比州人（首字母通常大写）"],
+      ["adj", "密西西比（州、河或纪）的（首字母大写）"]
+    ],
+    "extra": []
+  },
+  "missouri": {
+    "core": "",
+    "main": [
+      ["n", "密苏里州（首字母通常大写）"],
+      ["n", "密苏里河（首字母通常大写）"]
+    ],
+    "extra": []
+  },
+  "mistral": {
+    "core": "",
+    "main": [
+      ["n", "密史脱拉风（法国南部冷西北风）"]
+    ],
+    "extra": []
+  },
+  "mistrust": {
+    "core": "",
+    "main": [
+      ["v", "不信任，怀疑"],
+      ["n", "不信任，猜疑"]
+    ],
+    "extra": []
+  },
+  "misty": {
+    "core": "",
+    "main": [
+      ["adj", "有薄雾的，模糊的"],
+      ["adj", "泪眼朦胧的"]
+    ],
+    "extra": []
+  },
+  "misunderstanding": {
+    "core": "",
+    "main": [
+      ["n", "误解，误会"],
+      ["n", "小争执，不和"]
+    ],
+    "extra": []
+  },
+  "misuse": {
+    "core": "",
+    "main": [
+      ["v", "误用，滥用"],
+      ["v", "虐待，糟蹋"],
+      ["n", "误用，滥用"]
+    ],
+    "extra": []
+  },
+  "mite": {
+    "core": "",
+    "main": [
+      ["n", "螨，螨虫"],
+      ["n", "小东西，可怜的小孩（非正式）"],
+      ["n", "极微量"]
+    ],
+    "extra": []
+  },
+  "mitigate": {
+    "core": "",
+    "main": [
+      ["v", "减轻，缓和"]
+    ],
+    "extra": []
+  },
+  "mnemonics": {
+    "core": "",
+    "main": [
+      ["n", "记忆术，助记法"]
+    ],
+    "extra": []
+  },
+  "moat": {
+    "core": "",
+    "main": [
+      ["n", "护城河，城壕"]
+    ],
+    "extra": []
+  },
+  "mobility": {
+    "core": "",
+    "main": [
+      ["n", "流动性，移动性"],
+      ["n", "活动能力（关节等）"],
+      ["n", "阶层流动（社会）"]
+    ],
+    "extra": []
+  },
+  "moccasin": {
+    "core": "",
+    "main": [
+      ["n", "软皮鞋，莫卡辛鞋"]
+    ],
+    "extra": []
+  },
+  "modal": {
+    "core": "",
+    "main": [
+      ["adj", "模式的，形态的"],
+      ["adj", "情态的（语法）"],
+      ["adj", "模态的（计算、逻辑等）"]
+    ],
+    "extra": []
+  },
+  "modem": {
+    "core": "",
+    "main": [
+      ["n", "调制解调器"]
+    ],
+    "extra": []
+  },
+  "moderato": {
+    "core": "",
+    "main": [
+      ["adj", "中板的（音乐）"],
+      ["adv", "以中速（音乐）"]
+    ],
+    "extra": []
+  },
+  "moderator": {
+    "core": "",
+    "main": [
+      ["n", "主持人，仲裁人"],
+      ["n", "版主，审核员"],
+      ["n", "慢化剂（核反应堆）"]
+    ],
+    "extra": []
+  },
+  "modernist": {
+    "core": "",
+    "main": [
+      ["n", "现代主义者"],
+      ["adj", "现代主义的"]
+    ],
+    "extra": []
+  },
+  "modernistic": {
+    "core": "",
+    "main": [
+      ["adj", "现代主义风格的，非常现代的"]
+    ],
+    "extra": []
+  },
+  "modernize": {
+    "core": "",
+    "main": [
+      ["v", "使现代化"]
+    ],
+    "extra": []
+  },
+  "modestly": {
+    "core": "",
+    "main": [
+      ["adv", "谦虚地"],
+      ["adv", "适度地，朴素地"]
+    ],
+    "extra": []
+  },
+  "modicum": {
+    "core": "",
+    "main": [
+      ["n", "少量，一点点"]
+    ],
+    "extra": []
+  },
+  "modish": {
+    "core": "",
+    "main": [
+      ["adj", "时髦的，流行的"]
+    ],
+    "extra": []
+  },
+  "modulation": {
+    "core": "",
+    "main": [
+      ["n", "调制（电子、通信）"],
+      ["n", "调节，变化（声音、语调等）"]
+    ],
+    "extra": []
+  },
+  "modus": {
+    "core": "",
+    "main": [
+      ["n", "方式，方法"]
+    ],
+    "extra": []
+  },
+  "mogul": {
+    "core": "",
+    "main": [
+      ["n", "大亨，巨头"]
+    ],
+    "extra": []
+  }
+}

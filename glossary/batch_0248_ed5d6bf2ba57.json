@@ -1,0 +1,375 @@
+{
+  "osculate": {
+    "core": "",
+    "main": [
+      ["v", "接吻，亲吻"],
+      ["v", "相切，密接（几何、生物）"]
+    ],
+    "extra": []
+  },
+  "osculation": {
+    "core": "",
+    "main": [
+      ["n", "接吻"],
+      ["n", "密接，相切（数学）"]
+    ],
+    "extra": []
+  },
+  "osmosis": {
+    "core": "",
+    "main": [
+      ["n", "渗透作用"],
+      ["n", "潜移默化，耳濡目染"]
+    ],
+    "extra": []
+  },
+  "osprey": {
+    "core": "",
+    "main": [
+      ["n", "鱼鹰，鹗"]
+    ],
+    "extra": []
+  },
+  "osseous": {
+    "core": "",
+    "main": [
+      ["adj", "骨的，骨质的"]
+    ],
+    "extra": []
+  },
+  "ossify": {
+    "core": "",
+    "main": [
+      ["v", "（使）骨化，硬化"],
+      ["v", "（使）僵化，变得保守"]
+    ],
+    "extra": []
+  },
+  "ostensible": {
+    "core": "",
+    "main": [
+      ["adj", "表面的，声称的（常暗示非实情）"]
+    ],
+    "extra": []
+  },
+  "ostentation": {
+    "core": "",
+    "main": [
+      ["n", "炫耀，卖弄，排场"]
+    ],
+    "extra": []
+  },
+  "ostracize": {
+    "core": "",
+    "main": [
+      ["v", "排斥，孤立，放逐"]
+    ],
+    "extra": []
+  },
+  "ostrich": {
+    "core": "",
+    "main": [
+      ["n", "鸵鸟"],
+      ["n", "逃避现实的人"]
+    ],
+    "extra": []
+  },
+  "otherworldly": {
+    "core": "",
+    "main": [
+      ["adj", "超凡脱俗的，空灵的"],
+      ["adj", "来世的，脱离现实的"]
+    ],
+    "extra": []
+  },
+  "otiose": {
+    "core": "",
+    "main": [
+      ["adj", "多余的，无用的"],
+      ["adj", "怠惰的，闲散的"]
+    ],
+    "extra": []
+  },
+  "otter": {
+    "core": "",
+    "main": [
+      ["n", "水獭"]
+    ],
+    "extra": []
+  },
+  "oust": {
+    "core": "",
+    "main": [
+      ["v", "驱逐，罢免，取代"]
+    ],
+    "extra": []
+  },
+  "outbuilding": {
+    "core": "",
+    "main": [
+      ["n", "附属建筑，外屋"]
+    ],
+    "extra": []
+  },
+  "outcast": {
+    "core": "",
+    "main": [
+      ["n", "被排斥者，被遗弃的人"],
+      ["adj", "被排斥的，无家可归的"]
+    ],
+    "extra": []
+  },
+  "outcrop": {
+    "core": "",
+    "main": [
+      ["n", "露头（露出地表的岩层）"],
+      ["v", "露出地表"]
+    ],
+    "extra": []
+  },
+  "outcry": {
+    "core": "",
+    "main": [
+      ["n", "强烈抗议，大声疾呼"]
+    ],
+    "extra": []
+  },
+  "outdated": {
+    "core": "",
+    "main": [
+      ["adj", "过时的，陈旧的"]
+    ],
+    "extra": []
+  },
+  "outdo": {
+    "core": "",
+    "main": [
+      ["v", "胜过，超越"]
+    ],
+    "extra": []
+  },
+  "outface": {
+    "core": "",
+    "main": [
+      ["v", "以目光威慑，大胆面对，蔑视"]
+    ],
+    "extra": []
+  },
+  "outflow": {
+    "core": "",
+    "main": [
+      ["n", "流出，外流"],
+      ["n", "流出物（资金等）"]
+    ],
+    "extra": []
+  },
+  "outfox": {
+    "core": "",
+    "main": [
+      ["v", "智胜，以计胜过"]
+    ],
+    "extra": []
+  },
+  "outgassing": {
+    "core": "",
+    "main": [
+      ["n", "除气，放气，脱气"]
+    ],
+    "extra": []
+  },
+  "outgoing": {
+    "core": "",
+    "main": [
+      ["adj", "外向的，爱交际的"],
+      ["adj", "即将离任的"],
+      ["adj", "发出的，外出的（邮件等）"]
+    ],
+    "extra": []
+  },
+  "outlandish": {
+    "core": "",
+    "main": [
+      ["adj", "古怪的，奇异的，离奇的"]
+    ],
+    "extra": []
+  },
+  "outlying": {
+    "core": "",
+    "main": [
+      ["adj", "偏远的，远离中心的"]
+    ],
+    "extra": []
+  },
+  "outmoded": {
+    "core": "",
+    "main": [
+      ["adj", "过时的，淘汰的"]
+    ],
+    "extra": []
+  },
+  "outnumber": {
+    "core": "",
+    "main": [
+      ["v", "在数量上超过"]
+    ],
+    "extra": []
+  },
+  "outpouring": {
+    "core": "",
+    "main": [
+      ["n", "流露，爆发（情感等）"],
+      ["n", "倾泻，大量涌出"]
+    ],
+    "extra": []
+  },
+  "outrageous": {
+    "core": "",
+    "main": [
+      ["adj", "令人愤慨的，骇人听闻的"],
+      ["adj", "离谱的，过分的"]
+    ],
+    "extra": []
+  },
+  "outre": {
+    "core": "",
+    "main": [
+      ["adj", "古怪出格的，反常的"]
+    ],
+    "extra": []
+  },
+  "outrigger": {
+    "core": "",
+    "main": [
+      ["n", "舷外支架（独木舟稳定器）"],
+      ["n", "外伸支架"]
+    ],
+    "extra": []
+  },
+  "outright": {
+    "core": "",
+    "main": [
+      ["adj", "彻底的，断然的，直截了当的"],
+      ["adv", "完全地，断然地"],
+      ["adv", "立刻，一次性地"]
+    ],
+    "extra": []
+  },
+  "outsider": {
+    "core": "",
+    "main": [
+      ["n", "局外人，外人，外行"],
+      ["n", "冷门选手（胜算较小者）"]
+    ],
+    "extra": []
+  },
+  "outspoken": {
+    "core": "",
+    "main": [
+      ["adj", "直言不讳的，坦率的"]
+    ],
+    "extra": []
+  },
+  "outstrip": {
+    "core": "",
+    "main": [
+      ["v", "超过，胜过，跑在前面"]
+    ],
+    "extra": []
+  },
+  "outwash": {
+    "core": "",
+    "main": [
+      ["n", "冰水沉积（地质）"]
+    ],
+    "extra": []
+  },
+  "outweigh": {
+    "core": "",
+    "main": [
+      ["v", "比…更重要，超过"]
+    ],
+    "extra": []
+  },
+  "outwit": {
+    "core": "",
+    "main": [
+      ["v", "智胜，巧妙胜过"]
+    ],
+    "extra": []
+  },
+  "outwork": {
+    "core": "",
+    "main": [
+      ["n", "外包工作，在家完成的工作"]
+    ],
+    "extra": []
+  },
+  "ovation": {
+    "core": "",
+    "main": [
+      ["n", "热烈鼓掌，欢呼喝彩"]
+    ],
+    "extra": []
+  },
+  "overact": {
+    "core": "",
+    "main": [
+      ["v", "表演夸张，用力过猛"]
+    ],
+    "extra": []
+  },
+  "overbalance": {
+    "core": "",
+    "main": [
+      ["v", "失去平衡，倾倒"],
+      ["v", "（重量、重要性）超过"]
+    ],
+    "extra": []
+  },
+  "overbearing": {
+    "core": "",
+    "main": [
+      ["adj", "专横跋扈的，盛气凌人的"]
+    ],
+    "extra": []
+  },
+  "overbrim": {
+    "core": "",
+    "main": [
+      ["v", "满溢，溢出"]
+    ],
+    "extra": []
+  },
+  "overburden": {
+    "core": "",
+    "main": [
+      ["v", "使负担过重，超载"],
+      ["n", "覆盖层（矿床以上岩土）"]
+    ],
+    "extra": []
+  },
+  "overcast": {
+    "core": "",
+    "main": [
+      ["adj", "阴天的，多云的"],
+      ["n", "阴天"],
+      ["v", "变得阴暗"]
+    ],
+    "extra": []
+  },
+  "overcharge": {
+    "core": "",
+    "main": [
+      ["v", "索价过高，多收钱"],
+      ["v", "过度充电，过载"]
+    ],
+    "extra": []
+  },
+  "overconfident": {
+    "core": "",
+    "main": [
+      ["adj", "过度自信的，自负的"]
+    ],
+    "extra": []
+  }
+}

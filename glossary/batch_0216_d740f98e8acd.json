@@ -1,0 +1,391 @@
+{
+  "infrequent": {
+    "core": "",
+    "main": [
+      ["adj", "不常发生的，罕见的"]
+    ],
+    "extra": []
+  },
+  "infrequently": {
+    "core": "",
+    "main": [
+      ["adv", "不常地，罕见地"]
+    ],
+    "extra": []
+  },
+  "infringe": {
+    "core": "",
+    "main": [
+      ["v", "侵犯（权利、隐私等）"],
+      ["v", "违反，触犯（法律、规定）"]
+    ],
+    "extra": []
+  },
+  "infringement": {
+    "core": "",
+    "main": [
+      ["n", "侵权，侵犯（权利）"],
+      ["n", "违规，违反"]
+    ],
+    "extra": []
+  },
+  "infuriate": {
+    "core": "",
+    "main": [
+      ["v", "激怒，使大怒"]
+    ],
+    "extra": []
+  },
+  "infuse": {
+    "core": "",
+    "main": [
+      ["v", "注入，使充满（活力、情感等）"],
+      ["v", "冲泡，浸泡（茶、药草等）"]
+    ],
+    "extra": [
+      ["v", "输液，注入（医学）"]
+    ]
+  },
+  "infusion": {
+    "core": "",
+    "main": [
+      ["n", "注入，灌输（活力、资金、思想等）"],
+      ["n", "浸泡液，茶饮"],
+      ["n", "输液（医学）"]
+    ],
+    "extra": []
+  },
+  "ingeniously": {
+    "core": "",
+    "main": [
+      ["adv", "巧妙地，独出心裁地"]
+    ],
+    "extra": []
+  },
+  "ingenuous": {
+    "core": "形容人心思单纯，言谈坦率，有时暗含缺乏经验。",
+    "main": [
+      [
+        "adj",
+        "天真直率的，坦白的"
+      ],
+      [
+        "adj",
+        "单纯轻信的"
+      ]
+    ],
+    "extra": []
+  },
+  "ingest": {
+    "core": "",
+    "main": [
+      ["v", "摄入，吞下（食物或物质）"],
+      ["v", "吸收，领会（知识、信息等）"]
+    ],
+    "extra": []
+  },
+  "ingoing": {
+    "core": "",
+    "main": [
+      ["adj", "进入的，流入的"]
+    ],
+    "extra": []
+  },
+  "ingot": {
+    "core": "",
+    "main": [
+      ["n", "金属锭，铸块（金、钢等）"]
+    ],
+    "extra": []
+  },
+  "ingrained": {
+    "core": "",
+    "main": [
+      ["adj", "根深蒂固的，难以改变的（观念、习惯等）"]
+    ],
+    "extra": []
+  },
+  "ingrate": {
+    "core": "",
+    "main": [
+      ["n", "忘恩负义的人"]
+    ],
+    "extra": []
+  },
+  "ingratiate": {
+    "core": "",
+    "main": [
+      ["v", "讨好，迎合（常指刻意取悦）"]
+    ],
+    "extra": []
+  },
+  "ingratiating": {
+    "core": "",
+    "main": [
+      ["adj", "谄媚的，刻意讨好的"],
+      ["adj", "讨人喜欢的，迷人的"]
+    ],
+    "extra": []
+  },
+  "ingratitude": {
+    "core": "",
+    "main": [
+      ["n", "忘恩负义，不知感恩"]
+    ],
+    "extra": []
+  },
+  "ingress": {
+    "core": "",
+    "main": [
+      ["n", "进入，进入权"],
+      ["n", "入口处"]
+    ],
+    "extra": []
+  },
+  "ingurgitate": {
+    "core": "",
+    "main": [
+      ["v", "狼吞虎咽，暴饮暴食"]
+    ],
+    "extra": []
+  },
+  "inhibited": {
+    "core": "",
+    "main": [
+      ["adj", "拘谨的，羞怯的"],
+      ["adj", "受抑制的，克制的"]
+    ],
+    "extra": []
+  },
+  "inhibition": {
+    "core": "",
+    "main": [
+      ["n", "抑制，压抑（心理或生理）"],
+      ["n", "拘谨，顾虑"]
+    ],
+    "extra": []
+  },
+  "inhospitable": {
+    "core": "",
+    "main": [
+      ["adj", "不好客的，冷淡的"],
+      ["adj", "恶劣的，不适于居住的（气候、环境等）"]
+    ],
+    "extra": []
+  },
+  "inhuman": {
+    "core": "",
+    "main": [
+      ["adj", "残忍的，无人性的"],
+      ["adj", "非人类的，不像人的"]
+    ],
+    "extra": []
+  },
+  "inhumane": {
+    "core": "",
+    "main": [
+      ["adj", "不人道的，残酷的（缺乏同情心的）"]
+    ],
+    "extra": []
+  },
+  "inimical": {
+    "core": "",
+    "main": [
+      ["adj", "不利的，有害的"],
+      ["adj", "有敌意的，抵触的"]
+    ],
+    "extra": []
+  },
+  "inimitable": {
+    "core": "",
+    "main": [
+      ["adj", "无法模仿的，独一无二的（常含赞赏）"]
+    ],
+    "extra": []
+  },
+  "iniquitous": {
+    "core": "",
+    "main": [
+      ["adj", "极不公正的，邪恶的"]
+    ],
+    "extra": []
+  },
+  "iniquity": {
+    "core": "",
+    "main": [
+      ["n", "极不公正，邪恶"],
+      ["n", "不义行为，罪恶"]
+    ],
+    "extra": []
+  },
+  "injunction": {
+    "core": "",
+    "main": [
+      ["n", "禁令，强制令（法院）"],
+      ["n", "正式命令，告诫"]
+    ],
+    "extra": []
+  },
+  "inkling": {
+    "core": "",
+    "main": [
+      ["n", "略知，隐约的感觉"],
+      ["n", "暗示，迹象"]
+    ],
+    "extra": []
+  },
+  "innate": {
+    "core": "",
+    "main": [
+      ["adj", "天生的，先天的"],
+      ["adj", "固有的，内在的"]
+    ],
+    "extra": []
+  },
+  "innermost": {
+    "core": "",
+    "main": [
+      ["adj", "最里面的，最深处的"],
+      ["adj", "内心深处的，最私密的"]
+    ],
+    "extra": []
+  },
+  "innkeeper": {
+    "core": "",
+    "main": [
+      ["n", "客栈老板，小旅馆主人"]
+    ],
+    "extra": []
+  },
+  "innocence": {
+    "core": "",
+    "main": [
+      ["n", "清白，无罪"],
+      ["n", "天真无邪，单纯"]
+    ],
+    "extra": []
+  },
+  "innocuous": {
+    "core": "",
+    "main": [
+      ["adj", "无害的，无毒的"],
+      ["adj", "无伤大雅的，不得罪人的（言行等）"]
+    ],
+    "extra": []
+  },
+  "innovative": {
+    "core": "",
+    "main": [
+      ["adj", "创新的，革新的"]
+    ],
+    "extra": []
+  },
+  "innovator": {
+    "core": "",
+    "main": [
+      ["n", "创新者，革新者"]
+    ],
+    "extra": []
+  },
+  "innuendo": {
+    "core": "",
+    "main": [
+      ["n", "暗讽，影射（多含贬义或性暗示）"]
+    ],
+    "extra": []
+  },
+  "inoculate": {
+    "core": "",
+    "main": [
+      ["v", "接种（疫苗）"],
+      ["v", "灌输（思想、观念）"],
+      ["v", "嫁接（植物）"]
+    ],
+    "extra": []
+  },
+  "inoculation": {
+    "core": "",
+    "main": [
+      ["n", "接种，预防接种"],
+      ["n", "嫁接"]
+    ],
+    "extra": []
+  },
+  "inoffensive": {
+    "core": "",
+    "main": [
+      ["adj", "不冒犯人的，不得罪人的"],
+      ["adj", "无害的，不令人反感的"]
+    ],
+    "extra": []
+  },
+  "inordinate": {
+    "core": "",
+    "main": [
+      ["adj", "过度的，过分的，超出限度的"]
+    ],
+    "extra": []
+  },
+  "inquietude": {
+    "core": "",
+    "main": [
+      ["n", "不安，焦虑"]
+    ],
+    "extra": []
+  },
+  "inquisitive": {
+    "core": "",
+    "main": [
+      ["adj", "爱打听的，好奇的（常含贬义）"],
+      ["adj", "求知欲强的，好问的"]
+    ],
+    "extra": []
+  },
+  "inroad": {
+    "core": "",
+    "main": [
+      ["n", "侵入，袭击"],
+      ["n", "渗透，进展"]
+    ],
+    "extra": []
+  },
+  "insane": {
+    "core": "",
+    "main": [
+      ["adj", "疯狂的，极愚蠢的"],
+      ["adj", "精神错乱的，患精神病的"]
+    ],
+    "extra": []
+  },
+  "insanity": {
+    "core": "",
+    "main": [
+      ["n", "精神错乱，精神病"],
+      ["n", "疯狂，极度愚蠢的行为"]
+    ],
+    "extra": []
+  },
+  "insatiable": {
+    "core": "",
+    "main": [
+      ["adj", "不知足的，贪得无厌的"]
+    ],
+    "extra": []
+  },
+  "inscribe": {
+    "core": "",
+    "main": [
+      ["v", "题写，刻写（文字）"],
+      ["v", "铭记"]
+    ],
+    "extra": []
+  },
+  "inscription": {
+    "core": "",
+    "main": [
+      ["n", "铭文，碑铭"],
+      ["n", "题词，刻字"]
+    ],
+    "extra": []
+  }
+}

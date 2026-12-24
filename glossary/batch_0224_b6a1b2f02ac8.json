@@ -1,0 +1,374 @@
+{
+  "lambaste": {
+    "core": "",
+    "main": [
+      ["v", "严厉批评，痛斥"],
+      ["v", "痛打"]
+    ],
+    "extra": []
+  },
+  "lamella": {
+    "core": "",
+    "main": [
+      ["n", "薄片，薄层（骨骼、矿物或菌褶等）"]
+    ],
+    "extra": []
+  },
+  "lament": {
+    "core": "",
+    "main": [
+      ["v", "哀悼，痛惜，抱怨"],
+      ["n", "哀叹，挽歌，挽诗"]
+    ],
+    "extra": []
+  },
+  "lamentable": {
+    "core": "",
+    "main": [
+      ["adj", "令人惋惜的，可悲的"]
+    ],
+    "extra": []
+  },
+  "lamina": {
+    "core": "",
+    "main": [
+      ["n", "薄片，薄层，叶片"]
+    ],
+    "extra": []
+  },
+  "laminate": {
+    "core": "",
+    "main": [
+      ["v", "层压，覆膜（多层粘合）"],
+      ["v", "把…压成薄片"],
+      ["n", "层压板，复合板"]
+    ],
+    "extra": []
+  },
+  "lampoon": {
+    "core": "",
+    "main": [
+      ["v", "嘲讽，写文章讽刺"],
+      ["n", "讽刺文章"]
+    ],
+    "extra": []
+  },
+  "lampooner": {
+    "core": "",
+    "main": [
+      ["n", "讽刺作家，嘲讽者"]
+    ],
+    "extra": []
+  },
+  "lance": {
+    "core": "",
+    "main": [
+      ["n", "长矛，标枪"],
+      ["v", "刺穿，切开（脓肿等）"]
+    ],
+    "extra": []
+  },
+  "lancinate": {
+    "core": "",
+    "main": [
+      ["v", "刺痛，撕裂"]
+    ],
+    "extra": []
+  },
+  "landform": {
+    "core": "",
+    "main": [
+      ["n", "地形，地貌"]
+    ],
+    "extra": []
+  },
+  "landholder": {
+    "core": "",
+    "main": [
+      ["n", "土地拥有者，地主"]
+    ],
+    "extra": []
+  },
+  "landless": {
+    "core": "",
+    "main": [
+      ["adj", "无土地的"]
+    ],
+    "extra": []
+  },
+  "landlocked": {
+    "core": "",
+    "main": [
+      ["adj", "内陆的，被陆地包围的"]
+    ],
+    "extra": []
+  },
+  "landmark": {
+    "core": "",
+    "main": [
+      ["n", "地标，标志性建筑"],
+      ["n", "里程碑，划时代的事件"]
+    ],
+    "extra": []
+  },
+  "landmass": {
+    "core": "",
+    "main": [
+      ["n", "大陆，大片陆地"]
+    ],
+    "extra": []
+  },
+  "landowner": {
+    "core": "",
+    "main": [
+      ["n", "地主，土地所有者"]
+    ],
+    "extra": []
+  },
+  "landownership": {
+    "core": "",
+    "main": [
+      ["n", "土地所有权"]
+    ],
+    "extra": []
+  },
+  "landscapist": {
+    "core": "",
+    "main": [
+      ["n", "风景画家"]
+    ],
+    "extra": []
+  },
+  "landslide": {
+    "core": "",
+    "main": [
+      ["n", "山体滑坡，塌方"],
+      ["n", "压倒性胜利（尤指选举）"]
+    ],
+    "extra": []
+  },
+  "landslip": {
+    "core": "",
+    "main": [
+      ["n", "小规模滑坡，塌方"]
+    ],
+    "extra": []
+  },
+  "landsman": {
+    "core": "",
+    "main": [
+      ["n", "陆上居民，新手海员"]
+    ],
+    "extra": []
+  },
+  "languid": {
+    "core": "",
+    "main": [
+      ["adj", "懒洋洋的，无精打采的"]
+    ],
+    "extra": []
+  },
+  "languish": {
+    "core": "",
+    "main": [
+      ["v", "萎靡，衰弱，日渐消沉"],
+      ["v", "长期受困（于困境、牢狱等）"]
+    ],
+    "extra": []
+  },
+  "languor": {
+    "core": "",
+    "main": [
+      ["n", "倦怠，懒散无力"],
+      ["n", "慵懒惬意"]
+    ],
+    "extra": []
+  },
+  "lank": {
+    "core": "",
+    "main": [
+      ["adj", "细长的，干瘦的"],
+      ["adj", "直而稀薄的（头发）"]
+    ],
+    "extra": []
+  },
+  "lapidary": {
+    "core": "",
+    "main": [
+      ["n", "宝石工匠，宝石商"],
+      ["adj", "宝石雕刻的"],
+      ["adj", "精炼考究的（文风）"]
+    ],
+    "extra": []
+  },
+  "lapis": {
+    "core": "",
+    "main": [
+      ["n", "天青石，青金石"]
+    ],
+    "extra": []
+  },
+  "larceny": {
+    "core": "",
+    "main": [
+      ["n", "盗窃罪（法律）"]
+    ],
+    "extra": []
+  },
+  "larch": {
+    "core": "",
+    "main": [
+      ["n", "落叶松，落叶松木"]
+    ],
+    "extra": []
+  },
+  "lard": {
+    "core": "",
+    "main": [
+      ["n", "猪油"],
+      ["v", "涂猪油，夹杂"]
+    ],
+    "extra": []
+  },
+  "largesse": {
+    "core": "",
+    "main": [
+      ["n", "慷慨施予，赠款"],
+      ["n", "大方，慷慨"]
+    ],
+    "extra": []
+  },
+  "lark": {
+    "core": "",
+    "main": [
+      ["n", "云雀，百灵鸟"],
+      ["n", "嬉戏，好玩的事"],
+      ["v", "嬉耍，取乐"]
+    ],
+    "extra": []
+  },
+  "larva": {
+    "core": "",
+    "main": [
+      ["n", "幼虫"]
+    ],
+    "extra": []
+  },
+  "laryngitis": {
+    "core": "",
+    "main": [
+      ["n", "喉炎"]
+    ],
+    "extra": []
+  },
+  "larynx": {
+    "core": "",
+    "main": [
+      ["n", "喉（发声器官）"]
+    ],
+    "extra": []
+  },
+  "lascivious": {
+    "core": "",
+    "main": [
+      ["adj", "好色的，淫荡的"]
+    ],
+    "extra": []
+  },
+  "lassitude": {
+    "core": "",
+    "main": [
+      ["n", "疲乏，倦怠，无精打采"]
+    ],
+    "extra": []
+  },
+  "lasso": {
+    "core": "",
+    "main": [
+      ["n", "套索（套牛马用）"],
+      ["v", "用套索套捕"]
+    ],
+    "extra": []
+  },
+  "lastly": {
+    "core": "",
+    "main": [
+      ["adv", "最后"]
+    ],
+    "extra": []
+  },
+  "latchet": {
+    "core": "",
+    "main": [
+      ["n", "鞋带，凉鞋扣带"]
+    ],
+    "extra": []
+  },
+  "latency": {
+    "core": "",
+    "main": [
+      ["n", "潜伏，潜在状态"],
+      ["n", "延迟，响应时间"]
+    ],
+    "extra": []
+  },
+  "lateness": {
+    "core": "",
+    "main": [
+      ["n", "迟到，晚"]
+    ],
+    "extra": []
+  },
+  "latest": {
+    "core": "",
+    "main": [
+      ["adj", "最新的，最近的"],
+      ["n", "最新消息，最新事物"]
+    ],
+    "extra": []
+  },
+  "latifundium": {
+    "core": "",
+    "main": [
+      ["n", "大庄园，大地产"]
+    ],
+    "extra": []
+  },
+  "laud": {
+    "core": "",
+    "main": [
+      ["v", "赞美，称颂"],
+      ["n", "赞美，颂歌"]
+    ],
+    "extra": []
+  },
+  "laudable": {
+    "core": "",
+    "main": [
+      ["adj", "值得称赞的"]
+    ],
+    "extra": []
+  },
+  "laudatory": {
+    "core": "",
+    "main": [
+      ["adj", "赞美的，赞扬的"]
+    ],
+    "extra": []
+  },
+  "laurasia": {
+    "core": "",
+    "main": [
+      ["n", "劳亚古陆（首字母通常大写）"]
+    ],
+    "extra": []
+  },
+  "laurel": {
+    "core": "",
+    "main": [
+      ["n", "月桂树"],
+      ["n", "桂冠，殊荣（常用复数）"]
+    ],
+    "extra": []
+  }
+}

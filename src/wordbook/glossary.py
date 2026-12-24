@@ -1,9 +1,11 @@
-"""Optional Chinese-only revisions. Never update the study or dictionary databases."""
+"""Bundled Chinese glosses, optional imports and personal corrections. Never update the study or dictionary databases."""
+from functools import lru_cache
 import hashlib
 import json
 import os
 from pathlib import Path
 import re
+import sys
 from tempfile import NamedTemporaryFile
 from threading import RLock
 
@@ -63,7 +65,7 @@ def parse_data(text, known, *, batch=None):
         if not match or not data or match[1] != batch_id(data):
             raise ValueError("请保留原批次文件名和全部单词键，不确定的词填 null")
     for word, entry in data.items():
-        if word not in known:
+        if known is not None and word not in known:
             raise ValueError(f"当前词库中没有 {word[:40]}")
         if batch is not None and entry is None:
             continue
@@ -90,6 +92,37 @@ def _plain(entry, extra=False):
     return "；".join(f"{pos}. {text}" for pos, text in rows)
 
 
+def read_builtin_batches(folder, known=None):
+    """Validate the complete six-book source, requiring a usable entry for every headword."""
+    result = {}
+    for path in sorted(folder.glob("batch_*.json")):
+        text = path.read_text("utf8")
+        rows = parse_data(text, known, batch=path.name)
+        overlap = result.keys() & rows.keys()
+        if overlap:
+            raise ValueError(f"内置释义重复收录 {min(overlap)}")
+        result.update(rows)
+    if not result or (known is not None and result.keys() != known):
+        raise ValueError("内置释义未覆盖全部词头，请检查校订批次")
+    for word, entry in result.items():
+        if entry is None:
+            raise ValueError(f"内置释义缺失 {word}")
+    return result
+
+
+@lru_cache(maxsize=1)
+def builtin_glosses():
+    if getattr(sys, "frozen", False):
+        return json.loads(Path(__file__).with_name("builtin-meanings.json").read_bytes())
+    return read_builtin_batches(Path(__file__).resolve().parents[2] / "glossary")
+
+
+@lru_cache(maxsize=1)
+def builtin_translations():
+    """Plain text for offline lookup when the study DB has no stored translations."""
+    return {key: _plain(entry, True) for key, entry in builtin_glosses().items()}
+
+
 class Glossary:
     def __init__(self, folder, known):
         self.path = folder / "meanings.json"
@@ -98,6 +131,11 @@ class Glossary:
         self.known = frozenset(known)
         self.lock = RLock()
         self.errors = []
+        try:
+            self.builtin = {k: v for k, v in builtin_glosses().items() if k in self.known}
+        except (ValueError, OSError, RecursionError) as exc:
+            self.builtin = {}
+            self.errors.append(f"内置释义无法读取。{str(exc)[:100]}")
         self.edited = self._load(self.path)
         self.mine = self._load(self.personal)
         self._index()
@@ -110,13 +148,14 @@ class Glossary:
             return {}
 
     def _index(self):
-        self.entries = self.edited | self.mine
+        self.revisions = self.builtin | self.edited
+        self.entries = self.revisions | self.mine
         self.search = {k: v["core"] + " " + _plain(v, True) for k, v in self.entries.items()}
 
     def snapshot(self):
         with self.lock:
             return {"entries": self.entries, "personal": list(self.mine),
-                    "count": len(self.edited), "total": len(self.known), "pos": POS,
+                    "builtin": len(self.builtin), "count": len(self.revisions), "total": len(self.known), "pos": POS,
                     "canUndo": self.previous.is_file(), "error": " ".join(self.errors)}
 
     def _check(self):
@@ -140,8 +179,8 @@ class Glossary:
                 except ValueError as e:
                     raise ValueError(f"{name[:60]} · {e}") from e
             updates = {k: v for k, v in all_rows.items() if v is not None}
-            changed = {k: v for k, v in updates.items() if v != self.edited.get(k)}
-            replaced = len(changed.keys() & self.edited.keys())
+            changed = {k: v for k, v in updates.items() if v != self.revisions.get(k)}
+            replaced = len(changed.keys() & self.revisions.keys())
             if apply and changed:
                 merged = self.edited | changed
                 _write(self.previous, self.edited)
@@ -179,7 +218,7 @@ class Glossary:
             self._index()
 
     def lookup(self, query, result):
-        # Retain ECDICT and original reverse matches, even when revisions exist.
+        # Retain ECDICT and custom vocabulary matches, even when revisions exist.
         entries = self.entries
         key = query.strip().lower()
         if result["entry"] and key in entries:

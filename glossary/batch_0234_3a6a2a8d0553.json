@@ -1,0 +1,366 @@
+{
+  "messuage": {
+    "core": "",
+    "main": [
+      ["n", "家宅及附属用地（法律）"]
+    ],
+    "extra": []
+  },
+  "messy": {
+    "core": "",
+    "main": [
+      ["adj", "凌乱的，邋遢的"],
+      ["adj", "棘手的，麻烦的"]
+    ],
+    "extra": []
+  },
+  "metabolic": {
+    "core": "",
+    "main": [
+      ["adj", "新陈代谢的"]
+    ],
+    "extra": []
+  },
+  "metabolism": {
+    "core": "",
+    "main": [
+      ["n", "新陈代谢"]
+    ],
+    "extra": []
+  },
+  "metabolize": {
+    "core": "",
+    "main": [
+      ["v", "（使）代谢，通过新陈代谢分解"]
+    ],
+    "extra": []
+  },
+  "metalwork": {
+    "core": "",
+    "main": [
+      ["n", "金属制品"],
+      ["n", "金属加工，金工"]
+    ],
+    "extra": []
+  },
+  "metalworker": {
+    "core": "",
+    "main": [
+      ["n", "金属加工工人，金工"]
+    ],
+    "extra": []
+  },
+  "metamorphic": {
+    "core": "",
+    "main": [
+      ["adj", "变质的（岩石，地质）"],
+      ["adj", "变形的，变态的（生物）"]
+    ],
+    "extra": []
+  },
+  "metamorphosis": {
+    "core": "",
+    "main": [
+      ["n", "彻底蜕变，巨大变化"],
+      ["n", "变态（昆虫等发育过程）"]
+    ],
+    "extra": []
+  },
+  "metaphorical": {
+    "core": "",
+    "main": [
+      ["adj", "隐喻的，比喻性的"]
+    ],
+    "extra": []
+  },
+  "metaphrase": {
+    "core": "",
+    "main": [
+      ["n", "直译，逐字翻译"],
+      ["v", "直译"]
+    ],
+    "extra": []
+  },
+  "metaphysical": {
+    "core": "",
+    "main": [
+      ["adj", "形而上学的，哲学的"],
+      ["adj", "过于抽象的，纯理论的"]
+    ],
+    "extra": []
+  },
+  "metaphysics": {
+    "core": "",
+    "main": [
+      ["n", "形而上学，玄学"]
+    ],
+    "extra": []
+  },
+  "metazoan": {
+    "core": "",
+    "main": [
+      ["n", "后生动物（多细胞动物）"],
+      ["adj", "后生动物的"]
+    ],
+    "extra": []
+  },
+  "meteor": {
+    "core": "",
+    "main": [
+      ["n", "流星"]
+    ],
+    "extra": []
+  },
+  "meteoric": {
+    "core": "",
+    "main": [
+      ["adj", "迅猛而短暂的，一举成名的"],
+      ["adj", "流星的"]
+    ],
+    "extra": []
+  },
+  "meteorite": {
+    "core": "",
+    "main": [
+      ["n", "陨石，陨星"]
+    ],
+    "extra": []
+  },
+  "meteoritic": {
+    "core": "",
+    "main": [
+      ["adj", "陨石的，陨星的"]
+    ],
+    "extra": []
+  },
+  "meteoroid": {
+    "core": "",
+    "main": [
+      ["n", "流星体（太空碎块）"]
+    ],
+    "extra": []
+  },
+  "meteorologist": {
+    "core": "",
+    "main": [
+      ["n", "气象学家"]
+    ],
+    "extra": []
+  },
+  "meteorology": {
+    "core": "",
+    "main": [
+      ["n", "气象学"]
+    ],
+    "extra": []
+  },
+  "methane": {
+    "core": "",
+    "main": [
+      ["n", "甲烷，沼气"]
+    ],
+    "extra": []
+  },
+  "methodical": {
+    "core": "",
+    "main": [
+      ["adj", "有条理的，有步骤的"]
+    ],
+    "extra": []
+  },
+  "methodically": {
+    "core": "",
+    "main": [
+      ["adv", "有条不紊地，系统地"]
+    ],
+    "extra": []
+  },
+  "methodism": {
+    "core": "",
+    "main": [
+      ["n", "循道宗，卫理公会教义（首字母通常大写）"]
+    ],
+    "extra": []
+  },
+  "methyl": {
+    "core": "",
+    "main": [
+      ["n", "甲基（化学基团）"]
+    ],
+    "extra": []
+  },
+  "meticulous": {
+    "core": "",
+    "main": [
+      ["adj", "一丝不苟的，细致入微的"]
+    ],
+    "extra": []
+  },
+  "meticulously": {
+    "core": "",
+    "main": [
+      ["adv", "一丝不苟地，细致地"]
+    ],
+    "extra": []
+  },
+  "metropolis": {
+    "core": "",
+    "main": [
+      ["n", "大都市，中心城市"]
+    ],
+    "extra": []
+  },
+  "mettle": {
+    "core": "",
+    "main": [
+      ["n", "勇气，毅力，气魄"]
+    ],
+    "extra": []
+  },
+  "mettlesome": {
+    "core": "",
+    "main": [
+      ["adj", "勇敢的，精神抖擞的"]
+    ],
+    "extra": []
+  },
+  "mew": {
+    "core": "",
+    "main": [
+      ["v", "喵喵叫，尖声叫"],
+      ["n", "猫叫声"],
+      ["n", "海鸥"]
+    ],
+    "extra": []
+  },
+  "mexican": {
+    "core": "",
+    "main": [
+      ["adj", "墨西哥的，墨西哥人的（首字母通常大写）"],
+      ["n", "墨西哥人（首字母通常大写）"]
+    ],
+    "extra": []
+  },
+  "mexico": {
+    "core": "",
+    "main": [
+      ["n", "墨西哥（国家，首字母通常大写）"]
+    ],
+    "extra": []
+  },
+  "miami": {
+    "core": "",
+    "main": [
+      ["n", "迈阿密（美国城市，首字母通常大写）"]
+    ],
+    "extra": []
+  },
+  "miasma": {
+    "core": "",
+    "main": [
+      ["n", "瘴气，污浊恶臭的空气"],
+      ["n", "不良氛围，萎靡气息"]
+    ],
+    "extra": []
+  },
+  "miasmic": {
+    "core": "",
+    "main": [
+      ["adj", "瘴气的，恶臭污浊的"]
+    ],
+    "extra": []
+  },
+  "michigan": {
+    "core": "",
+    "main": [
+      ["n", "密歇根州（美国，首字母通常大写）"]
+    ],
+    "extra": []
+  },
+  "microbe": {
+    "core": "",
+    "main": [
+      ["n", "微生物，细菌"]
+    ],
+    "extra": []
+  },
+  "microbial": {
+    "core": "",
+    "main": [
+      ["adj", "微生物的，由微生物引起的"]
+    ],
+    "extra": []
+  },
+  "microbiologist": {
+    "core": "",
+    "main": [
+      ["n", "微生物学家"]
+    ],
+    "extra": []
+  },
+  "microcosm": {
+    "core": "",
+    "main": [
+      ["n", "微观世界，缩影"]
+    ],
+    "extra": []
+  },
+  "microfilm": {
+    "core": "",
+    "main": [
+      ["n", "微缩胶片"],
+      ["v", "用微缩胶片拍摄"]
+    ],
+    "extra": []
+  },
+  "microfossil": {
+    "core": "",
+    "main": [
+      ["n", "微体化石"]
+    ],
+    "extra": []
+  },
+  "micron": {
+    "core": "",
+    "main": [
+      ["n", "微米"]
+    ],
+    "extra": []
+  },
+  "micronesian": {
+    "core": "",
+    "main": [
+      ["n", "密克罗尼西亚人（首字母通常大写）"],
+      ["adj", "密克罗尼西亚（人）的（首字母通常大写）"]
+    ],
+    "extra": []
+  },
+  "micronutrient": {
+    "core": "",
+    "main": [
+      ["n", "微量营养素"]
+    ],
+    "extra": []
+  },
+  "microorganism": {
+    "core": "",
+    "main": [
+      ["n", "微生物"]
+    ],
+    "extra": []
+  },
+  "microscopy": {
+    "core": "",
+    "main": [
+      ["n", "显微术，显微镜观察"]
+    ],
+    "extra": []
+  },
+  "midair": {
+    "core": "",
+    "main": [
+      ["n", "半空中"]
+    ],
+    "extra": []
+  }
+}

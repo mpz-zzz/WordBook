@@ -1,0 +1,394 @@
+{
+  "inclusion": {
+    "core": "",
+    "main": [
+      ["n", "包含，纳入"],
+      ["n", "被纳入的人或物"]
+    ],
+    "extra": [
+      ["n", "内含物，夹杂物"]
+    ]
+  },
+  "incognito": {
+    "core": "",
+    "main": [
+      ["adv", "隐姓埋名地，化名地"],
+      ["adj", "隐姓埋名的，匿名的"]
+    ],
+    "extra": [
+      ["n", "隐姓埋名者，匿名者"]
+    ]
+  },
+  "incoherent": {
+    "core": "",
+    "main": [
+      ["adj", "不连贯的，缺乏逻辑的"],
+      ["adj", "语无伦次的，含糊不清的"]
+    ],
+    "extra": []
+  },
+  "incoming": {
+    "core": "",
+    "main": [
+      ["adj", "传入的，进来的（来电、数据等）"],
+      ["adj", "即将上任的，新来的"]
+    ],
+    "extra": []
+  },
+  "incommensurate": {
+    "core": "",
+    "main": [
+      ["adj", "不相称的，不成比例的"]
+    ],
+    "extra": []
+  },
+  "incommode": {
+    "core": "",
+    "main": [
+      ["v", "给…带来不便，打扰"]
+    ],
+    "extra": []
+  },
+  "incommodious": {
+    "core": "",
+    "main": [
+      ["adj", "狭窄不便的，局促的"]
+    ],
+    "extra": []
+  },
+  "incommunicado": {
+    "core": "",
+    "main": [
+      ["adj", "被禁止与外界联系的"],
+      ["adv", "与外界隔绝地"]
+    ],
+    "extra": []
+  },
+  "incommunicative": {
+    "core": "",
+    "main": [
+      ["adj", "不爱说话的，沉默寡言的"]
+    ],
+    "extra": []
+  },
+  "incompatibility": {
+    "core": "",
+    "main": [
+      ["n", "不相容，不兼容"]
+    ],
+    "extra": [
+      ["n", "排异反应（血液、器官等）"]
+    ]
+  },
+  "incompetent": {
+    "core": "",
+    "main": [
+      ["adj", "不胜任的，不称职的"],
+      ["adj", "无资格的（法律上）"],
+      ["n", "无能力者"]
+    ],
+    "extra": []
+  },
+  "incompletely": {
+    "core": "",
+    "main": [
+      ["adv", "不完全地，不充分地"]
+    ],
+    "extra": []
+  },
+  "incomprehensible": {
+    "core": "",
+    "main": [
+      ["adj", "费解的，难以理解的"]
+    ],
+    "extra": []
+  },
+  "inconceivable": {
+    "core": "",
+    "main": [
+      ["adj", "难以置信的，无法想象的"]
+    ],
+    "extra": []
+  },
+  "inconclusive": {
+    "core": "",
+    "main": [
+      ["adj", "非决定性的，无定论的"]
+    ],
+    "extra": []
+  },
+  "incongruity": {
+    "core": "",
+    "main": [
+      ["n", "不协调，不一致"],
+      ["n", "不协调的事物"]
+    ],
+    "extra": []
+  },
+  "incongruous": {
+    "core": "",
+    "main": [
+      ["adj", "不协调的，不合时宜的"]
+    ],
+    "extra": []
+  },
+  "inconsequential": {
+    "core": "",
+    "main": [
+      ["adj", "无关紧要的，微不足道的"],
+      ["adj", "不合逻辑的，不连贯的"]
+    ],
+    "extra": []
+  },
+  "inconsiderate": {
+    "core": "",
+    "main": [
+      ["adj", "不体谅他人的，不顾及别人的"],
+      ["adj", "轻率的，考虑不周的"]
+    ],
+    "extra": []
+  },
+  "inconsistency": {
+    "core": "",
+    "main": [
+      ["n", "矛盾，前后不一致"],
+      ["n", "不一致之处，易变"]
+    ],
+    "extra": []
+  },
+  "inconsolable": {
+    "core": "",
+    "main": [
+      ["adj", "无法安慰的，极度伤心的"]
+    ],
+    "extra": []
+  },
+  "inconspicuous": {
+    "core": "",
+    "main": [
+      ["adj", "不显眼的，不引人注意的"]
+    ],
+    "extra": []
+  },
+  "inconspicuously": {
+    "core": "",
+    "main": [
+      ["adv", "不显眼地，难以察觉地"]
+    ],
+    "extra": []
+  },
+  "inconstant": {
+    "core": "",
+    "main": [
+      ["adj", "易变的，反复无常的"]
+    ],
+    "extra": []
+  },
+  "incontestable": {
+    "core": "",
+    "main": [
+      ["adj", "无可争辩的，不容置疑的"]
+    ],
+    "extra": []
+  },
+  "incontinent": {
+    "core": "",
+    "main": [
+      ["adj", "失禁的（医学）"],
+      ["adj", "无节制的，不能自制的"]
+    ],
+    "extra": []
+  },
+  "inconvenient": {
+    "core": "",
+    "main": [
+      ["adj", "不方便的，带来麻烦的"]
+    ],
+    "extra": []
+  },
+  "incorporation": {
+    "core": "",
+    "main": [
+      ["n", "合并，纳入"],
+      ["n", "注册成立（公司）"]
+    ],
+    "extra": []
+  },
+  "incorporeal": {
+    "core": "",
+    "main": [
+      ["adj", "无实体的，非物质的"]
+    ],
+    "extra": []
+  },
+  "incorrectly": {
+    "core": "",
+    "main": [
+      ["adv", "错误地，不正确地"]
+    ],
+    "extra": []
+  },
+  "incorrigible": {
+    "core": "",
+    "main": [
+      ["adj", "积习难改的，不可救药的"]
+    ],
+    "extra": [
+      ["n", "不可救药的人"]
+    ]
+  },
+  "increment": {
+    "core": "",
+    "main": [
+      ["n", "增量，增值额"],
+      ["n", "增加，增长"],
+      ["v", "递增，使增加"]
+    ],
+    "extra": []
+  },
+  "incrustation": {
+    "core": "",
+    "main": [
+      ["n", "结壳，硬壳"],
+      ["n", "镶嵌饰层"]
+    ],
+    "extra": []
+  },
+  "incubate": {
+    "core": "",
+    "main": [
+      ["v", "孵化，孵卵"],
+      ["v", "培养，培育（细菌、想法等）"],
+      ["v", "潜伏（疾病）"]
+    ],
+    "extra": []
+  },
+  "incubation": {
+    "core": "",
+    "main": [
+      ["n", "孵化，孵育"],
+      ["n", "潜伏，潜伏阶段（疾病）"],
+      ["n", "培育，酝酿（项目、想法等）"]
+    ],
+    "extra": []
+  },
+  "incubator": {
+    "core": "",
+    "main": [
+      ["n", "孵化器，培养箱"],
+      ["n", "早产儿保温箱"],
+      ["n", "创业孵化器（扶持新企业）"]
+    ],
+    "extra": []
+  },
+  "incubus": {
+    "core": "",
+    "main": [
+      ["n", "沉重负担，梦魇"]
+    ],
+    "extra": []
+  },
+  "inculcate": {
+    "core": "",
+    "main": [
+      ["v", "反复灌输，谆谆教导"]
+    ],
+    "extra": []
+  },
+  "incult": {
+    "core": "",
+    "main": [
+      ["adj", "未开垦的，未耕种的"],
+      ["adj", "粗鄙的，没教养的"]
+    ],
+    "extra": []
+  },
+  "incumbency": {
+    "core": "",
+    "main": [
+      ["n", "任职，任期"],
+      ["n", "职责，义务"]
+    ],
+    "extra": []
+  },
+  "incurable": {
+    "core": "",
+    "main": [
+      ["adj", "无法治愈的"],
+      ["adj", "根深蒂固的，难以改变的（性格、习惯等）"],
+      ["n", "不治之症患者"]
+    ],
+    "extra": []
+  },
+  "incursion": {
+    "core": "",
+    "main": [
+      ["n", "入侵，袭扰"],
+      ["n", "突然闯入，涉足"]
+    ],
+    "extra": []
+  },
+  "indebted": {
+    "core": "",
+    "main": [
+      ["adj", "负债的"],
+      ["adj", "感激的，受惠于人的"]
+    ],
+    "extra": []
+  },
+  "indecipherable": {
+    "core": "",
+    "main": [
+      ["adj", "难辨认的，无法破译的"]
+    ],
+    "extra": []
+  },
+  "indefatigable": {
+    "core": "",
+    "main": [
+      ["adj", "不知疲倦的，坚持不懈的"]
+    ],
+    "extra": []
+  },
+  "indefinitely": {
+    "core": "",
+    "main": [
+      ["adv", "无限期地"],
+      ["adv", "不确定地，含糊地"]
+    ],
+    "extra": []
+  },
+  "indelible": {
+    "core": "",
+    "main": [
+      ["adj", "擦不掉的，去不掉的（印记、污渍）"],
+      ["adj", "难以磨灭的，难忘的（印象、记忆）"]
+    ],
+    "extra": []
+  },
+  "indemnification": {
+    "core": "",
+    "main": [
+      ["n", "赔偿，补偿"],
+      ["n", "保障，赔偿金"]
+    ],
+    "extra": []
+  },
+  "indemnify": {
+    "core": "",
+    "main": [
+      ["v", "赔偿，补偿（损失）"],
+      ["v", "保障…免受损失"]
+    ],
+    "extra": []
+  },
+  "indemnity": {
+    "core": "",
+    "main": [
+      ["n", "保障，赔偿（对损失的）"],
+      ["n", "赔偿金"],
+      ["n", "免责，豁免（法律）"]
+    ],
+    "extra": []
+  }
+}

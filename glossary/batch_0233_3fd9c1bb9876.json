@@ -1,0 +1,374 @@
+{
+  "media": {
+    "core": "本为“媒介”的复数；指媒体时可接单数或复数动词。",
+    "main": [
+      ["n", "媒体，新闻界"],
+      ["n", "媒介，传播工具"],
+      ["n", "介质，媒质"]
+    ],
+    "extra": []
+  },
+  "median": {
+    "core": "",
+    "main": [
+      ["adj", "中值的，中央的"],
+      ["n", "中位数（统计）"],
+      ["n", "中线（几何）"]
+    ],
+    "extra": []
+  },
+  "mediate": {
+    "core": "",
+    "main": [
+      ["v", "调停，斡旋，调解"],
+      ["v", "居间促成，调节"],
+      ["adj", "间接的，居间的"]
+    ],
+    "extra": []
+  },
+  "medicinal": {
+    "core": "",
+    "main": [
+      ["adj", "药用的，治疗的"]
+    ],
+    "extra": []
+  },
+  "mediocre": {
+    "core": "",
+    "main": [
+      ["adj", "平庸的，普通的（含贬义）"]
+    ],
+    "extra": []
+  },
+  "mediocrity": {
+    "core": "",
+    "main": [
+      ["n", "平庸，普通"],
+      ["n", "平庸之才"]
+    ],
+    "extra": []
+  },
+  "meditative": {
+    "core": "",
+    "main": [
+      ["adj", "沉思的，冥想的"]
+    ],
+    "extra": []
+  },
+  "medley": {
+    "core": "",
+    "main": [
+      ["n", "混杂，大杂烩"],
+      ["n", "混合泳，混合接力"],
+      ["n", "集成曲，串烧"]
+    ],
+    "extra": []
+  },
+  "meek": {
+    "core": "",
+    "main": [
+      ["adj", "温顺的，逆来顺受的"],
+      ["adj", "谦恭的"]
+    ],
+    "extra": []
+  },
+  "megafossil": {
+    "core": "",
+    "main": [
+      ["n", "大化石（肉眼可见的化石）"]
+    ],
+    "extra": []
+  },
+  "megalith": {
+    "core": "",
+    "main": [
+      ["n", "巨石（史前建筑或纪念物用）"]
+    ],
+    "extra": []
+  },
+  "megalomania": {
+    "core": "",
+    "main": [
+      ["n", "自大狂，狂妄的权力欲"]
+    ],
+    "extra": []
+  },
+  "megalopolis": {
+    "core": "",
+    "main": [
+      ["n", "大都市带，特大都市群"]
+    ],
+    "extra": []
+  },
+  "megawatt": {
+    "core": "",
+    "main": [
+      ["n", "兆瓦（功率单位）"]
+    ],
+    "extra": []
+  },
+  "melange": {
+    "core": "",
+    "main": [
+      ["n", "混合物，大杂烩"]
+    ],
+    "extra": []
+  },
+  "meld": {
+    "core": "",
+    "main": [
+      ["v", "融合，合并"]
+    ],
+    "extra": []
+  },
+  "mellifluous": {
+    "core": "",
+    "main": [
+      ["adj", "甜美流畅的，悦耳的"]
+    ],
+    "extra": []
+  },
+  "melodic": {
+    "core": "",
+    "main": [
+      ["adj", "旋律的，悦耳动听的"]
+    ],
+    "extra": []
+  },
+  "melodious": {
+    "core": "",
+    "main": [
+      ["adj", "旋律优美的，悦耳的"]
+    ],
+    "extra": []
+  },
+  "melodrama": {
+    "core": "",
+    "main": [
+      ["n", "情节剧，煽情戏"],
+      ["n", "戏剧化事件，小题大做"]
+    ],
+    "extra": []
+  },
+  "meltdown": {
+    "core": "",
+    "main": [
+      ["n", "彻底垮台，崩溃"],
+      ["n", "堆芯熔毁（核反应堆）"]
+    ],
+    "extra": []
+  },
+  "meltwater": {
+    "core": "",
+    "main": [
+      ["n", "冰雪融水"]
+    ],
+    "extra": []
+  },
+  "membrane": {
+    "core": "",
+    "main": [
+      ["n", "膜，隔膜，薄膜"]
+    ],
+    "extra": []
+  },
+  "memento": {
+    "core": "",
+    "main": [
+      ["n", "纪念品，纪念物"]
+    ],
+    "extra": []
+  },
+  "memorable": {
+    "core": "",
+    "main": [
+      ["adj", "难忘的，值得纪念的"]
+    ],
+    "extra": []
+  },
+  "memorandum": {
+    "core": "",
+    "main": [
+      ["n", "备忘录，便函"]
+    ],
+    "extra": []
+  },
+  "memorize": {
+    "core": "",
+    "main": [
+      ["v", "记住，背熟"]
+    ],
+    "extra": []
+  },
+  "menagerie": {
+    "core": "",
+    "main": [
+      ["n", "动物展览，野生动物园"],
+      ["n", "形形色色的动物（或人群）"]
+    ],
+    "extra": []
+  },
+  "mendacious": {
+    "core": "",
+    "main": [
+      ["adj", "撒谎的，虚假的"]
+    ],
+    "extra": []
+  },
+  "mendacity": {
+    "core": "",
+    "main": [
+      ["n", "说谎，虚伪"],
+      ["n", "谎言"]
+    ],
+    "extra": []
+  },
+  "mendicant": {
+    "core": "",
+    "main": [
+      ["adj", "行乞的，化缘的"],
+      ["n", "乞丐，托钵僧"]
+    ],
+    "extra": []
+  },
+  "menial": {
+    "core": "",
+    "main": [
+      ["adj", "卑微的，枯燥低级的（工作）"],
+      ["n", "仆人，干低微工作的人"]
+    ],
+    "extra": []
+  },
+  "mennonite": {
+    "core": "",
+    "main": [
+      ["n", "门诺派教徒（首字母通常大写）"]
+    ],
+    "extra": []
+  },
+  "mensal": {
+    "core": "",
+    "main": [
+      ["adj", "每月的"],
+      ["adj", "餐桌的"]
+    ],
+    "extra": []
+  },
+  "mentality": {
+    "core": "",
+    "main": [
+      ["n", "心态，思维方式（常含贬义）"],
+      ["n", "智力"]
+    ],
+    "extra": []
+  },
+  "mentally": {
+    "core": "",
+    "main": [
+      ["adv", "精神上，心理上"],
+      ["adv", "智力上，在心里"]
+    ],
+    "extra": []
+  },
+  "mentor": {
+    "core": "",
+    "main": [
+      ["n", "导师，良师益友"],
+      ["v", "指导，辅导"]
+    ],
+    "extra": []
+  },
+  "mercantile": {
+    "core": "",
+    "main": [
+      ["adj", "商业的，贸易的"],
+      ["adj", "重商主义的"]
+    ],
+    "extra": []
+  },
+  "mercenary": {
+    "core": "",
+    "main": [
+      ["adj", "唯利是图的，贪财的"],
+      ["n", "雇佣兵"],
+      ["n", "唯利是图者"]
+    ],
+    "extra": []
+  },
+  "merchandis": {"core":"词头拼写存疑，请结合语境核对","main":[["n","商品，货物"]],"extra":[]},
+  "merciless": {
+    "core": "",
+    "main": [
+      ["adj", "残忍的，无情的"]
+    ],
+    "extra": []
+  },
+  "mercurial": {
+    "core": "",
+    "main": [
+      ["adj", "善变的，情绪多变的"],
+      ["adj", "机敏活泼的"],
+      ["adj", "水银的，含汞的"]
+    ],
+    "extra": []
+  },
+  "meretricious": {
+    "core": "",
+    "main": [
+      ["adj", "华而不实的，庸俗虚浮的"]
+    ],
+    "extra": []
+  },
+  "meritorious": {
+    "core": "",
+    "main": [
+      ["adj", "值得称赞的，有功的"]
+    ],
+    "extra": []
+  },
+  "mermaid": {
+    "core": "",
+    "main": [
+      ["n", "美人鱼"]
+    ],
+    "extra": []
+  },
+  "mesa": {
+    "core": "",
+    "main": [
+      ["n", "台地，平顶山"]
+    ],
+    "extra": []
+  },
+  "mesmerize": {
+    "core": "",
+    "main": [
+      ["v", "迷住，使神魂颠倒"],
+      ["v", "对…施催眠术"]
+    ],
+    "extra": []
+  },
+  "mesopotamian": {
+    "core": "",
+    "main": [
+      ["adj", "美索不达米亚的（首字母通常大写）"],
+      ["n", "美索不达米亚人（首字母通常大写）"]
+    ],
+    "extra": []
+  },
+  "mesozoic": {
+    "core": "",
+    "main": [
+      ["n", "中生代（首字母通常大写）"],
+      ["adj", "中生代的（首字母通常大写）"]
+    ],
+    "extra": []
+  },
+  "mesquite": {
+    "core": "",
+    "main": [
+      ["n", "牧豆树（北美干旱区灌木或乔木）"]
+    ],
+    "extra": []
+  }
+}

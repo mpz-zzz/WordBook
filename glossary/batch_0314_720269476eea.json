@@ -1,0 +1,303 @@
+{
+  "uninteresting": {
+    "core": "",
+    "main": [["adj", "无趣的，乏味的，枯燥的"]],
+    "extra": []
+  },
+  "uninterrupted": {
+    "core": "",
+    "main": [["adj", "不间断的，连续的，未被打断的"]],
+    "extra": []
+  },
+  "unionization": {
+    "core": "",
+    "main": [["n", "工会化，组建工会"]],
+    "extra": []
+  },
+  "uniquely": {
+    "core": "",
+    "main": [["adv", "独特地，唯一地，无可比拟地"]],
+    "extra": []
+  },
+  "uniqueness": {
+    "core": "",
+    "main": [["n", "独特性，唯一性"]],
+    "extra": []
+  },
+  "universality": {
+    "core": "",
+    "main": [["n", "普遍性，普适性"]],
+    "extra": []
+  },
+  "university": {
+    "core": "",
+    "main": [["n", "大学，综合性大学"]],
+    "extra": []
+  },
+  "unjust": {
+    "core": "",
+    "main": [["adj", "不公正的，不公平的"]],
+    "extra": []
+  },
+  "unkempt": {
+    "core": "",
+    "main": [
+      ["adj", "凌乱的，不整洁的（头发、外表等）"],
+      ["adj", "疏于打理的，杂乱的"]
+    ],
+    "extra": []
+  },
+  "unknowing": {
+    "core": "",
+    "main": [
+      ["adj", "不知情的，未察觉的"],
+      ["adj", "无知的"]
+    ],
+    "extra": []
+  },
+  "unmanageable": {
+    "core": "",
+    "main": [
+      [
+        "adj",
+        "难以控制的，难以应付的"
+      ]
+    ],
+    "extra": []
+  },
+  "unmarried": {
+    "core": "",
+    "main": [["adj", "未婚的，单身的"]],
+    "extra": []
+  },
+  "unmatched": {
+    "core": "",
+    "main": [
+      ["adj", "无与伦比的，无比的"],
+      ["adj", "不成对的，不匹配的"]
+    ],
+    "extra": []
+  },
+  "unmistakable": {
+    "core": "",
+    "main": [["adj", "明白无误的，清晰的，不会认错的"]],
+    "extra": []
+  },
+  "unnatural": {
+    "core": "",
+    "main": [
+      ["adj", "不自然的，反常的"],
+      ["adj", "违背常理或自然规律的"]
+    ],
+    "extra": []
+  },
+  "unnecessarily": {
+    "core": "",
+    "main": [["adv", "不必要地，多余地"]],
+    "extra": []
+  },
+  "unnecessary": {
+    "core": "",
+    "main": [["adj", "不必要的，多余的"]],
+    "extra": []
+  },
+  "unnoticeable": {
+    "core": "",
+    "main": [["adj", "不显眼的，难以察觉的"]],
+    "extra": []
+  },
+  "unnoticed": {
+    "core": "",
+    "main": [["adj", "未被注意到的，被忽视的"]],
+    "extra": []
+  },
+  "unobservable": {
+    "core": "",
+    "main": [["adj", "不可观测的，看不见的"]],
+    "extra": []
+  },
+  "unobtainable": {
+    "core": "",
+    "main": [["adj", "无法获得的，买不到的"]],
+    "extra": []
+  },
+  "unoccupied": {
+    "core": "",
+    "main": [
+      ["adj", "无人居住的，空着的"],
+      ["adj", "未被占领的"]
+    ],
+    "extra": []
+  },
+  "unpalatable": {
+    "core": "",
+    "main": [
+      ["adj", "难吃的，不可口的"],
+      ["adj", "令人不快的，难以接受的（事实等）"]
+    ],
+    "extra": []
+  },
+  "unparalleled": {
+    "core": "",
+    "main": [["adj", "空前的，无比的，绝无仅有的"]],
+    "extra": []
+  },
+  "unplanned": {
+    "core": "",
+    "main": [["adj", "计划外的，意外的，未经筹划的"]],
+    "extra": []
+  },
+  "unpleasant": {
+    "core": "",
+    "main": [["adj", "令人不快的，讨厌的"]],
+    "extra": []
+  },
+  "unpopular": {
+    "core": "",
+    "main": [["adj", "不受欢迎的，不得人心的，不流行的"]],
+    "extra": []
+  },
+  "unprecedented": {
+    "core": "",
+    "main": [["adj", "前所未有的，史无前例的"]],
+    "extra": []
+  },
+  "unpredictability": {
+    "core": "",
+    "main": [["n", "不可预测性，难以预料"]],
+    "extra": []
+  },
+  "unpredictable": {
+    "core": "",
+    "main": [["adj", "不可预测的，难以预料的，反复无常的"]],
+    "extra": []
+  },
+  "unpredictably": {
+    "core": "",
+    "main": [["adv", "不可预测地，难以预料地"]],
+    "extra": []
+  },
+  "unprocessed": {
+    "core": "",
+    "main": [
+      ["adj", "未加工的，天然的（食品等）"],
+      ["adj", "未处理的（数据、材料等）"]
+    ],
+    "extra": []
+  },
+  "unproductive": {
+    "core": "",
+    "main": [
+      ["adj", "没有成效的，徒劳的"],
+      ["adj", "非生产性的，不毛的"]
+    ],
+    "extra": []
+  },
+  "unprofitable": {
+    "core": "",
+    "main": [
+      ["adj", "无利可图的，不赚钱的"],
+      ["adj", "无益的，徒劳的"]
+    ],
+    "extra": []
+  },
+  "unpromising": {
+    "core": "",
+    "main": [["adj", "没有前途的，不太有希望的"]],
+    "extra": []
+  },
+  "unprotected": {
+    "core": "",
+    "main": [["adj", "无保护的，未做防护措施的"]],
+    "extra": []
+  },
+  "unproven": {
+    "core": "",
+    "main": [["adj", "未经证实的，未经检验的"]],
+    "extra": []
+  },
+  "unprovoked": {
+    "core": "",
+    "main": [["adj", "无缘无故的，未经挑衅的（攻击等）"]],
+    "extra": []
+  },
+  "unpublished": {
+    "core": "",
+    "main": [["adj", "未出版的，未发表的"]],
+    "extra": []
+  },
+  "unquestionably": {
+    "core": "",
+    "main": [["adv", "毫无疑问地，确凿无疑地"]],
+    "extra": []
+  },
+  "unquestioning": {
+    "core": "",
+    "main": [["adj", "毫无疑问的，盲目相信的，绝对顺从的"]],
+    "extra": []
+  },
+  "unravel": {
+    "core": "",
+    "main": [
+      ["v", "解开，拆开（线、结等）"],
+      ["v", "理清，查明（谜团、真相）"],
+      ["v", "瓦解，崩溃（计划、体系等）"]
+    ],
+    "extra": []
+  },
+  "unreachable": {
+    "core": "",
+    "main": [
+      ["adj", "无法到达的，遥不可及的"],
+      ["adj", "联系不上的（人）"]
+    ],
+    "extra": []
+  },
+  "unread": {
+    "core": "",
+    "main": [
+      ["adj", "未被阅读的"],
+      ["adj", "读书不多的，缺乏学识的"]
+    ],
+    "extra": []
+  },
+  "unreal": {
+    "core": "",
+    "main": [
+      ["adj", "不真实的，虚幻的"],
+      ["adj", "难以置信的，离奇的（口语）"]
+    ],
+    "extra": []
+  },
+  "unrecognizable": {
+    "core": "",
+    "main": [["adj", "难以辨认的，面目全非的"]],
+    "extra": []
+  },
+  "unreliable": {
+    "core": "",
+    "main": [["adj", "不可靠的，靠不住的"]],
+    "extra": []
+  },
+  "unremitting": {
+    "core": "",
+    "main": [["adj", "不懈的，持续不断的"]],
+    "extra": []
+  },
+  "unresolved": {
+    "core": "",
+    "main": [
+      ["adj", "未解决的，悬而未决的"],
+      ["adj", "未下决心的，不果断的"]
+    ],
+    "extra": []
+  },
+  "unrest": {
+    "core": "",
+    "main": [
+      ["n", "动荡，骚乱（社会或政治）"],
+      ["n", "不安，焦躁"]
+    ],
+    "extra": []
+  }
+}

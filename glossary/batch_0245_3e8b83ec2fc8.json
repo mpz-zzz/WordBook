@@ -1,0 +1,382 @@
+{
+  "oblivion": {
+    "core": "",
+    "main": [
+      ["n", "遗忘，湮没"],
+      ["n", "昏迷，毫无知觉状态"]
+    ],
+    "extra": []
+  },
+  "oblivious": {
+    "core": "",
+    "main": [
+      ["adj", "未察觉的，毫不在意的"]
+    ],
+    "extra": []
+  },
+  "oblong": {
+    "core": "",
+    "main": [
+      ["n", "长方形，长椭圆形"],
+      ["adj", "长方形的，狭长的"]
+    ],
+    "extra": []
+  },
+  "obloquy": {
+    "core": "",
+    "main": [
+      ["n", "辱骂，毁谤"],
+      ["n", "耻辱，骂名"]
+    ],
+    "extra": []
+  },
+  "obnoxious": {
+    "core": "",
+    "main": [
+      ["adj", "极其讨厌的，令人反感的"]
+    ],
+    "extra": []
+  },
+  "obscene": {
+    "core": "",
+    "main": [
+      ["adj", "淫秽的，猥亵的"],
+      ["adj", "骇人听闻的，过分的（非正式）"]
+    ],
+    "extra": []
+  },
+  "obscurity": {
+    "core": "",
+    "main": [
+      ["n", "默默无闻，无名状态"],
+      ["n", "晦涩，费解"],
+      ["n", "昏暗，模糊"]
+    ],
+    "extra": []
+  },
+  "obsequies": {
+    "core": "",
+    "main": [
+      ["n", "葬礼，丧仪（常用复数）"]
+    ],
+    "extra": []
+  },
+  "obsequious": {
+    "core": "",
+    "main": [
+      ["adj", "谄媚的，卑躬屈膝的"]
+    ],
+    "extra": []
+  },
+  "observance": {
+    "core": "",
+    "main": [
+      ["n", "遵守，奉行（法律、习俗）"],
+      ["n", "仪式，庆祝活动"]
+    ],
+    "extra": []
+  },
+  "observatory": {
+    "core": "",
+    "main": [
+      ["n", "天文台，气象台，瞭望台"]
+    ],
+    "extra": []
+  },
+  "obsess": {
+    "core": "",
+    "main": [
+      ["v", "使痴迷，使困扰"],
+      ["v", "过度沉迷，整日挂念"]
+    ],
+    "extra": []
+  },
+  "obsidian": {
+    "core": "",
+    "main": [
+      ["n", "黑曜石"]
+    ],
+    "extra": []
+  },
+  "obsolescent": {
+    "core": "",
+    "main": [
+      ["adj", "日趋过时的，逐渐废弃的"]
+    ],
+    "extra": []
+  },
+  "obstetrics": {
+    "core": "",
+    "main": [
+      ["n", "产科学，妇产科"]
+    ],
+    "extra": []
+  },
+  "obstreperous": {
+    "core": "",
+    "main": [
+      ["adj", "喧闹难管的，任性顽固的"]
+    ],
+    "extra": []
+  },
+  "obtrude": {
+    "core": "",
+    "main": [
+      ["v", "强加（于人），强行闯入"],
+      ["v", "伸出，突出"]
+    ],
+    "extra": []
+  },
+  "obtrusive": {
+    "core": "",
+    "main": [
+      ["adj", "刺眼的，过于突兀的，引人反感的"]
+    ],
+    "extra": []
+  },
+  "obtundent": {
+    "core": "",
+    "main": [
+      ["n", "缓和药，止痛剂"],
+      ["adj", "缓和的，使迟钝的"]
+    ],
+    "extra": []
+  },
+  "obtuse": {
+    "core": "",
+    "main": [
+      ["adj", "迟钝的，愚钝的（含贬义）"],
+      ["adj", "钝角的（数学）"],
+      ["adj", "钝的，不锋利的"]
+    ],
+    "extra": []
+  },
+  "obverse": {
+    "core": "",
+    "main": [
+      ["n", "正面（硬币、奖章等）"],
+      ["n", "另一面，对应面"],
+      ["adj", "正面的，对应的"]
+    ],
+    "extra": []
+  },
+  "obviate": {
+    "core": "",
+    "main": [
+      ["v", "消除，排除，免除"]
+    ],
+    "extra": []
+  },
+  "occidental": {
+    "core": "",
+    "main": [
+      ["adj", "西方的，欧美的（常大写）"],
+      ["n", "西方人（常大写）"]
+    ],
+    "extra": []
+  },
+  "occult": {
+    "core": "",
+    "main": [
+      ["adj", "神秘的，超自然的"],
+      ["adj", "隐蔽的，潜隐的（医学等）"],
+      ["n", "神秘学"],
+      ["v", "掩蔽，遮挡"]
+    ],
+    "extra": []
+  },
+  "occupancy": {
+    "core": "",
+    "main": [
+      ["n", "占用，居住"],
+      ["n", "入住率，占用率"]
+    ],
+    "extra": []
+  },
+  "occupant": {
+    "core": "",
+    "main": [
+      ["n", "居住者，占用者，乘客"]
+    ],
+    "extra": []
+  },
+  "occupational": {
+    "core": "",
+    "main": [
+      ["adj", "职业的，与工作相关的"]
+    ],
+    "extra": []
+  },
+  "oceanic": {
+    "core": "",
+    "main": [
+      ["adj", "海洋的，大洋的"],
+      ["adj", "浩瀚无垠的"]
+    ],
+    "extra": []
+  },
+  "oceanographer": {
+    "core": "",
+    "main": [
+      ["n", "海洋学家"]
+    ],
+    "extra": []
+  },
+  "oceanographic": {
+    "core": "",
+    "main": [
+      ["adj", "海洋学的"]
+    ],
+    "extra": []
+  },
+  "oceanography": {
+    "core": "",
+    "main": [
+      ["n", "海洋学"]
+    ],
+    "extra": []
+  },
+  "ocher": {
+    "core": "",
+    "main": [
+      ["n", "赭石，赭土"],
+      ["n", "赭黄色"],
+      ["adj", "赭黄色的"]
+    ],
+    "extra": []
+  },
+  "octogenarian": {
+    "core": "",
+    "main": [
+      ["n", "八十多岁的人"],
+      ["adj", "八十多岁的"]
+    ],
+    "extra": []
+  },
+  "octopus": {
+    "core": "",
+    "main": [
+      ["n", "章鱼"]
+    ],
+    "extra": []
+  },
+  "ocular": {
+    "core": "",
+    "main": [
+      ["adj", "眼睛的，视觉的"],
+      ["n", "目镜"]
+    ],
+    "extra": []
+  },
+  "oculist": {
+    "core": "",
+    "main": [
+      ["n", "眼科医生，验光师"]
+    ],
+    "extra": []
+  },
+  "ode": {
+    "core": "",
+    "main": [
+      ["n", "颂歌，颂诗，赋"]
+    ],
+    "extra": []
+  },
+  "odious": {
+    "core": "",
+    "main": [
+      ["adj", "可憎的，令人厌恶的"]
+    ],
+    "extra": []
+  },
+  "odium": {
+    "core": "",
+    "main": [
+      ["n", "憎恶，反感"],
+      ["n", "恶名，耻辱"]
+    ],
+    "extra": []
+  },
+  "odoriferous": {
+    "core": "",
+    "main": [
+      ["adj", "散发气味的，芬芳或刺鼻的"]
+    ],
+    "extra": []
+  },
+  "odyssey": {
+    "core": "",
+    "main": [
+      ["n", "漫长而曲折的历程，冒险旅行"]
+    ],
+    "extra": []
+  },
+  "oesophagus": {
+    "core": "英式拼法，美式拼法省略了开头的字母。",
+    "main": [
+      ["n", "食管，食道"]
+    ],
+    "extra": []
+  },
+  "offal": {
+    "core": "",
+    "main": [
+      ["n", "动物内脏，下水（可食）"],
+      ["n", "废弃物，碎屑"]
+    ],
+    "extra": []
+  },
+  "offense": {
+    "core": "",
+    "main": [
+      ["n", "违法行为，罪行"],
+      ["n", "冒犯，恼怒"],
+      ["n", "进攻（体育、军事）"]
+    ],
+    "extra": []
+  },
+  "offering": {
+    "core": "",
+    "main": [
+      ["n", "提供的东西，产品或服务"],
+      ["n", "祭品，奉献物"],
+      ["n", "发行（股票、证券等）"]
+    ],
+    "extra": []
+  },
+  "officeholder": {
+    "core": "",
+    "main": [
+      ["n", "公职人员，在任官员"]
+    ],
+    "extra": []
+  },
+  "officially": {
+    "core": "",
+    "main": [
+      ["adv", "正式地，官方地"]
+    ],
+    "extra": []
+  },
+  "officious": {
+    "core": "",
+    "main": [
+      ["adj", "爱指手画脚的，多管闲事的"]
+    ],
+    "extra": []
+  },
+  "offish": {
+    "core": "",
+    "main": [
+      ["adj", "冷漠的，疏远的"]
+    ],
+    "extra": []
+  },
+  "offshoot": {
+    "core": "",
+    "main": [
+      ["n", "分支，衍生物，旁枝"]
+    ],
+    "extra": []
+  }
+}

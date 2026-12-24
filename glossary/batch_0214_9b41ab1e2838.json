@@ -1,0 +1,384 @@
+{
+  "indent": {
+    "core": "",
+    "main": [
+      ["v", "缩进（排版）"],
+      ["v", "使成锯齿状，凹入"],
+      ["n", "缩进，凹痕"]
+    ],
+    "extra": [
+      ["n", "正式订货单"]
+    ]
+  },
+  "indentation": {
+    "core": "",
+    "main": [
+      ["n", "凹痕，缺口"],
+      ["n", "缩进，缩排（排版）"]
+    ],
+    "extra": []
+  },
+  "indented": {
+    "core": "",
+    "main": [
+      ["adj", "锯齿状的，凹进的"],
+      ["adj", "缩进的（排版）"]
+    ],
+    "extra": []
+  },
+  "indenture": {
+    "core": "",
+    "main": [
+      ["n", "契约，合同（尤指师徒或债券契约）"],
+      ["v", "以契约束缚"]
+    ],
+    "extra": []
+  },
+  "indescribable": {
+    "core": "",
+    "main": [
+      ["adj", "难以形容的，无法描述的"]
+    ],
+    "extra": []
+  },
+  "indeterminate": {
+    "core": "",
+    "main": [
+      ["adj", "不确定的，含混不清的"]
+    ],
+    "extra": []
+  },
+  "indiana": {
+    "core": "",
+    "main": [
+      ["n", "印第安纳州（美国，首字母通常大写）"]
+    ],
+    "extra": []
+  },
+  "indicator": {
+    "core": "",
+    "main": [
+      ["n", "指标，迹象"],
+      ["n", "指示器，指示灯"],
+      ["n", "指示剂（化学）"]
+    ],
+    "extra": []
+  },
+  "indict": {
+    "core": "",
+    "main": [
+      ["v", "起诉，正式控告"]
+    ],
+    "extra": []
+  },
+  "indifference": {
+    "core": "",
+    "main": [
+      ["n", "冷漠，不关心"],
+      ["n", "不重视，无所谓"]
+    ],
+    "extra": []
+  },
+  "indigenous": {
+    "core": "",
+    "main": [
+      ["adj", "本土的，土生土长的"],
+      ["adj", "原产的（动植物）"]
+    ],
+    "extra": []
+  },
+  "indigent": {
+    "core": "",
+    "main": [
+      ["adj", "赤贫的，贫困的"]
+    ],
+    "extra": []
+  },
+  "indigestible": {
+    "core": "",
+    "main": [
+      ["adj", "难消化的，不宜食用的"],
+      ["adj", "难理解的，晦涩的（信息、文字等）"]
+    ],
+    "extra": []
+  },
+  "indigo": {
+    "core": "",
+    "main": [
+      ["n", "靛蓝，靛青"],
+      ["adj", "靛蓝色的"]
+    ],
+    "extra": [
+      ["n", "靛蓝植物（可制染料）"]
+    ]
+  },
+  "indirectly": {
+    "core": "",
+    "main": [
+      ["adv", "间接地，迂回地"]
+    ],
+    "extra": []
+  },
+  "indiscernible": {
+    "core": "",
+    "main": [
+      ["adj", "难以分辨的，几乎看不清的"]
+    ],
+    "extra": []
+  },
+  "indiscreet": {
+    "core": "",
+    "main": [
+      ["adj", "不慎重的，轻率的（易泄密或失言）"]
+    ],
+    "extra": []
+  },
+  "indiscretion": {
+    "core": "",
+    "main": [
+      ["n", "不慎重，轻率"],
+      ["n", "轻率之举，失言"]
+    ],
+    "extra": []
+  },
+  "indiscriminate": {
+    "core": "",
+    "main": [
+      ["adj", "不加选择的，任意的"],
+      ["adj", "无差别的，不分青红皂白的"]
+    ],
+    "extra": []
+  },
+  "indisposed": {
+    "core": "",
+    "main": [
+      ["adj", "身体不适的，有恙的（常作委婉语）"],
+      ["adj", "不情愿的，厌恶的"]
+    ],
+    "extra": []
+  },
+  "indite": {
+    "core": "",
+    "main": [
+      ["v", "创作，撰写（文章、诗等）"]
+    ],
+    "extra": []
+  },
+  "indium": {
+    "core": "",
+    "main": [
+      ["n", "铟（金属元素）"]
+    ],
+    "extra": []
+  },
+  "individualism": {
+    "core": "",
+    "main": [
+      ["n", "个人主义（强调个人权利与独立）"],
+      ["n", "利己主义"]
+    ],
+    "extra": []
+  },
+  "individualistic": {
+    "core": "",
+    "main": [
+      ["adj", "个人主义的，特立独行的"]
+    ],
+    "extra": []
+  },
+  "individuality": {
+    "core": "",
+    "main": [
+      ["n", "个性，独特之处"]
+    ],
+    "extra": []
+  },
+  "individually": {
+    "core": "",
+    "main": [
+      ["adv", "个别地，单独地"]
+    ],
+    "extra": []
+  },
+  "indivisible": {
+    "core": "",
+    "main": [
+      ["adj", "不可分割的"],
+      ["adj", "除不尽的（数学）"]
+    ],
+    "extra": []
+  },
+  "indocile": {
+    "core": "",
+    "main": [
+      ["adj", "难驯服的，不听话的"]
+    ],
+    "extra": []
+  },
+  "indoctrinate": {
+    "core": "",
+    "main": [
+      ["v", "灌输（某种信仰或思想，含贬义）"]
+    ],
+    "extra": []
+  },
+  "indolent": {
+    "core": "",
+    "main": [
+      ["adj", "懒惰的，好逸恶劳的"]
+    ],
+    "extra": [
+      ["adj", "无痛的，发展缓慢的（医学）"]
+    ]
+  },
+  "indomitable": {
+    "core": "",
+    "main": [
+      ["adj", "不屈不挠的，不可征服的"]
+    ],
+    "extra": []
+  },
+  "indonesia": {
+    "core": "",
+    "main": [
+      ["n", "印度尼西亚，印尼（首字母通常大写）"]
+    ],
+    "extra": []
+  },
+  "indubitable": {
+    "core": "",
+    "main": [
+      ["adj", "不容置疑的，确定无疑的"]
+    ],
+    "extra": []
+  },
+  "inducement": {
+    "core": "",
+    "main": [
+      ["n", "诱因，激励物"],
+      ["n", "诱导，劝诱"]
+    ],
+    "extra": []
+  },
+  "inducible": {
+    "core": "",
+    "main": [
+      ["adj", "可诱导的，可引发的"]
+    ],
+    "extra": []
+  },
+  "induct": {
+    "core": "",
+    "main": [
+      ["v", "使就职，使正式入会"],
+      ["v", "引导，入门"],
+      ["v", "征召入伍"]
+    ],
+    "extra": []
+  },
+  "indus": {
+    "core": "",
+    "main": [
+      ["n", "印度河（首字母通常大写）"]
+    ],
+    "extra": []
+  },
+  "industrialism": {
+    "core": "",
+    "main": [
+      ["n", "工业主义，工业制度"]
+    ],
+    "extra": []
+  },
+  "industrialist": {
+    "core": "",
+    "main": [
+      ["n", "实业家，工业家"]
+    ],
+    "extra": []
+  },
+  "industrialization": {
+    "core": "",
+    "main": [
+      ["n", "工业化，产业化"]
+    ],
+    "extra": []
+  },
+  "industrially": {
+    "core": "",
+    "main": [
+      ["adv", "工业上，在产业方面"]
+    ],
+    "extra": []
+  },
+  "inebriate": {
+    "core": "",
+    "main": [
+      ["v", "使醉，灌醉"],
+      ["v", "使陶醉"],
+      ["adj", "醉酒的"],
+      ["n", "酒鬼"]
+    ],
+    "extra": []
+  },
+  "inedible": {
+    "core": "",
+    "main": [
+      ["adj", "不能吃的，不宜食用的"]
+    ],
+    "extra": []
+  },
+  "ineffable": {
+    "core": "",
+    "main": [
+      ["adj", "难以言喻的，无法形容的"],
+      ["adj", "禁忌说出的，神圣不可言说的"]
+    ],
+    "extra": []
+  },
+  "ineffaceable": {
+    "core": "",
+    "main": [
+      ["adj", "抹不掉的，难以消除的"]
+    ],
+    "extra": []
+  },
+  "ineffective": {
+    "core": "",
+    "main": [
+      ["adj", "无效的，不起作用的"],
+      ["adj", "无能的，效率低下的（指人）"]
+    ],
+    "extra": []
+  },
+  "ineligible": {
+    "core": "",
+    "main": [
+      ["adj", "不合格的，无资格的"]
+    ],
+    "extra": []
+  },
+  "ineluctable": {
+    "core": "",
+    "main": [
+      ["adj", "不可避免的，无法逃避的"]
+    ],
+    "extra": []
+  },
+  "inept": {
+    "core": "",
+    "main": [
+      ["adj", "笨拙的，无能的，不称职的"],
+      ["adj", "不适当的，不得体的"]
+    ],
+    "extra": []
+  },
+  "ineptitude": {
+    "core": "",
+    "main": [
+      ["n", "无能，不称职"],
+      ["n", "愚笨，不得体"]
+    ],
+    "extra": []
+  }
+}

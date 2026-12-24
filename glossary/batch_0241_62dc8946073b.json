@@ -1,0 +1,366 @@
+{
+  "nefarious": {
+    "core": "",
+    "main": [
+      ["adj", "邪恶的，恶毒的，不法的"]
+    ],
+    "extra": []
+  },
+  "negate": {
+    "core": "",
+    "main": [
+      ["v", "否定，否认"],
+      ["v", "使无效，抵消"]
+    ],
+    "extra": []
+  },
+  "negation": {
+    "core": "",
+    "main": [
+      ["n", "否定，否认"],
+      ["n", "反面，对立面"]
+    ],
+    "extra": []
+  },
+  "negligence": {
+    "core": "",
+    "main": [
+      ["n", "疏忽，过失，玩忽职守"]
+    ],
+    "extra": []
+  },
+  "negligibly": {
+    "core": "",
+    "main": [
+      ["adv", "微不足道地，可忽略不计地"]
+    ],
+    "extra": []
+  },
+  "negotiable": {
+    "core": "",
+    "main": [
+      ["adj", "可协商的，可谈判的"],
+      ["adj", "可转让的，可兑现的（票据等）"]
+    ],
+    "extra": []
+  },
+  "negotiation": {
+    "core": "",
+    "main": [
+      ["n", "谈判，协商"]
+    ],
+    "extra": []
+  },
+  "neigh": {
+    "core": "",
+    "main": [
+      ["v", "嘶鸣（马叫）"],
+      ["n", "马嘶声"]
+    ],
+    "extra": []
+  },
+  "nemesis": {
+    "core": "",
+    "main": [
+      ["n", "宿敌，克星"],
+      ["n", "报应，惩罚"]
+    ],
+    "extra": []
+  },
+  "neoclassical": {
+    "core": "",
+    "main": [
+      ["adj", "新古典主义的"]
+    ],
+    "extra": []
+  },
+  "neodoxy": {
+    "core": "",
+    "main": [
+      ["n", "新学说，新见解"]
+    ],
+    "extra": []
+  },
+  "neolithic": {
+    "core": "",
+    "main": [
+      ["adj", "新石器时代的（首字母通常大写）"]
+    ],
+    "extra": []
+  },
+  "neologism": {
+    "core": "",
+    "main": [
+      ["n", "新词，新语"],
+      ["n", "造新词"]
+    ],
+    "extra": []
+  },
+  "neon": {
+    "core": "",
+    "main": [
+      ["n", "氖（惰性气体元素）"],
+      ["n", "霓虹灯"]
+    ],
+    "extra": []
+  },
+  "neonate": {
+    "core": "",
+    "main": [
+      ["n", "新生儿（尤指出生四周内）"]
+    ],
+    "extra": []
+  },
+  "neophyte": {
+    "core": "",
+    "main": [
+      ["n", "新手，初学者"],
+      ["n", "新信徒，新入教者"]
+    ],
+    "extra": []
+  },
+  "nepenthe": {
+    "core": "",
+    "main": [
+      ["n", "忘忧药，解忧之物"]
+    ],
+    "extra": []
+  },
+  "nephritis": {
+    "core": "",
+    "main": [
+      ["n", "肾炎"]
+    ],
+    "extra": []
+  },
+  "nepotism": {
+    "core": "",
+    "main": [
+      ["n", "裙带关系，任人唯亲"]
+    ],
+    "extra": []
+  },
+  "neptune": {
+    "core": "",
+    "main": [
+      ["n", "海王星（首字母通常大写）"],
+      ["n", "海神尼普顿（首字母通常大写）"]
+    ],
+    "extra": []
+  },
+  "nerveless": {
+    "core": "",
+    "main": [
+      ["adj", "无力的，软弱的"],
+      ["adj", "镇静的，沉着的"]
+    ],
+    "extra": []
+  },
+  "nervy": {
+    "core": "",
+    "main": [
+      ["adj", "紧张的，焦虑不安的（英式非正式）"],
+      ["adj", "胆大的，厚脸皮的（美式非正式）"]
+    ],
+    "extra": []
+  },
+  "nescient": {
+    "core": "",
+    "main": [
+      ["adj", "无知的，缺乏知识的"]
+    ],
+    "extra": []
+  },
+  "nestle": {
+    "core": "",
+    "main": [
+      ["v", "依偎，舒适地蜷坐"],
+      ["v", "坐落于，隐蔽在"]
+    ],
+    "extra": []
+  },
+  "nestling": {
+    "core": "",
+    "main": [
+      ["n", "雏鸟（未离巢的）"]
+    ],
+    "extra": []
+  },
+  "nether": {
+    "core": "",
+    "main": [
+      ["adj", "下面的，下方的"]
+    ],
+    "extra": []
+  },
+  "netherland": {
+    "core": "作国名“荷兰”时标准英语用复数形式且首字母大写。",
+    "main": [
+      ["n", "荷兰（非标准单数形）"]
+    ],
+    "extra": []
+  },
+  "netherlands": {
+    "core": "",
+    "main": [
+      ["n", "荷兰（国家，首字母通常大写）"]
+    ],
+    "extra": []
+  },
+  "nethermost": {
+    "core": "",
+    "main": [
+      ["adj", "最底下的，最低的"]
+    ],
+    "extra": []
+  },
+  "nettle": {
+    "core": "",
+    "main": [
+      ["n", "荨麻"],
+      ["v", "激怒，惹恼"]
+    ],
+    "extra": []
+  },
+  "neurilemmal": {
+    "core": "",
+    "main": [
+      ["adj", "神经膜的，神经鞘的"]
+    ],
+    "extra": []
+  },
+  "neuroglia": {
+    "core": "",
+    "main": [
+      ["n", "神经胶质"]
+    ],
+    "extra": []
+  },
+  "neurology": {
+    "core": "",
+    "main": [
+      ["n", "神经病学，神经学"]
+    ],
+    "extra": []
+  },
+  "neuron": {
+    "core": "",
+    "main": [
+      ["n", "神经元，神经细胞"]
+    ],
+    "extra": []
+  },
+  "neurosis": {
+    "core": "",
+    "main": [
+      ["n", "神经症，神经官能症"]
+    ],
+    "extra": []
+  },
+  "neurospora": {
+    "core": "",
+    "main": [
+      ["n", "脉孢菌（模式真菌）"]
+    ],
+    "extra": []
+  },
+  "neurotic": {
+    "core": "",
+    "main": [
+      ["adj", "神经质的，过度焦虑的"],
+      ["adj", "神经症的"],
+      ["n", "神经质的人，神经症患者"]
+    ],
+    "extra": []
+  },
+  "neurotransmitter": {
+    "core": "",
+    "main": [
+      ["n", "神经递质"]
+    ],
+    "extra": []
+  },
+  "neutrality": {
+    "core": "",
+    "main": [
+      ["n", "中立，不偏不倚"],
+      ["n", "中性（化学）"]
+    ],
+    "extra": []
+  },
+  "neutralize": {
+    "core": "",
+    "main": [
+      ["v", "中和（酸碱等）"],
+      ["v", "使失效，抵消"],
+      ["v", "使中立"]
+    ],
+    "extra": []
+  },
+  "nevada": {
+    "core": "",
+    "main": [
+      ["n", "内华达州（美国，首字母通常大写）"]
+    ],
+    "extra": []
+  },
+  "nevus": {
+    "core": "",
+    "main": [
+      ["n", "痣，胎记（医学）"]
+    ],
+    "extra": []
+  },
+  "newberry": {"core":"","main":[["n","纽伯里（姓氏或地名）"]],"extra":[]},
+  "newborn": {
+    "core": "",
+    "main": [
+      ["adj", "新生的"],
+      ["n", "新生儿"]
+    ],
+    "extra": []
+  },
+  "newcomer": {
+    "core": "",
+    "main": [
+      ["n", "新来者，新手"]
+    ],
+    "extra": []
+  },
+  "newscast": {
+    "core": "",
+    "main": [
+      ["n", "新闻广播，新闻节目"]
+    ],
+    "extra": []
+  },
+  "newsworthy": {
+    "core": "",
+    "main": [
+      ["adj", "有新闻价值的"]
+    ],
+    "extra": []
+  },
+  "nexus": {
+    "core": "",
+    "main": [
+      ["n", "联系，纽带，关系网"]
+    ],
+    "extra": []
+  },
+  "nib": {
+    "core": "",
+    "main": [
+      ["n", "钢笔尖，笔尖"]
+    ],
+    "extra": []
+  },
+  "nibble": {
+    "core": "",
+    "main": [
+      ["v", "轻咬，一点一点啃"],
+      ["n", "轻咬，一小口食物"]
+    ],
+    "extra": []
+  }
+}

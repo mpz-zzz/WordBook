@@ -1,0 +1,372 @@
+{
+  "madden": {
+    "core": "",
+    "main": [
+      ["v", "使疯狂，使发怒，激怒"]
+    ],
+    "extra": []
+  },
+  "maddening": {
+    "core": "",
+    "main": [
+      ["adj", "令人发狂的，极为恼人的"]
+    ],
+    "extra": []
+  },
+  "madrigal": {
+    "core": "",
+    "main": [
+      ["n", "牧歌，无伴奏重唱歌曲"]
+    ],
+    "extra": []
+  },
+  "maelstrom": {
+    "core": "",
+    "main": [
+      ["n", "大漩涡"],
+      ["n", "大动荡，极度混乱"]
+    ],
+    "extra": []
+  },
+  "maestro": {
+    "core": "",
+    "main": [
+      ["n", "大师（尤指音乐或艺术名家）"]
+    ],
+    "extra": []
+  },
+  "magenta": {
+    "core": "",
+    "main": [
+      ["n", "洋红色，品红色"],
+      ["adj", "洋红色的，品红色的"]
+    ],
+    "extra": []
+  },
+  "maggot": {
+    "core": "",
+    "main": [
+      ["n", "蛆（苍蝇幼虫）"]
+    ],
+    "extra": []
+  },
+  "magical": {
+    "core": "",
+    "main": [
+      ["adj", "有魔力的，魔法的"],
+      ["adj", "神奇的，迷人的"]
+    ],
+    "extra": []
+  },
+  "magisterial": {
+    "core": "",
+    "main": [
+      ["adj", "权威的，博大精深的"],
+      ["adj", "官气十足的，专横的"]
+    ],
+    "extra": []
+  },
+  "magistracy": {
+    "core": "",
+    "main": [
+      ["n", "治安官职位（或任期）"],
+      ["n", "治安官全体"]
+    ],
+    "extra": []
+  },
+  "magma": {
+    "core": "",
+    "main": [
+      ["n", "岩浆（地下熔融岩石）"]
+    ],
+    "extra": []
+  },
+  "magnanimous": {
+    "core": "",
+    "main": [
+      ["adj", "宽宏大量的，大度的"]
+    ],
+    "extra": []
+  },
+  "magnate": {
+    "core": "",
+    "main": [
+      ["n", "巨头，大亨（商界等）"]
+    ],
+    "extra": []
+  },
+  "magnesium": {
+    "core": "",
+    "main": [
+      ["n", "镁（金属元素）"]
+    ],
+    "extra": []
+  },
+  "magnetize": {
+    "core": "",
+    "main": [
+      ["v", "使磁化"],
+      ["v", "深深吸引"]
+    ],
+    "extra": []
+  },
+  "magnetosphere": {
+    "core": "",
+    "main": [
+      ["n", "磁层（行星磁场区域）"]
+    ],
+    "extra": []
+  },
+  "magnification": {
+    "core": "",
+    "main": [
+      ["n", "放大倍率，放大率"],
+      ["n", "放大，扩大"]
+    ],
+    "extra": []
+  },
+  "magniloquent": {
+    "core": "",
+    "main": [
+      ["adj", "夸夸其谈的，词藻浮华的"]
+    ],
+    "extra": []
+  },
+  "magpie": {
+    "core": "",
+    "main": [
+      ["n", "喜鹊"],
+      ["n", "爱收集杂物的人（非正式）"]
+    ],
+    "extra": []
+  },
+  "maim": {
+    "core": "",
+    "main": [
+      ["v", "使残废，严重伤害"]
+    ],
+    "extra": []
+  },
+  "maine": {
+    "core": "",
+    "main": [
+      ["n", "缅因州（美国，首字母通常大写）"]
+    ],
+    "extra": []
+  },
+  "mainsheet": {
+    "core": "",
+    "main": [
+      ["n", "主帆帆脚索"]
+    ],
+    "extra": []
+  },
+  "mainstay": {
+    "core": "",
+    "main": [
+      ["n", "支柱，骨干，中流砥柱"]
+    ],
+    "extra": []
+  },
+  "mainstream": {
+    "core": "",
+    "main": [
+      ["n", "主流"],
+      ["adj", "主流的"]
+    ],
+    "extra": []
+  },
+  "maisonette": {
+    "core": "",
+    "main": [
+      ["n", "复式公寓（英式，多为两层）"]
+    ],
+    "extra": []
+  },
+  "maize": {
+    "core": "",
+    "main": [
+      ["n", "玉米（英式常用）"]
+    ],
+    "extra": []
+  },
+  "majestic": {
+    "core": "",
+    "main": [
+      ["adj", "雄伟的，壮丽的，庄严的"]
+    ],
+    "extra": []
+  },
+  "maker": {
+    "core": "",
+    "main": [
+      ["n", "制造者，制造商"]
+    ],
+    "extra": []
+  },
+  "makeshift": {
+    "core": "",
+    "main": [
+      ["adj", "临时的，权宜的，凑合用的"],
+      ["n", "临时替代物，权宜之计"]
+    ],
+    "extra": []
+  },
+  "making": {
+    "core": "",
+    "main": [
+      ["n", "制作，制造，形成"],
+      ["n", "成功要素，素质（常用复数）"]
+    ],
+    "extra": []
+  },
+  "maladroit": {
+    "core": "",
+    "main": [
+      ["adj", "笨拙的，不圆滑的"]
+    ],
+    "extra": []
+  },
+  "malapropism": {
+    "core": "",
+    "main": [
+      ["n", "音近词误用（常引起笑料）"]
+    ],
+    "extra": []
+  },
+  "malcontent": {
+    "core": "",
+    "main": [
+      ["n", "不满现状的人"],
+      ["adj", "不满的"]
+    ],
+    "extra": []
+  },
+  "malediction": {
+    "core": "",
+    "main": [
+      ["n", "诅咒，咒骂"]
+    ],
+    "extra": []
+  },
+  "malevolent": {
+    "core": "",
+    "main": [
+      ["adj", "恶意的，心怀歹意的"]
+    ],
+    "extra": []
+  },
+  "malfunction": {
+    "core": "",
+    "main": [
+      ["n", "故障，失灵"],
+      ["v", "发生故障，运作失常"]
+    ],
+    "extra": []
+  },
+  "malicious": {
+    "core": "",
+    "main": [
+      ["adj", "恶意的，恶毒的"]
+    ],
+    "extra": []
+  },
+  "malign": {
+    "core": "",
+    "main": [
+      ["v", "诽谤，诋毁，说坏话"],
+      ["adj", "有害的，恶性的"]
+    ],
+    "extra": []
+  },
+  "malignity": {
+    "core": "",
+    "main": [
+      ["n", "恶意，狠毒"]
+    ],
+    "extra": []
+  },
+  "malinger": {
+    "core": "",
+    "main": [
+      ["v", "装病（逃避工作或职责）"]
+    ],
+    "extra": []
+  },
+  "malison": {
+    "core": "",
+    "main": [
+      ["n", "诅咒，咒骂"]
+    ],
+    "extra": []
+  },
+  "mall": {
+    "core": "",
+    "main": [
+      ["n", "大型购物中心"],
+      ["n", "林荫步行道"]
+    ],
+    "extra": []
+  },
+  "malleability": {
+    "core": "",
+    "main": [
+      ["n", "延展性，可锻性"],
+      ["n", "可塑性，易受影响"]
+    ],
+    "extra": []
+  },
+  "malleable": {
+    "core": "",
+    "main": [
+      ["adj", "有延展性的，可锻造的（金属）"],
+      ["adj", "易受影响的，可塑性强的"]
+    ],
+    "extra": []
+  },
+  "mallet": {
+    "core": "",
+    "main": [
+      ["n", "木槌，锤棒"],
+      ["n", "球槌（马球、槌球等）"],
+      ["n", "鼓槌（打击乐器）"]
+    ],
+    "extra": []
+  },
+  "malnutrition": {
+    "core": "",
+    "main": [
+      ["n", "营养不良，营养失调"]
+    ],
+    "extra": []
+  },
+  "malodorous": {
+    "core": "",
+    "main": [
+      ["adj", "散发恶臭的，难闻的"]
+    ],
+    "extra": []
+  },
+  "maltreat": {
+    "core": "",
+    "main": [
+      ["v", "虐待，粗暴对待"]
+    ],
+    "extra": []
+  },
+  "malversation": {
+    "core": "",
+    "main": [
+      ["n", "渎职，贪污舞弊"]
+    ],
+    "extra": []
+  },
+  "mammalian": {
+    "core": "",
+    "main": [
+      ["adj", "哺乳动物的"],
+      ["n", "哺乳动物"]
+    ],
+    "extra": []
+  }
+}

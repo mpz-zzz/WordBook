@@ -21,6 +21,13 @@ const personalLinks = (() => {
     groups = data;
     byId("link-mine").textContent = "我的关联 (" + groups.length + ")";
   }
+  function related(group, k) {
+    const names = new Map(group.members.map(m => [m.key, m.word]));
+    return group.edges.filter(edge => connects(edge, k)).map(edge => ({
+      word: names.get(edge.a === k ? edge.b : edge.a), note: edge.note,
+    }));
+  }
+
   let targets = [];
   function card(word) {
     targets = [];
@@ -31,15 +38,12 @@ const personalLinks = (() => {
     byId("card-links").classList.toggle("hidden", !group);
     if (!group) return;
     // Notes describe individual edges, not every member of the connected group.
-    const names = new Map(group.members.map(m => [m.key, m.word]));
-    for (const edge of group.edges) {
-      if (!connects(edge, k)) continue;
-      const other = names.get(edge.a === k ? edge.b : edge.a);
-      targets.push({word: other, note: edge.note});
+    targets = related(group, k);
+    for (const {word: other, note} of targets) {
       const row = button("card-pair", "", () => open(word, other));
       row.append(make("strong", "", other));
-      if (edge.note) row.append(make("span", "card-pair-note", edge.note));
-      row.title = edge.note ? "编辑关联说明：" + edge.note : "添加关联说明";
+      if (note) row.append(make("span", "card-pair-note", note));
+      row.title = note ? "编辑关联说明：" + note : "添加关联说明";
       pairs.append(row);
     }
     const graphButton = byId("link-current");
@@ -70,169 +74,116 @@ const personalLinks = (() => {
     }
   }
 
-  // Place words one column per hop. An edge within a column curves around
-  // the nodes. Only explicitly saved pairs are drawn, including cycles.
-  function graph(group) {
-    const neighbors = new Map(group.members.map(m => [m.key, []]));
-    for (const {a, b} of group.edges) {
-      neighbors.get(a).push(b);
-      neighbors.get(b).push(a);
-    }
-    const root = group.members.reduce((best, m) =>
-      neighbors.get(m.key).length > neighbors.get(best.key).length ? m : best);
-    const levels = [[root.key]], seen = new Set([root.key]);
-    for (const level of levels) {
-      const next = [];
-      for (const k of level) {
-        for (const other of neighbors.get(k)) {
-          if (!seen.has(other)) next.push(other);
-          seen.add(other);
-        }
-      }
-      if (next.length) levels.push(next);
-    }
-    // Each gap gets space for its own notes. Curves that return to the same
-    // column have a separate lane so they cannot label a different connection.
-    const halfNode = 68;
-    const pos = new Map();
-    const gaps = levels.map((level, col) => {
-      level.forEach((k, row) => pos.set(k, {col, row, count: level.length}));
-      return {loops: [], across: []};
-    });
-    for (const edge of group.edges) {
-      let a = pos.get(edge.a), b = pos.get(edge.b);
-      if (a.col > b.col || (a.col === b.col && a.row > b.row)) [a, b] = [b, a];
-      const gap = gaps[a.col];
-      (a.col === b.col ? gap.loops : gap.across).push({a, b, edge});
-    }
-    function laneWidth(lane, loop, labelSize) {
-      if (!lane.length) return 0;
-      if (!lane.some(line => line.edge.note)) return loop ? 40 : 72;
-      return labelSize + (loop ? 40 : 48);
-    }
-    const height = Math.max(118, ...levels.map(l => l.length * 66 + 20),
-      ...gaps.map(g => 38 * Math.max(g.loops.length, g.across.length) + 12));
-    // Share the space left after the word boxes and the visible ends of
-    // each connector. Allow scrolling only once previews would be too short.
-    const available = byId("link-detail").clientWidth - 48;
-    let fixed = 32 + levels.length * 2 * halfNode, annotated = 0;
-    for (const {loops, across} of gaps) {
-      fixed += laneWidth(loops, true, 0) + laneWidth(across, false, 0);
-      if (loops.some(line => line.edge.note)) annotated++;
-      if (across.some(line => line.edge.note)) annotated++;
-    }
-    const noteWidth = Math.max(72, Math.min(160, Math.floor((available - fixed) / (annotated || 1))));
-    let width = 16;
-    gaps.forEach(({loops, across}, col) => {
-      for (const k of levels[col]) {
-        const p = pos.get(k);
-        p.x = width + halfNode;
-        p.y = height * (p.row + 0.5) / p.count;
-      }
-      width += 2 * halfNode;
-      width += laneWidth(loops, true, noteWidth) + laneWidth(across, false, noteWidth);
-    });
-    width += 16;
-    const scroll = make("div", "link-map");
-    const canvas = make("div", "link-canvas");
-    canvas.style.width = width + "px";
-    canvas.style.height = height + "px";
-    canvas.style.setProperty("--note-width", noteWidth + "px");
-    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    svg.setAttribute("width", width);
-    svg.setAttribute("height", height);
-    svg.setAttribute("aria-hidden", "true");
-    canvas.append(svg);
+  let matches = [], displayed = [], currentGroup;
 
-    function drawLane(lane, loop) {
-      // Separate labels even when two lines would cross at the same midpoint.
-      lane.sort((p, q) => (p.a.y + p.b.y) - (q.a.y + q.b.y));
-      let top = 20;
-      const inset = laneWidth(lane, loop, noteWidth) / 2 + (loop ? 12 : 0);
-      lane.forEach(({a, b, edge}, index) => {
-        const start = a.x + halfNode, end = loop ? start : b.x - halfNode;
-        const x = loop ? start + inset : end - inset;
-        const bottom = height - 20 - 38 * (lane.length - index - 1);
-        const y = Math.min(bottom, Math.max(top, (a.y + b.y) / 2));
-        top = y + 38;
-        const path = document.createElementNS(svg.namespaceURI, "path");
-        const pad = edge.note ? noteWidth * 0.4 : 0;
-        const left = (start + x - pad) / 2, right = (end + x + pad) / 2;
-        const dy = (b.y - a.y) / 4;
-        const curve = loop
-          ? ["C", x, a.y, x, y - dy, x, y, "S", x, b.y, end, b.y]
-          : ["C", left, a.y, left, y, x - pad, y, "H", x + pad, "C", right, y, right, b.y, end, b.y];
-        path.setAttribute("d", ["M", start, a.y, ...curve].join(" "));
-        const lit = connects(edge, focus);
-        path.classList.toggle("lit", lit);
-        svg.append(path);
-        if (!edge.note) return;
-        const preview = edge.note.trim().replace(/\s*\n\s*/g, " · ");
-        const label = make("span", "link-edge-note", preview);
-        label.classList.toggle("lit", lit);
-        label.title = edge.note;
-        label.style.left = x + "px";
-        label.style.top = y + "px";
-        label.onmouseenter = () => path.classList.add("highlight");
-        label.onmouseleave = () => path.classList.remove("highlight");
-        canvas.append(label);
-      });
+  function selectWord(k, scroll = false) {
+    focus = k;
+    for (const card of byId("link-detail").querySelectorAll(".link-word")) {
+      const selected = card.dataset.key === k;
+      card.classList.toggle("selected", selected);
+      card.querySelector(".link-name").setAttribute("aria-pressed", String(selected));
     }
-    for (const {loops, across} of gaps) {
-      drawLane(loops, true);
-      drawLane(across, false);
+    if (scroll) {
+      const selected = byId("link-detail").querySelector(".selected");
+      if (document.activeElement.closest(".link-word, .link-wire")) {
+        selected.querySelector(".link-name").focus({preventScroll:true});
+      }
+      selected.scrollIntoView({block:"nearest"});
     }
-    for (const m of group.members) {
-      const node = button("link-node", m.word, () => {
-        focus = m.key;
-        renderDetail(group);
-      });
-      node.classList.toggle("active", focus === m.key);
-      node.title = m.word + "\n" + glossUI.meaning(m);
-      node.style.left = pos.get(m.key).x + "px";
-      node.style.top = pos.get(m.key).y + "px";
-      canvas.append(node);
-    }
-    scroll.append(canvas);
-    return scroll;
+  }
+
+  function wordCard(m) {
+    const card = make("article", "link-word");
+    card.dataset.key = m.key;
+    const header = make("div", "link-word-head");
+    const name = button("link-name", m.word, () => selectWord(m.key));
+    const tools = make("div", "link-word-tools");
+    tools.append(button("", "发音", () => speakWord(m.word)),
+      button("", "笔记", () => wordNotes.open(m.word)),
+      button("", "＋ 关联", () => open(m.word)));
+    header.append(name, tools);
+    card.append(header, glossUI.renderMember(m));
+    card.onfocusin = () => selectWord(m.key);
+    card.onclick = () => selectWord(m.key);
+    return card;
   }
 
   function renderDetail(group) {
     const pane = byId("link-detail");
-    const selected = group.members.find(m => m.key === focus);
-    const header = make("div", "link-overview");
-    const row = make("div", "link-row");
-    row.append(make("strong", "", selected.word),
-      button("rel-chip", "发音", () => speakWord(selected.word)),
-      button("btn btn-primary btn-sm", "＋ 继续关联", () => open(selected.word)));
-    header.append(row, wordNotes.control(selected.word), make("p", "link-meaning", glossUI.meaning(selected)),
-      graph(group), make("p", "link-caption", "点击单词查看释义或继续关联 · " +
-        group.members.length + " 个单词，" + group.edges.length + " 条关联"));
-    pane.replaceChildren(header);
-    const names = new Map(group.members.map(m => [m.key, m.word]));
-    const edges = [...group.edges].sort((x,y) => Number(connects(y, focus)) - Number(connects(x, focus)));
-    for (const edge of edges) {
-      const a = names.get(edge.a), b = names.get(edge.b);
-      const item = make("div", "link-record");
-      const row = make("div", "link-row");
-      row.append(make("strong", "", a + "  —  " + b),
-        button("text-btn", "编辑关联", () => open(a, b)));
-      item.classList.toggle("lit", connects(edge, focus));
-      item.append(row, make("p", "", edge.note || "还没有说明"));
-      pane.append(item);
+    currentGroup = group;
+    const members = new Map(group.members.map(m => [m.key, m]));
+    // Share the central card when possible. For chains and cycles each row
+    // represents one stored edge so every note has unambiguous endpoints.
+    const hub = group.members.find(m => group.edges.every(edge => connects(edge, m.key)));
+    const board = make("div", "link-board");
+    if (hub) {
+      const first = wordCard(hub);
+      if (group.edges.length > 1) first.classList.add("shared");
+      first.style.gridRow = "1 / span " + group.edges.length;
+      board.append(first);
     }
+    for (const edge of group.edges) {
+      const left = hub || members.get(edge.a);
+      const right = members.get(edge.a === left.key ? edge.b : edge.a);
+      if (!hub) board.append(wordCard(left));
+      const wire = make("div", "link-wire");
+      const note = button("link-label", edge.note || "＋ 添加说明", () => open(left.word, right.word));
+      note.title = "编辑关联 · " + left.word + " — " + right.word;
+      if (edge.note) note.title += "\n" + edge.note;
+      wire.append(note);
+      board.append(wire, wordCard(right));
+    }
+    displayed = [...new Set([...board.querySelectorAll(".link-word")].map(el => el.dataset.key))];
+    pane.replaceChildren(board);
     pane.scrollTop = 0;
-    const node = pane.querySelector(".link-node.active");
-    node.scrollIntoView({block: "nearest", inline: "nearest"});
+    selectWord(focus, true);
+  }
+
+  function handleShortcut(e, id, combo) {
+    const search = byId("link-filter");
+    if (id === "lookup") {
+      e.preventDefault();
+      search.focus();
+      search.select();
+      return;
+    }
+    if (!currentGroup) return;
+    // A custom binding takes precedence over the four navigation aliases.
+    const action = ["speak", "note", "link", "linkEdit", "linkJump"].includes(id);
+    const prev = id === "prev" || (!action && id !== "next" && combo === "ArrowUp");
+    const next = id === "next" || (!action && id !== "prev" && combo === "ArrowDown");
+    if (prev || next) {
+      e.preventDefault();
+      const i = matches.indexOf(currentGroup) + (prev ? -1 : 1);
+      if (matches[i]) byId("link-list").children[i].click();
+      return;
+    }
+    if (!action && (combo === "ArrowLeft" || combo === "ArrowRight")) {
+      e.preventDefault();
+      const i = displayed.indexOf(focus) + (combo === "ArrowLeft" ? -1 : 1);
+      selectWord(displayed[(i + displayed.length) % displayed.length], true);
+      return;
+    }
+    if (!action) return;
+    e.preventDefault();
+    if (e.repeat) return;
+    const word = currentGroup.members.find(m => m.key === focus).word;
+    if (id === "speak") return speakWord(word);
+    if (id === "note") return wordNotes.open(word);
+    if (id === "link") return open(word);
+    const choices = related(currentGroup, focus);
+    if (id === "linkEdit") selectTarget("编辑", other => open(word, other), choices);
+    else selectTarget("跳转", other => selectWord(key(other), true), choices);
   }
 
   function render() {
     const list = byId("link-list"), pane = byId("link-detail");
     const q = key(byId("link-filter").value);
-    const matches = groups.filter(g => g.members.some(m => m.key.includes(q) || key(m.meaning).includes(q) || key(glossUI.meaning(m)).includes(q))
+    matches = groups.filter(g => g.members.some(m => m.key.includes(q) || key(glossUI.meaning(m)).includes(q))
       || g.edges.some(e => key(e.note).includes(q)));
     list.replaceChildren();
     if (!matches.length) {
+      currentGroup = null;
       const empty = make("div", "empty-state");
       empty.append(make("h2", "", q ? "没有匹配的关联" : "还没有自建关联"),
         make("p", "", q ? "换个单词、词义或说明试试。" : "在背词卡片按 L，搜索另一个单词，写下你的联想。"));
@@ -375,29 +326,33 @@ const personalLinks = (() => {
     }
     showToast(remove ? "已解除这条关联" : "已保存到「我的关联」");
   }
+  function selectTarget(action, apply, choices) {
+    const dialog = byId("link-jump-dialog");
+    const list = byId("link-jump-list");
+    if (!choices && byId("meaning-body").inert) return showToast("请先显示中文，再" + action + "关联词");
+    choices ??= targets;
+    if (!choices.length) return showToast("当前单词没有自建关联");
+    if (choices.length === 1) return apply(choices[0].word);
+    byId("link-jump-title").textContent = "选择要" + action + "的关联词";
+    byId("link-jump-help").textContent = "↑ ↓ 选择，Enter " + action + "，数字 1–9 直接选择";
+    list.replaceChildren();
+    choices.forEach(({word, note}, i) => {
+      const row = button("link-choice", "", () => {
+        dialog.close();
+        apply(word);
+      });
+      if (i < 9) row.append(make("kbd", "", String(i + 1)));
+      row.append(make("strong", "", word));
+      if (note) row.append(make("span", "card-pair-note", note));
+      list.append(row);
+    });
+    dialog.showModal();
+    list.firstElementChild.focus();
+  }
+
   function bindCardActions(jump) {
     const dialog = byId("link-jump-dialog");
     const list = byId("link-jump-list");
-    function selectTarget(action, apply) {
-      if (byId("meaning-body").inert) return showToast("请先显示中文，再" + action + "关联词");
-      if (!targets.length) return showToast("当前单词没有自建关联");
-      if (targets.length === 1) return apply(targets[0].word);
-      byId("link-jump-title").textContent = "选择要" + action + "的关联词";
-      byId("link-jump-help").textContent = "↑ ↓ 选择，Enter " + action + "，数字 1–9 直接选择";
-      list.replaceChildren();
-      targets.forEach(({word, note}, i) => {
-        const row = button("link-choice", "", () => {
-          dialog.close();
-          apply(word);
-        });
-        if (i < 9) row.append(make("kbd", "", String(i + 1)));
-        row.append(make("strong", "", word));
-        if (note) row.append(make("span", "card-pair-note", note));
-        list.append(row);
-      });
-      dialog.showModal();
-      list.firstElementChild.focus();
-    }
     byId("link-jump").onclick = () => selectTarget("跳转", jump);
     byId("link-edit").onclick = () => {
       const word = currentCard().head_word;
@@ -437,14 +392,18 @@ const personalLinks = (() => {
       render();
     };
     byId("link-filter").oninput = render;
-    window.addEventListener("resize", () => {
-      const map = byId("link-detail").querySelector(".link-map");
-      if (!mine || state.activeTab !== "relations" || !map) return;
-      const next = graph(groupOf(focus));
-      const {scrollLeft, scrollTop} = map;
-      map.replaceWith(next);
-      next.scrollTo(scrollLeft, scrollTop);
-    });
+    const filter = byId("link-filter");
+    filter.onkeydown = e => {
+      if (e.isComposing || e.keyCode === 229) return;
+      if (e.key === "Escape" || e.key === "Enter") {
+        e.preventDefault();
+        if (e.key === "Escape") {
+          filter.value = "";
+          render();
+        }
+        filter.blur();
+      }
+    };
     const dialog = byId("link-dialog");
     let composing = false;
     dialog.onclose = () => {
@@ -512,5 +471,5 @@ const personalLinks = (() => {
       showToast("读取自建关联失败，请检查 data/associations.db。");
     }
   }
-  return {init, card, setMode, controls, render, active: () => mine};
+  return {init, card, setMode, controls, render, handleShortcut, active: () => mine};
 })();

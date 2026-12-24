@@ -1,0 +1,386 @@
+{
+  "opportunist": {
+    "core": "",
+    "main": [
+      ["n", "机会主义者，投机者"]
+    ],
+    "extra": []
+  },
+  "opportunistic": {
+    "core": "",
+    "main": [
+      ["adj", "机会主义的，投机取巧的"],
+      ["adj", "机会性的（如乘虚而入的感染）"]
+    ],
+    "extra": []
+  },
+  "oppositely": {
+    "core": "",
+    "main": [
+      ["adv", "相反地，相对地"]
+    ],
+    "extra": []
+  },
+  "opposition": {
+    "core": "",
+    "main": [
+      ["n", "反对，反抗"],
+      ["n", "反对党，对手"],
+      ["n", "对立，相反"]
+    ],
+    "extra": []
+  },
+  "oppressive": {
+    "core": "",
+    "main": [
+      ["adj", "压迫性的，专制的"],
+      ["adj", "闷热的，沉重压抑的"]
+    ],
+    "extra": []
+  },
+  "opprobrious": {
+    "core": "",
+    "main": [
+      ["adj", "辱骂的，恶言相向的"],
+      ["adj", "可耻的，该受谴责的"]
+    ],
+    "extra": []
+  },
+  "opprobrium": {
+    "core": "",
+    "main": [
+      ["n", "耻辱，污名"],
+      ["n", "公开谴责，辱骂"]
+    ],
+    "extra": []
+  },
+  "optimal": {
+    "core": "",
+    "main": [
+      ["adj", "最佳的，最理想的"]
+    ],
+    "extra": []
+  },
+  "optimization": {
+    "core": "",
+    "main": [
+      ["n", "优化，最优化"]
+    ],
+    "extra": []
+  },
+  "optometrist": {
+    "core": "",
+    "main": [
+      ["n", "验光师"]
+    ],
+    "extra": []
+  },
+  "opulence": {
+    "core": "",
+    "main": [
+      ["n", "富裕，奢华，丰裕"]
+    ],
+    "extra": []
+  },
+  "opulent": {
+    "core": "",
+    "main": [
+      ["adj", "富裕的，奢华的"],
+      ["adj", "丰饶的，繁茂的"]
+    ],
+    "extra": []
+  },
+  "oracle": {
+    "core": "",
+    "main": [
+      ["n", "神谕，预言"],
+      ["n", "神使，权威智者"]
+    ],
+    "extra": []
+  },
+  "oracular": {
+    "core": "",
+    "main": [
+      ["adj", "神谕般的，神秘难解的"],
+      ["adj", "武断权威的"]
+    ],
+    "extra": []
+  },
+  "oration": {
+    "core": "",
+    "main": [
+      ["n", "正式演说，致辞"]
+    ],
+    "extra": []
+  },
+  "oratorio": {
+    "core": "",
+    "main": [
+      ["n", "清唱剧，神剧"]
+    ],
+    "extra": []
+  },
+  "oratory": {
+    "core": "",
+    "main": [
+      ["n", "演讲术，雄辩术"],
+      ["n", "演说，雄辩"]
+    ],
+    "extra": []
+  },
+  "orbital": {
+    "core": "",
+    "main": [
+      ["adj", "轨道的"],
+      ["adj", "眼眶的（医学）"],
+      ["n", "轨道（电子轨道）"]
+    ],
+    "extra": []
+  },
+  "orchestic": {
+    "core": "",
+    "main": [
+      ["adj", "舞蹈的"]
+    ],
+    "extra": []
+  },
+  "orchestral": {
+    "core": "",
+    "main": [
+      ["adj", "管弦乐的，管弦乐队的"]
+    ],
+    "extra": []
+  },
+  "orchid": {
+    "core": "",
+    "main": [
+      ["n", "兰花，兰科植物"]
+    ],
+    "extra": []
+  },
+  "ordain": {
+    "core": "",
+    "main": [
+      ["v", "授予神职，任命为牧师"],
+      ["v", "下令规定，注定"]
+    ],
+    "extra": []
+  },
+  "ordeal": {
+    "core": "",
+    "main": [
+      ["n", "严酷考验，痛苦经历，折磨"]
+    ],
+    "extra": []
+  },
+  "ordinance": {
+    "core": "",
+    "main": [
+      ["n", "法令，地方法规，条例"]
+    ],
+    "extra": []
+  },
+  "ordination": {
+    "core": "",
+    "main": [
+      ["n", "授圣职仪式（宗教）"],
+      ["n", "分类，排序"]
+    ],
+    "extra": []
+  },
+  "ordnance": {
+    "core": "",
+    "main": [
+      ["n", "军械，弹药，大炮"]
+    ],
+    "extra": []
+  },
+  "oregon": {
+    "core": "",
+    "main": [
+      ["n", "俄勒冈州（美国，首字母通常大写）"]
+    ],
+    "extra": []
+  },
+  "orexis": {
+    "core": "",
+    "main": [
+      ["n", "食欲，欲望"]
+    ],
+    "extra": []
+  },
+  "organically": {
+    "core": "",
+    "main": [
+      ["adv", "有机地"],
+      ["adv", "自然形成地，协调一致地"]
+    ],
+    "extra": []
+  },
+  "organizational": {
+    "core": "",
+    "main": [
+      ["adj", "组织的，机构的"]
+    ],
+    "extra": []
+  },
+  "orgulous": {
+    "core": "",
+    "main": [
+      ["adj", "高傲的，骄傲的"]
+    ],
+    "extra": []
+  },
+  "orientate": {
+    "core": "",
+    "main": [
+      ["v", "确定方向，定位"],
+      ["v", "使适应，朝向"]
+    ],
+    "extra": []
+  },
+  "orifice": {
+    "core": "",
+    "main": [
+      ["n", "孔口，开孔"]
+    ],
+    "extra": []
+  },
+  "originality": {
+    "core": "",
+    "main": [
+      ["n", "独创性，新意"]
+    ],
+    "extra": []
+  },
+  "originally": {
+    "core": "",
+    "main": [
+      ["adv", "最初，原本"],
+      ["adv", "独创地"]
+    ],
+    "extra": []
+  },
+  "originator": {
+    "core": "",
+    "main": [
+      ["n", "创始人，发起人，首创者"]
+    ],
+    "extra": []
+  },
+  "orleans": {
+    "core": "",
+    "main": [
+      ["n", "奥尔良（法国城市，首字母通常大写）"]
+    ],
+    "extra": []
+  },
+  "ornamentation": {
+    "core": "",
+    "main": [
+      ["n", "装饰，修饰，纹饰"]
+    ],
+    "extra": []
+  },
+  "ornate": {
+    "core": "",
+    "main": [
+      ["adj", "华丽的，精雕细琢的"],
+      ["adj", "词藻绚丽的"]
+    ],
+    "extra": []
+  },
+  "ornery": {
+    "core": "",
+    "main": [
+      ["adj", "脾气暴躁的，爱唱反调的（非正式）"]
+    ],
+    "extra": []
+  },
+  "ornithology": {
+    "core": "",
+    "main": [
+      ["n", "鸟类学"]
+    ],
+    "extra": []
+  },
+  "orogeny": {
+    "core": "",
+    "main": [
+      ["n", "造山运动，造山作用"]
+    ],
+    "extra": []
+  },
+  "orotund": {
+    "core": "",
+    "main": [
+      ["adj", "洪亮共鸣的（嗓音）"],
+      ["adj", "浮夸做作的（文风）"]
+    ],
+    "extra": []
+  },
+  "orphanage": {
+    "core": "",
+    "main": [
+      ["n", "孤儿院"]
+    ],
+    "extra": []
+  },
+  "orthodontics": {
+    "core": "",
+    "main": [
+      ["n", "正畸学，牙齿矫正"]
+    ],
+    "extra": []
+  },
+  "orthodoxy": {
+    "core": "",
+    "main": [
+      [
+        "n",
+        "正统观念，公认的做法"
+      ],
+      [
+        "n",
+        "对正统教义的信奉"
+      ]
+    ],
+    "extra": [
+      [
+        "n",
+        "东正教（首字母大写）"
+      ]
+    ]
+  },
+  "orthopedics": {
+    "core": "",
+    "main": [
+      ["n", "骨科，矫形外科"]
+    ],
+    "extra": []
+  },
+  "orthopteran": {
+    "core": "",
+    "main": [
+      ["n", "直翅目昆虫"],
+      ["adj", "直翅目的"]
+    ],
+    "extra": []
+  },
+  "oscillate": {
+    "core": "",
+    "main": [
+      ["v", "摆动，振荡"],
+      ["v", "摇摆不定，犹豫"]
+    ],
+    "extra": []
+  },
+  "oscillation": {
+    "core": "",
+    "main": [
+      ["n", "振荡，摆动"],
+      ["n", "摇摆，波动"]
+    ],
+    "extra": []
+  }
+}

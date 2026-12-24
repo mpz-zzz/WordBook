@@ -1,0 +1,303 @@
+{
+  "unrestricted": {
+    "core": "",
+    "main": [["adj", "无限制的，自由的"]],
+    "extra": []
+  },
+  "unruly": {
+    "core": "",
+    "main": [
+      ["adj", "不守规矩的，难以管束的"],
+      ["adj", "散乱难梳的（头发等）"]
+    ],
+    "extra": []
+  },
+  "unsafe": {
+    "core": "",
+    "main": [["adj", "不安全的，危险的"]],
+    "extra": []
+  },
+  "unsatisfactory": {
+    "core": "",
+    "main": [["adj", "令人不满意的，不合格的"]],
+    "extra": []
+  },
+  "unscathed": {
+    "core": "",
+    "main": [["adj", "未受伤的，安然无恙的，未受损害的"]],
+    "extra": []
+  },
+  "unschooled": {
+    "core": "",
+    "main": [["adj", "未受过正式教育的，缺乏训练的"]],
+    "extra": []
+  },
+  "unscrupulous": {
+    "core": "",
+    "main": [["adj", "肆无忌惮的，不择手段的，缺乏道德底线的"]],
+    "extra": []
+  },
+  "unseemly": {
+    "core": "",
+    "main": [["adj", "不体面的，不得体的，不合礼仪的"]],
+    "extra": []
+  },
+  "unseen": {
+    "core": "",
+    "main": [["adj", "未被看见的，隐蔽的，看不见的"]],
+    "extra": []
+  },
+  "unselective": {
+    "core": "",
+    "main": [["adj", "不加选择的，没有挑剔的"]],
+    "extra": []
+  },
+  "unselfish": {
+    "core": "",
+    "main": [["adj", "无私的，不自私的，慷慨的"]],
+    "extra": []
+  },
+  "unsettle": {
+    "core": "",
+    "main": [["v", "使不安，扰乱，动摇"]],
+    "extra": []
+  },
+  "unskilled": {
+    "core": "",
+    "main": [
+      ["adj", "无需特殊技能的，非熟练的（劳动等）"],
+      ["adj", "不熟练的，拙劣的"]
+    ],
+    "extra": []
+  },
+  "unsophisticated": {
+    "core": "",
+    "main": [
+      ["adj", "不谙世故的，单纯的"],
+      ["adj", "简单的，不复杂的（工具、方法等）"]
+    ],
+    "extra": []
+  },
+  "unspecified": {
+    "core": "",
+    "main": [["adj", "未明确说明的，未指明的"]],
+    "extra": []
+  },
+  "unspoiled": {
+    "core": "",
+    "main": [
+      ["adj", "未遭破坏的，保持原貌的（风光等）"],
+      ["adj", "未被宠坏的，未变质的"]
+    ],
+    "extra": []
+  },
+  "unspotted": {
+    "core": "",
+    "main": [["adj", "无污点的，清白的，无瑕疵的"]],
+    "extra": []
+  },
+  "unstable": {
+    "core": "",
+    "main": [
+      ["adj", "不稳定的，不牢固的"],
+      ["adj", "易变的，情绪不稳的"]
+    ],
+    "extra": []
+  },
+  "unstudied": {
+    "core": "",
+    "main": [
+      ["adj", "自然流露的，不矫揉造作的"],
+      ["adj", "未经学习的，缺乏某领域知识的"]
+    ],
+    "extra": []
+  },
+  "unsubstantiated": {
+    "core": "",
+    "main": [["adj", "未经证实的，缺乏依据的"]],
+    "extra": []
+  },
+  "unsuccessful": {
+    "core": "",
+    "main": [["adj", "不成功的，失败的"]],
+    "extra": []
+  },
+  "unsuitable": {
+    "core": "",
+    "main": [["adj", "不适宜的，不合适的"]],
+    "extra": []
+  },
+  "unsung": {
+    "core": "",
+    "main": [["adj", "未被赞颂的，默默无闻的"]],
+    "extra": []
+  },
+  "unsure": {
+    "core": "",
+    "main": [
+      ["adj", "不确定的，没把握的"],
+      ["adj", "缺乏自信的"]
+    ],
+    "extra": []
+  },
+  "unsureness": {
+    "core": "",
+    "main": [["n", "不确定，缺乏把握，不自信"]],
+    "extra": []
+  },
+  "unsuspected": {
+    "core": "",
+    "main": [
+      ["adj", "未曾料到的，不为人知的"],
+      ["adj", "未受怀疑的"]
+    ],
+    "extra": []
+  },
+  "untapped": {
+    "core": "",
+    "main": [
+      ["adj", "未开发的，未利用的（资源、潜力等）"],
+      ["adj", "未开封的（桶等）"]
+    ],
+    "extra": []
+  },
+  "untimely": {
+    "core": "",
+    "main": [
+      ["adj", "不合时宜的，过早发生的"],
+      ["adv", "不合时宜地，过早地"]
+    ],
+    "extra": []
+  },
+  "untold": {
+    "core": "",
+    "main": [
+      ["adj", "数不清的，难以估量的"],
+      ["adj", "未说出口的，未透露的"]
+    ],
+    "extra": []
+  },
+  "untouched": {
+    "core": "",
+    "main": [
+      ["adj", "未受影响的，原封不动的"],
+      ["adj", "未被触碰的，未被利用的"]
+    ],
+    "extra": []
+  },
+  "untoward": {
+    "core": "",
+    "main": [
+      ["adj", "意外的，不顺心的，不幸的"],
+      ["adj", "不得体的，倔强的（古旧）"]
+    ],
+    "extra": []
+  },
+  "untraditional": {
+    "core": "",
+    "main": [["adj", "非传统的，不循惯例的"]],
+    "extra": []
+  },
+  "untreated": {
+    "core": "",
+    "main": [
+      ["adj", "未经治疗的（疾病、伤势等）"],
+      ["adj", "未经处理的（污水、材料等）"]
+    ],
+    "extra": []
+  },
+  "untrue": {
+    "core": "",
+    "main": [
+      ["adj", "不真实的，虚假的"],
+      ["adj", "不忠实的（书面语）"]
+    ],
+    "extra": []
+  },
+  "untwist": {
+    "core": "",
+    "main": [["v", "解开，拆开（拧紧的绳、线等）"]],
+    "extra": []
+  },
+  "unusable": {
+    "core": "",
+    "main": [["adj", "不能用的，无法使用的"]],
+    "extra": []
+  },
+  "unused": {
+    "core": "",
+    "main": [
+      ["adj", "未使用的，闲置的"],
+      ["adj", "不习惯的"]
+    ],
+    "extra": []
+  },
+  "unverified": {
+    "core": "",
+    "main": [["adj", "未经核实的，未经证实的"]],
+    "extra": []
+  },
+  "unversed": {
+    "core": "",
+    "main": [["adj", "不精通的，缺乏经验的"]],
+    "extra": []
+  },
+  "unwary": {
+    "core": "",
+    "main": [["adj", "疏忽大意的，缺乏警惕的，易上当的"]],
+    "extra": []
+  },
+  "unwelcome": {
+    "core": "",
+    "main": [["adj", "不受欢迎的，令人不快的"]],
+    "extra": []
+  },
+  "unwell": {
+    "core": "",
+    "main": [["adj", "身体不适的，生病的"]],
+    "extra": []
+  },
+  "unwieldy": {
+    "core": "",
+    "main": [
+      ["adj", "笨重的，难以搬运或使用的"],
+      ["adj", "庞大低效的，难管理的（机构、制度等）"]
+    ],
+    "extra": []
+  },
+  "unwilling": {
+    "core": "",
+    "main": [["adj", "不愿意的，不情愿的，勉强的"]],
+    "extra": []
+  },
+  "unwillingly": {
+    "core": "",
+    "main": [["adv", "不情愿地，勉强地"]],
+    "extra": []
+  },
+  "unwillingness": {
+    "core": "",
+    "main": [["n", "不愿意，不情愿"]],
+    "extra": []
+  },
+  "unwitting": {
+    "core": "",
+    "main": [["adj", "不知情的，无意的，无心造成的"]],
+    "extra": []
+  },
+  "upbraid": {
+    "core": "",
+    "main": [["v", "斥责，责骂，严厉指责"]],
+    "extra": []
+  },
+  "upbringing": {
+    "core": "",
+    "main": [["n", "抚养，养育，家教"]],
+    "extra": []
+  },
+  "upcoming": {
+    "core": "",
+    "main": [["adj", "即将到来的，即将发生的"]],
+    "extra": []
+  }
+}

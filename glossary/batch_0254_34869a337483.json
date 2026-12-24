@@ -1,0 +1,378 @@
+{
+  "percolate": {
+    "core": "",
+    "main": [
+      ["v", "渗透，渗滤"],
+      ["v", "逐渐传开（消息、想法等）"],
+      ["v", "煮咖啡（用渗滤壶）"],
+      ["n", "滤液"]
+    ],
+    "extra": []
+  },
+  "percussion": {
+    "core": "",
+    "main": [
+      ["n", "打击乐器（总称）"],
+      ["n", "碰撞，叩击"],
+      ["n", "叩诊（医学）"]
+    ],
+    "extra": []
+  },
+  "percussionist": {
+    "core": "",
+    "main": [
+      ["n", "打击乐手"]
+    ],
+    "extra": []
+  },
+  "percussive": {
+    "core": "",
+    "main": [
+      ["adj", "打击乐的，敲击声似的"],
+      ["adj", "有冲击力的"]
+    ],
+    "extra": []
+  },
+  "peregrination": {
+    "core": "",
+    "main": [
+      ["n", "长途游历，漫游"]
+    ],
+    "extra": []
+  },
+  "peregrine": {
+    "core": "",
+    "main": [
+      ["n", "游隼"],
+      ["adj", "外来的，迁徙的"]
+    ],
+    "extra": []
+  },
+  "peremptory": {
+    "core": "",
+    "main": [
+      ["adj", "断然的，不容置疑的"],
+      ["adj", "专横的，命令口吻的"]
+    ],
+    "extra": []
+  },
+  "perennial": {
+    "core": "",
+    "main": [
+      ["adj", "长期存在的，反复出现的"],
+      ["adj", "多年生的（植物）"],
+      ["n", "多年生植物"]
+    ],
+    "extra": []
+  },
+  "perfectionist": {
+    "core": "",
+    "main": [
+      ["n", "完美主义者"]
+    ],
+    "extra": []
+  },
+  "perfectly": {
+    "core": "",
+    "main": [
+      ["adv", "完全地，十分"],
+      ["adv", "完美地"]
+    ],
+    "extra": []
+  },
+  "perfidious": {
+    "core": "",
+    "main": [
+      ["adj", "背信弃义的，不忠的"]
+    ],
+    "extra": []
+  },
+  "perfidy": {
+    "core": "",
+    "main": [
+      ["n", "背信弃义，背叛"]
+    ],
+    "extra": []
+  },
+  "perforate": {
+    "core": "",
+    "main": [
+      ["v", "穿孔，打孔，刺穿"],
+      ["adj", "有孔的，穿孔的"]
+    ],
+    "extra": []
+  },
+  "performer": {
+    "core": "",
+    "main": [
+      ["n", "表演者，艺人"],
+      ["n", "执行者，表现者"]
+    ],
+    "extra": []
+  },
+  "perfunctory": {
+    "core": "",
+    "main": [
+      ["adj", "敷衍的，草率例行的"]
+    ],
+    "extra": []
+  },
+  "pergola": {
+    "core": "",
+    "main": [
+      ["n", "花架，凉棚（攀援植物棚架）"]
+    ],
+    "extra": []
+  },
+  "pericope": {
+    "core": "",
+    "main": [
+      ["n", "选段（尤指圣经诵读选段）"]
+    ],
+    "extra": []
+  },
+  "perigee": {
+    "core": "",
+    "main": [
+      ["n", "近地点（天文）"]
+    ],
+    "extra": []
+  },
+  "perilous": {
+    "core": "",
+    "main": [
+      ["adj", "极其危险的，险恶的"]
+    ],
+    "extra": []
+  },
+  "periodically": {
+    "core": "",
+    "main": [
+      ["adv", "定期地，周期性地"],
+      ["adv", "不时地，偶尔"]
+    ],
+    "extra": []
+  },
+  "periodization": {
+    "core": "",
+    "main": [
+      ["n", "分期，时期划分"]
+    ],
+    "extra": []
+  },
+  "peripatetic": {
+    "core": "",
+    "main": [
+      ["adj", "四处巡回的，流动的"],
+      ["adj", "逍遥学派的（常大写）"],
+      ["n", "流动工作者，漫游者"]
+    ],
+    "extra": []
+  },
+  "periphery": {
+    "core": "",
+    "main": [
+      ["n", "外围，边缘地带"],
+      ["n", "圆周，周界"]
+    ],
+    "extra": []
+  },
+  "periphrasis": {
+    "core": "",
+    "main": [
+      ["n", "迂回表达，委婉措辞"]
+    ],
+    "extra": []
+  },
+  "periphrastic": {
+    "core": "",
+    "main": [
+      ["adj", "迂回表达的，冗长绕弯的"]
+    ],
+    "extra": []
+  },
+  "periscope": {
+    "core": "",
+    "main": [
+      ["n", "潜望镜"]
+    ],
+    "extra": []
+  },
+  "perishable": {
+    "core": "",
+    "main": [
+      ["adj", "易腐坏的，易变质的"],
+      ["n", "易腐品（常用复数）"]
+    ],
+    "extra": []
+  },
+  "perishing": {
+    "core": "",
+    "main": [
+      ["adj", "讨厌的，该死的（英式非正式）"],
+      ["adj", "极冷的，刺骨的（英式非正式）"]
+    ],
+    "extra": []
+  },
+  "perjure": {
+    "core": "",
+    "main": [
+      ["v", "作伪证，发假誓"]
+    ],
+    "extra": []
+  },
+  "perjury": {
+    "core": "",
+    "main": [
+      ["n", "伪证罪，作伪证"]
+    ],
+    "extra": []
+  },
+  "perky": {
+    "core": "",
+    "main": [
+      ["adj", "活泼精神的，轻快自信的"]
+    ],
+    "extra": []
+  },
+  "perm": {
+    "core": "",
+    "main": [
+      ["v", "烫发"],
+      ["n", "烫发，卷发"]
+    ],
+    "extra": []
+  },
+  "permafrost": {
+    "core": "",
+    "main": [
+      ["n", "永久冻土，永冻层"]
+    ],
+    "extra": []
+  },
+  "permanence": {
+    "core": "",
+    "main": [
+      ["n", "永久，持久性"]
+    ],
+    "extra": []
+  },
+  "permeability": {
+    "core": "",
+    "main": [
+      ["n", "渗透性，透水性"],
+      ["n", "磁导率（物理）"]
+    ],
+    "extra": []
+  },
+  "permeable": {
+    "core": "",
+    "main": [
+      ["adj", "可渗透的，透水的，透气的"]
+    ],
+    "extra": []
+  },
+  "permian": {
+    "core": "",
+    "main": [
+      ["n", "二叠纪（首字母通常大写）"],
+      ["adj", "二叠纪的（首字母通常大写）"]
+    ],
+    "extra": []
+  },
+  "permineralization": {
+    "core": "",
+    "main": [
+      ["n", "矿化作用，完全矿化（古生物）"]
+    ],
+    "extra": []
+  },
+  "permissible": {
+    "core": "",
+    "main": [
+      ["adj", "允许的，容许的"]
+    ],
+    "extra": []
+  },
+  "permissive": {
+    "core": "",
+    "main": [
+      ["adj", "放任的，纵容的，宽纵的"],
+      ["adj", "许可性的，可选择的"]
+    ],
+    "extra": []
+  },
+  "permutation": {
+    "core": "",
+    "main": [
+      ["n", "排列，置换（数学）"],
+      ["n", "组合方式，变化形式"]
+    ],
+    "extra": []
+  },
+  "permute": {
+    "core": "",
+    "main": [
+      ["v", "排列，置换，变更顺序"]
+    ],
+    "extra": []
+  },
+  "pernicious": {
+    "core": "",
+    "main": [
+      ["adj", "极具危害的，恶性的"]
+    ],
+    "extra": []
+  },
+  "pernoctation": {
+    "core": "",
+    "main": [
+      ["n", "通宵不眠，彻夜祈祷"]
+    ],
+    "extra": []
+  },
+  "peroration": {
+    "core": "",
+    "main": [
+      ["n", "结束语，结语（演讲）"],
+      ["n", "高谈阔论，长篇演讲"]
+    ],
+    "extra": []
+  },
+  "perpend": {
+    "core": "",
+    "main": [
+      ["v", "细思，慎重考虑"]
+    ],
+    "extra": []
+  },
+  "perpetrate": {
+    "core": "",
+    "main": [
+      ["v", "犯（罪），干（坏事）"]
+    ],
+    "extra": []
+  },
+  "perpetuate": {
+    "core": "",
+    "main": [
+      ["v", "使持续，使永存"]
+    ],
+    "extra": []
+  },
+  "perpetuity": {
+    "core": "",
+    "main": [
+      ["n", "永恒，永久"],
+      ["n", "永续年金（金融）"]
+    ],
+    "extra": []
+  },
+  "perplexed": {
+    "core": "",
+    "main": [
+      ["adj", "困惑的，茫然不知所措的"]
+    ],
+    "extra": []
+  }
+}

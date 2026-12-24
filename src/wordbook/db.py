@@ -606,6 +606,28 @@ class VocabDB:
             "words": [_row_to_word(r) for r in word_rows],
         }
 
+    def card_relations(self, changed_word: int | None = None) -> list[tuple]:
+        """Compact card index. Membership is fixed, but deferring changes the visible title and count."""
+        where = ""
+        params = ()
+        if changed_word is not None:
+            where = "WHERE c.id IN (SELECT cluster_id FROM word_cluster_members WHERE word_id = ?)"
+            params = (changed_word,)
+        # Keep even singleton and empty groups so undo can restore them without rebuilding the index.
+        sql = f"""
+            SELECT c.id, c.cluster_type,
+                   COALESCE(MAX(CASE WHEN w.head_word = c.title THEN c.title END), MIN(w.head_word)),
+                   COUNT(w.id), GROUP_CONCAT(m.word_id)
+            FROM word_clusters c
+            JOIN word_cluster_members m ON m.cluster_id = c.id
+            LEFT JOIN deferred_words d ON d.word_id = m.word_id
+            LEFT JOIN words w ON w.id = m.word_id AND d.word_id IS NULL
+            {where}
+            GROUP BY c.id
+        """
+        with self._connect() as conn:
+            return [tuple(row) for row in conn.execute(sql, params)]
+
     def get_word_clusters(self, word_id: int) -> list[dict[str, Any]]:
         """Return all clusters that include the given word_id."""
         sql = f"""

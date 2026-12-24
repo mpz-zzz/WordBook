@@ -1,0 +1,378 @@
+{
+  "muffle": {
+    "core": "",
+    "main": [
+      ["v", "捂住，减弱（声音等）"],
+      ["v", "包裹，围暖"]
+    ],
+    "extra": []
+  },
+  "muffler": {
+    "core": "",
+    "main": [
+      ["n", "消声器（汽车，美式）"],
+      ["n", "围巾（英式）"]
+    ],
+    "extra": []
+  },
+  "muggy": {
+    "core": "",
+    "main": [
+      ["adj", "闷热的，潮湿闷人的"]
+    ],
+    "extra": []
+  },
+  "mulberry": {
+    "core": "",
+    "main": [
+      ["n", "桑树"],
+      ["n", "桑葚"]
+    ],
+    "extra": []
+  },
+  "mule": {
+    "core": "",
+    "main": [
+      ["n", "骡子"],
+      ["n", "固执倔强的人"]
+    ],
+    "extra": []
+  },
+  "multicellular": {
+    "core": "",
+    "main": [
+      ["adj", "多细胞的"]
+    ],
+    "extra": []
+  },
+  "multidirectional": {
+    "core": "",
+    "main": [
+      ["adj", "多方向的，多向的"]
+    ],
+    "extra": []
+  },
+  "multifaceted": {
+    "core": "",
+    "main": [
+      ["adj", "多层面的，多方面的"]
+    ],
+    "extra": []
+  },
+  "multifarious": {
+    "core": "",
+    "main": [
+      ["adj", "多种多样的，各式各样的"]
+    ],
+    "extra": []
+  },
+  "multifunctional": {
+    "core": "",
+    "main": [
+      ["adj", "多功能的"]
+    ],
+    "extra": []
+  },
+  "multilateral": {
+    "core": "",
+    "main": [
+      ["adj", "多边的，多方参与的"]
+    ],
+    "extra": []
+  },
+  "multiplicity": {
+    "core": "",
+    "main": [
+      ["n", "多样性，众多"],
+      ["n", "多重性"]
+    ],
+    "extra": []
+  },
+  "multipurpose": {
+    "core": "",
+    "main": [
+      ["adj", "多用途的，通用的"]
+    ],
+    "extra": []
+  },
+  "multistory": {
+    "core": "",
+    "main": [
+      ["adj", "多层的（建筑物）"]
+    ],
+    "extra": []
+  },
+  "multivolume": {
+    "core": "",
+    "main": [
+      ["adj", "多卷的（书籍等）"]
+    ],
+    "extra": []
+  },
+  "mum": {
+    "core": "",
+    "main": [
+      ["adj", "沉默的，守口如瓶的"],
+      ["n", "妈妈（英式非正式）"],
+      ["n", "菊花（美式非正式）"]
+    ],
+    "extra": []
+  },
+  "mumpish": {
+    "core": "",
+    "main": [
+      ["adj", "愠怒的，闷闷不乐的"]
+    ],
+    "extra": []
+  },
+  "mundane": {
+    "core": "",
+    "main": [
+      ["adj", "平淡乏味的，日常的"],
+      ["adj", "世俗的，现世的"]
+    ],
+    "extra": []
+  },
+  "munificent": {
+    "core": "",
+    "main": [
+      ["adj", "极其慷慨的，丰厚的"]
+    ],
+    "extra": []
+  },
+  "munitions": {
+    "core": "",
+    "main": [
+      ["n", "军火，军需品（常用复数）"]
+    ],
+    "extra": []
+  },
+  "mural": {
+    "core": "",
+    "main": [
+      ["n", "壁画"],
+      ["adj", "墙壁的，壁画的"]
+    ],
+    "extra": []
+  },
+  "murky": {
+    "core": "",
+    "main": [
+      ["adj", "浑浊昏暗的，阴沉的"],
+      ["adj", "含糊不清的，暗昧的"]
+    ],
+    "extra": []
+  },
+  "muscology": {
+    "core": "",
+    "main": [
+      ["n", "苔藓学"]
+    ],
+    "extra": []
+  },
+  "muscularly": {
+    "core": "",
+    "main": [
+      ["adv", "肌肉发达地，强壮地"],
+      ["adv", "在肌肉方面"]
+    ],
+    "extra": []
+  },
+  "mushy": {
+    "core": "",
+    "main": [
+      ["adj", "糊状的，软烂的"],
+      ["adj", "过于感伤的，矫情的"]
+    ],
+    "extra": []
+  },
+  "musicologist": {
+    "core": "",
+    "main": [
+      ["n", "音乐学家"]
+    ],
+    "extra": []
+  },
+  "mussel": {
+    "core": "",
+    "main": [
+      ["n", "贻贝，青口贝"],
+      ["n", "淡水蚌"]
+    ],
+    "extra": []
+  },
+  "muster": {
+    "core": "",
+    "main": [
+      ["v", "召集，集合"],
+      ["v", "鼓起，汇聚（勇气、力量等）"],
+      ["n", "集合，检阅"]
+    ],
+    "extra": []
+  },
+  "mutation": {
+    "core": "",
+    "main": [
+      ["n", "突变，变异（基因）"],
+      ["n", "变化，演变"]
+    ],
+    "extra": []
+  },
+  "mutilate": {
+    "core": "",
+    "main": [
+      ["v", "残害，毁伤（身体等）"],
+      ["v", "严重毁坏，篡改（作品等）"]
+    ],
+    "extra": []
+  },
+  "mutineer": {
+    "core": "",
+    "main": [
+      ["n", "叛变者，反叛者"]
+    ],
+    "extra": []
+  },
+  "mutinous": {
+    "core": "",
+    "main": [
+      ["adj", "叛逆的，不服从的，叛变的"]
+    ],
+    "extra": []
+  },
+  "mutoscope": {
+    "core": "",
+    "main": [
+      ["n", "手摇活动电影机（早期装置）"]
+    ],
+    "extra": []
+  },
+  "mutualism": {
+    "core": "",
+    "main": [
+      ["n", "互利共生（生物）"],
+      ["n", "互助论"]
+    ],
+    "extra": []
+  },
+  "mutuality": {
+    "core": "",
+    "main": [
+      ["n", "相互性，相互关系"]
+    ],
+    "extra": []
+  },
+  "mutually": {
+    "core": "",
+    "main": [
+      ["adv", "互相地，彼此"]
+    ],
+    "extra": []
+  },
+  "muzzy": {
+    "core": "",
+    "main": [
+      ["adj", "头昏眼花的，神志模糊的"],
+      ["adj", "模糊不清的"]
+    ],
+    "extra": []
+  },
+  "myalgia": {
+    "core": "",
+    "main": [
+      ["n", "肌痛，肌肉疼痛"]
+    ],
+    "extra": []
+  },
+  "mycology": {
+    "core": "",
+    "main": [
+      ["n", "真菌学"]
+    ],
+    "extra": []
+  },
+  "myopia": {
+    "core": "",
+    "main": [
+      ["n", "近视"],
+      ["n", "目光短浅，缺乏远见"]
+    ],
+    "extra": []
+  },
+  "myriad": {
+    "core": "",
+    "main": [
+      ["n", "无数，大量"],
+      ["adj", "无数的，种种的"]
+    ],
+    "extra": []
+  },
+  "mysteriously": {
+    "core": "",
+    "main": [
+      ["adv", "神秘地，莫名其妙地"]
+    ],
+    "extra": []
+  },
+  "mystical": {
+    "core": "",
+    "main": [
+      ["adj", "神秘的，神秘主义的"]
+    ],
+    "extra": []
+  },
+  "mystify": {
+    "core": "",
+    "main": [
+      ["v", "使困惑，使百思不得其解"]
+    ],
+    "extra": []
+  },
+  "mystique": {
+    "core": "",
+    "main": [
+      ["n", "神秘感，奥秘，神秘魅力"]
+    ],
+    "extra": []
+  },
+  "mythical": {
+    "core": "",
+    "main": [
+      ["adj", "神话的"],
+      ["adj", "虚构的，子虚乌有的"]
+    ],
+    "extra": []
+  },
+  "mythological": {
+    "core": "",
+    "main": [
+      ["adj", "神话的，神话学的"]
+    ],
+    "extra": []
+  },
+  "mythology": {
+    "core": "",
+    "main": [
+      ["n", "神话（总称）"],
+      ["n", "神话学"]
+    ],
+    "extra": []
+  },
+  "myxoma": {
+    "core": "",
+    "main": [
+      ["n", "黏液瘤（医学）"]
+    ],
+    "extra": []
+  },
+  "n": {
+    "core": "",
+    "main": [
+      ["n", "英语字母表第十四个字母"]
+    ],
+    "extra": [
+      ["abbr", "北，北方（常大写）"],
+      ["abbr", "氮（化学符号，常大写）"]
+    ]
+  }
+}

@@ -1,0 +1,336 @@
+{
+  "unbolted": {
+    "core": "",
+    "main": [
+      ["adj", "未插闩的，未锁上的（门窗等）"],
+      ["adj", "未过筛的（面粉等，较罕用）"]
+    ],
+    "extra": []
+  },
+  "unbreakable": {
+    "core": "",
+    "main": [
+      ["adj", "不易破碎的，砸不坏的"],
+      ["adj", "坚不可摧的，不可打破的"]
+    ],
+    "extra": []
+  },
+  "unbridgeable": {
+    "core": "",
+    "main": [
+      ["adj", "无法弥合的，难以逾越的（鸿沟、分歧等）"],
+      ["adj", "无法架桥的"]
+    ],
+    "extra": []
+  },
+  "unbroken": {
+    "core": "",
+    "main": [
+      ["adj", "不间断的，连续的"],
+      ["adj", "完好无损的，未破损的"],
+      ["adj", "未被打破的，未屈服的"]
+    ],
+    "extra": []
+  },
+  "uncanny": {
+    "core": "",
+    "main": [["adj", "离奇的，不可思议的，神秘古怪的"]],
+    "extra": []
+  },
+  "uncarved": {
+    "core": "",
+    "main": [["adj", "未雕刻的，天然质朴的"]],
+    "extra": []
+  },
+  "uncertainty": {
+    "core": "",
+    "main": [
+      ["n", "不确定，犹豫，把握不定"],
+      ["n", "不确定的事物，不确定度"]
+    ],
+    "extra": []
+  },
+  "unchangeable": {
+    "core": "",
+    "main": [["adj", "不能改变的，一成不变的"]],
+    "extra": []
+  },
+  "unchanging": {
+    "core": "",
+    "main": [["adj", "不变的，恒常的"]],
+    "extra": []
+  },
+  "uncharted": {
+    "core": "",
+    "main": [
+      ["adj", "未知的，未经探索的"],
+      ["adj", "地图或海图上未标明的"]
+    ],
+    "extra": []
+  },
+  "unclad": {
+    "core": "",
+    "main": [["adj", "赤裸的，没穿衣服的"]],
+    "extra": []
+  },
+  "uncle": {
+    "core": "",
+    "main": [["n", "叔叔，伯父，舅父，姑父，姨父"]],
+    "extra": []
+  },
+  "unclear": {
+    "core": "",
+    "main": [["adj", "不清楚的，模糊的，难以确定的"]],
+    "extra": []
+  },
+  "uncomfortable": {
+    "core": "",
+    "main": [
+      ["adj", "不舒服的，难受的（身体上）"],
+      ["adj", "不自在的，尴尬不安的（心理上）"]
+    ],
+    "extra": []
+  },
+  "uncommon": {
+    "core": "",
+    "main": [
+      ["adj", "罕见的，不寻常的"],
+      ["adj", "非凡的，出众的"]
+    ],
+    "extra": []
+  },
+  "uncompetitive": {
+    "core": "",
+    "main": [
+      ["adj", "缺乏竞争力的"],
+      ["adj", "非竞争性的"]
+    ],
+    "extra": []
+  },
+  "unconditional": {
+    "core": "",
+    "main": [["adj", "无条件的，绝对的，毫无保留的"]],
+    "extra": []
+  },
+  "unconscionable": {
+    "core": "",
+    "main": [
+      ["adj", "过分的，不合理的，令人难以接受的"],
+      ["adj", "昧良心的，无道德约束的"]
+    ],
+    "extra": []
+  },
+  "unconsciously": {
+    "core": "",
+    "main": [["adv", "无意识地，下意识地，不知不觉地"]],
+    "extra": []
+  },
+  "uncontested": {
+    "core": "",
+    "main": [
+      ["adj", "无异议的，无争议的"],
+      ["adj", "无竞争对手的"]
+    ],
+    "extra": []
+  },
+  "uncontrollably": {
+    "core": "",
+    "main": [["adv", "无法控制地，失控地"]],
+    "extra": []
+  },
+  "unconventional": {
+    "core": "",
+    "main": [["adj", "非传统的，不合惯例的，特立独行的"]],
+    "extra": []
+  },
+  "uncooked": {
+    "core": "",
+    "main": [["adj", "未煮熟的，生的（食物）"]],
+    "extra": []
+  },
+  "uncooperative": {
+    "core": "",
+    "main": [["adj", "不合作的，不配合的"]],
+    "extra": []
+  },
+  "uncorrupt": {
+    "core": "",
+    "main": [
+      ["adj", "廉洁的，不腐败的"],
+      ["adj", "纯正无误的（文本等）"]
+    ],
+    "extra": []
+  },
+  "uncounted": {
+    "core": "",
+    "main": [
+      ["adj", "数不清的，无数的"],
+      ["adj", "未被计入的，未统计的"]
+    ],
+    "extra": []
+  },
+  "uncouth": {
+    "core": "",
+    "main": [["adj", "粗鲁的，粗俗无礼的，缺乏教养的"]],
+    "extra": []
+  },
+  "uncritical": {
+    "core": "",
+    "main": [
+      ["adj", "不加批判的，盲目接受的（含贬义）"],
+      ["adj", "不挑剔的，非批评性的"]
+    ],
+    "extra": []
+  },
+  "uncrumple": {
+    "core": "",
+    "main": [["v", "抚平，弄平（褶皱）"]],
+    "extra": []
+  },
+  "unctuous": {
+    "core": "",
+    "main": [
+      ["adj", "虚情假意的，油嘴滑舌的，过度讨好的"],
+      ["adj", "油腻的，滑润的（食物、土壤等）"]
+    ],
+    "extra": []
+  },
+  "undaunted": {
+    "core": "",
+    "main": [["adj", "无畏的，不屈不挠的，毫不气馁的"]],
+    "extra": []
+  },
+  "undecided": {
+    "core": "",
+    "main": [
+      ["adj", "未决定的，尚未下决心的"],
+      ["adj", "未定的，悬而未决的"]
+    ],
+    "extra": []
+  },
+  "undeniable": {
+    "core": "",
+    "main": [["adj", "不可否认的，无可辩驳的"]],
+    "extra": []
+  },
+  "underage": {
+    "core": "",
+    "main": [["adj", "未成年的，未达法定年龄的"]],
+    "extra": []
+  },
+  "undercharge": {
+    "core": "",
+    "main": [
+      ["v", "少收费，索价过低"],
+      ["v", "充电不足，装填不足"],
+      ["n", "过低收费，充电不足"]
+    ],
+    "extra": []
+  },
+  "underfoot": {
+    "core": "",
+    "main": [
+      ["adv", "在脚下，踩在脚底"],
+      ["adv", "碍手碍脚地，挡道地"]
+    ],
+    "extra": []
+  },
+  "underground": {
+    "core": "",
+    "main": [
+      ["adj", "地下的"],
+      ["adj", "秘密的，非公开的"],
+      ["adv", "在地下，转入秘密状态"],
+      ["n", "地铁（英式），地下秘密组织"]
+    ],
+    "extra": []
+  },
+  "underhanded": {
+    "core": "",
+    "main": [
+      ["adj", "鬼祟卑鄙的，暗中使诈的"],
+      ["adj", "掌心朝上由下而上的（投球等）"]
+    ],
+    "extra": []
+  },
+  "underlies": {
+    "core": "",
+    "main": [
+      ["v", "构成…的基础（第三人称单数）"],
+      ["v", "位于…之下（第三人称单数）"]
+    ],
+    "extra": []
+  },
+  "underling": {
+    "core": "",
+    "main": [["n", "下属，部下，小喽啰（含贬义或调侃）"]],
+    "extra": []
+  },
+  "undernutrition": {
+    "core": "",
+    "main": [["n", "营养不足，营养不良"]],
+    "extra": []
+  },
+  "underscore": {
+    "core": "",
+    "main": [
+      ["v", "强调，凸显"],
+      ["v", "在…下方划线"],
+      ["n", "下划线，底线"]
+    ],
+    "extra": []
+  },
+  "understandable": {
+    "core": "",
+    "main": [["adj", "可以理解的，情有可原的"]],
+    "extra": []
+  },
+  "understandably": {
+    "core": "",
+    "main": [["adv", "可以理解地，不出所料地"]],
+    "extra": []
+  },
+  "understate": {
+    "core": "",
+    "main": [["v", "轻描淡写，刻意说轻，保守估计"]],
+    "extra": []
+  },
+  "understory": {
+    "core": "",
+    "main": [["n", "林下层，林下植被（森林树冠之下）"]],
+    "extra": []
+  },
+  "underwater": {
+    "core": "",
+    "main": [
+      ["adj", "水下的，水中进行的"],
+      ["adv", "在水下"]
+    ],
+    "extra": []
+  },
+  "underwing": {
+    "core": "",
+    "main": [
+      ["n", "后翅（昆虫的）"],
+      ["n", "后翅鲜艳的夜蛾"]
+    ],
+    "extra": []
+  },
+  "underworld": {
+    "core": "",
+    "main": [
+      ["n", "黑社会，犯罪集团"],
+      ["n", "冥界，阴间（神话）"]
+    ],
+    "extra": []
+  },
+  "underwrite": {
+    "core": "",
+    "main": [
+      ["v", "承保，为…提供保险"],
+      ["v", "资助，为…提供资金担保"],
+      ["v", "承销（证券、债券等）"]
+    ],
+    "extra": []
+  }
+}

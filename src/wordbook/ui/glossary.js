@@ -1,4 +1,4 @@
-// Keep the original book data on each word. Revisions are a separate, replaceable layer.
+// Built-in glosses can be overridden by imports and personal corrections.
 const glossUI = (() => {
   let entries = new Map(), personal = new Set(), info;
   let files = [], busy = false, editing = "", confirmAction = "";
@@ -12,7 +12,9 @@ const glossUI = (() => {
   };
   function rows(word) {
     const entry = entries.get(spelling(word));
-    if (!entry) return word.trans;
+    return entry ? entryRows(entry) : word.trans;
+  }
+  function entryRows(entry) {
     return [...entry.main.map(([pos, tranCn]) => ({pos, tranCn})),
       ...entry.extra.map(([pos, tranCn]) => ({pos, tranCn, more:true}))];
   }
@@ -24,43 +26,41 @@ const glossUI = (() => {
     return entry ? describe(entry) : member.meaning;
   }
 
+  function renderMember(member) {
+    const el = document.createElement("div");
+    el.className = "link-meaning";
+    const entry = entries.get(member.key);
+    if (!entry) {
+      el.textContent = member.meaning;
+      return el;
+    }
+    if (entry.core) el.append(entry.core);
+    el.insertAdjacentHTML("beforeend", formatTransHtml(entryRows(entry), {showAll:true}));
+    return el;
+  }
+
+  function fullMeaningHtml(word) {
+    const core = entries.get(spelling(word))?.core;
+    const hint = core ? `<div class="gloss-core">${escapeHtml(core)}</div>` : "";
+    return hint + formatTransHtml(rows(word), {showAll:true});
+  }
+
   function renderCard(word) {
-    const root = byId("card-trans"), key = spelling(word), entry = entries.get(key);
+    const root = byId("card-trans"), key = spelling(word);
     const tools = document.createElement("div");
     tools.className = "gloss-tools";
     const title = document.createElement("span");
-    title.textContent = personal.has(key) ? "我的释义" : entry ? "校订释义" : "释义";
+    title.textContent = personal.has(key) ? "我的释义" : "释义";
     tools.append(title);
-    let original;
-    if (entry) {
-      original = document.createElement("div");
-      original.className = "gloss-original";
-      original.hidden = true;
-      original.innerHTML = formatTransHtml(word.trans.map(t => ({...t, more:false})));
-      const show = button("查看原释义", () => {
-        original.hidden = !original.hidden;
-        show.textContent = original.hidden ? "查看原释义" : "收起原释义";
-        show.setAttribute("aria-expanded", String(!original.hidden));
-      });
-      show.setAttribute("aria-expanded", "false");
-      tools.append(show);
-    }
     tools.append(button("修正", () => openEditor(word)));
     root.replaceChildren(tools);
-    if (entry?.core) {
-      const core = document.createElement("div");
-      core.className = "gloss-core";
-      core.textContent = entry.core;
-      root.append(core);
-    }
-    root.insertAdjacentHTML("beforeend", formatTransHtml(rows(word), {showAll:true}));
-    if (original) root.append(original);
+    root.insertAdjacentHTML("beforeend", fullMeaningHtml(word));
   }
   async function read() {
     info = await api().get_glossary();
     entries = new Map(Object.entries(info.entries));
     personal = new Set(info.personal);
-    byId("gloss-count").textContent = "已导入 " + info.count.toLocaleString() + " / " +
+    byId("gloss-count").textContent = "内置校订 " + info.builtin.toLocaleString() + " 词　·　词库共 " +
       info.total.toLocaleString() + " 词　·　个人修正 " + personal.size + " 词";
     if (info.error) showToast("部分校订未加载，请检查「中文释义管理」");
   }
@@ -213,7 +213,7 @@ const glossUI = (() => {
     byId("gloss-reset").onclick = () => {
       if (confirmAction === "reset") return save(null);
       confirmAction = "reset";
-      message("gloss-msg", "再次点击清除个人修正，恢复已导入的释义或原词库内容。");
+      message("gloss-msg", "再次点击清除个人修正，恢复默认释义。");
     };
   }
   async function init() {
@@ -221,5 +221,5 @@ const glossUI = (() => {
     manager();
     editor();
   }
-  return {init, renderCard, rows, meaning};
+  return {init, renderCard, renderMember, fullMeaningHtml, rows, meaning};
 })();

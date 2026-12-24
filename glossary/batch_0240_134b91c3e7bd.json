@@ -1,0 +1,381 @@
+{
+  "nab": {
+    "core": "",
+    "main": [
+      ["v", "抓住，逮捕（非正式）"],
+      ["v", "一把抢走，夺取"]
+    ],
+    "extra": []
+  },
+  "nadir": {
+    "core": "",
+    "main": [
+      ["n", "最低点，低谷"],
+      ["n", "天底（天文）"]
+    ],
+    "extra": []
+  },
+  "nag": {
+    "core": "",
+    "main": [
+      ["v", "不断唠叨，纠缠催促"],
+      ["n", "爱唠叨的人"],
+      ["n", "老弱的马"]
+    ],
+    "extra": []
+  },
+  "naivety": {
+    "core": "",
+    "main": [
+      ["n", "天真，幼稚，单纯"]
+    ],
+    "extra": []
+  },
+  "nanism": {
+    "core": "",
+    "main": [
+      ["n", "侏儒症，矮小"]
+    ],
+    "extra": []
+  },
+  "narcissism": {
+    "core": "",
+    "main": [
+      ["n", "自恋，自我陶醉"]
+    ],
+    "extra": []
+  },
+  "narcosis": {
+    "core": "",
+    "main": [
+      ["n", "麻醉状态，昏迷"]
+    ],
+    "extra": []
+  },
+  "narcotic": {
+    "core": "",
+    "main": [
+      ["n", "麻醉药，镇痛剂"],
+      ["n", "毒品，成瘾性药物"],
+      ["adj", "麻醉的，催眠的"]
+    ],
+    "extra": []
+  },
+  "narky": {
+    "core": "",
+    "main": [
+      ["adj", "脾气坏的，易怒的（英式非正式）"]
+    ],
+    "extra": []
+  },
+  "narrate": {
+    "core": "",
+    "main": [
+      ["v", "叙述，讲述"],
+      ["v", "配旁白，解说"]
+    ],
+    "extra": []
+  },
+  "narrator": {
+    "core": "",
+    "main": [
+      ["n", "叙述者，讲述者"],
+      ["n", "旁白，解说员"]
+    ],
+    "extra": []
+  },
+  "narrower": {
+    "core": "",
+    "main": [
+      ["adj", "更狭窄的，更有限的"]
+    ],
+    "extra": []
+  },
+  "narrowly": {
+    "core": "",
+    "main": [
+      ["adv", "勉强地，险些"],
+      ["adv", "狭隘地，狭窄地"],
+      ["adv", "仔细地，严密地"]
+    ],
+    "extra": []
+  },
+  "nasal": {
+    "core": "",
+    "main": [
+      ["adj", "鼻的，鼻音的"],
+      ["n", "鼻音"]
+    ],
+    "extra": []
+  },
+  "nascent": {
+    "core": "",
+    "main": [
+      ["adj", "初生的，刚兴起的"]
+    ],
+    "extra": []
+  },
+  "natal": {
+    "core": "",
+    "main": [
+      ["adj", "出生的，诞生的"]
+    ],
+    "extra": []
+  },
+  "nationalism": {
+    "core": "",
+    "main": [
+      ["n", "民族主义，国家主义"]
+    ],
+    "extra": []
+  },
+  "nationalistic": {
+    "core": "",
+    "main": [
+      ["adj", "民族主义的，国家主义的"]
+    ],
+    "extra": []
+  },
+  "nationally": {
+    "core": "",
+    "main": [
+      ["adv", "在全国范围内，全国性地"]
+    ],
+    "extra": []
+  },
+  "nationwide": {
+    "core": "",
+    "main": [
+      ["adj", "全国性的，全国范围的"],
+      ["adv", "在全国范围内"]
+    ],
+    "extra": []
+  },
+  "nativity": {
+    "core": "",
+    "main": [
+      ["n", "出生，诞生"],
+      ["n", "基督降生（常大写）"]
+    ],
+    "extra": []
+  },
+  "natty": {
+    "core": "",
+    "main": [
+      ["adj", "整洁潇洒的，衣着考究的（非正式）"]
+    ],
+    "extra": []
+  },
+  "naturalism": {
+    "core": "",
+    "main": [
+      ["n", "自然主义（哲学、文学、艺术）"]
+    ],
+    "extra": []
+  },
+  "naturalist": {
+    "core": "",
+    "main": [
+      ["n", "博物学家，自然研究者"],
+      ["n", "自然主义者"]
+    ],
+    "extra": []
+  },
+  "naturalistic": {
+    "core": "",
+    "main": [
+      ["adj", "自然主义的，写实的"]
+    ],
+    "extra": []
+  },
+  "naught": {
+    "core": "",
+    "main": [
+      ["n", "零，无，徒劳"]
+    ],
+    "extra": []
+  },
+  "nausea": {
+    "core": "",
+    "main": [
+      ["n", "恶心，反胃"],
+      ["n", "极度厌恶"]
+    ],
+    "extra": []
+  },
+  "nauseate": {
+    "core": "",
+    "main": [
+      ["v", "使恶心，使作呕"],
+      ["v", "使极为厌恶"]
+    ],
+    "extra": []
+  },
+  "nautical": {
+    "core": "",
+    "main": [
+      ["adj", "航海的，船舶的，海员的"]
+    ],
+    "extra": []
+  },
+  "nave": {
+    "core": "",
+    "main": [
+      ["n", "中殿（教堂主体）"],
+      ["n", "轮毂（车轮中心）"]
+    ],
+    "extra": []
+  },
+  "navel": {
+    "core": "",
+    "main": [
+      ["n", "肚脐"],
+      ["n", "中心，中央"]
+    ],
+    "extra": []
+  },
+  "navigable": {
+    "core": "",
+    "main": [
+      ["adj", "可通航的，适于航行的"],
+      ["adj", "可操控的"]
+    ],
+    "extra": []
+  },
+  "navigate": {
+    "core": "",
+    "main": [
+      ["v", "导航，领航"],
+      ["v", "航行，横渡"],
+      ["v", "应对，驾驭（局面、网站等）"]
+    ],
+    "extra": []
+  },
+  "navigational": {
+    "core": "",
+    "main": [
+      ["adj", "导航的，航行的"]
+    ],
+    "extra": []
+  },
+  "navigator": {
+    "core": "",
+    "main": [
+      ["n", "领航员，航海家"],
+      ["n", "导航仪"]
+    ],
+    "extra": []
+  },
+  "neanderthal": {
+    "core": "",
+    "main": [
+      ["n", "尼安德特人（首字母通常大写）"],
+      ["adj", "尼安德特人的（首字母通常大写）"],
+      ["adj", "粗野落后的（非正式，含贬义）"]
+    ],
+    "extra": []
+  },
+  "nearness": {
+    "core": "",
+    "main": [
+      ["n", "接近，靠近"],
+      ["n", "亲密，近似"]
+    ],
+    "extra": []
+  },
+  "neatness": {
+    "core": "",
+    "main": [
+      ["n", "整洁，利落"]
+    ],
+    "extra": []
+  },
+  "nebula": {
+    "core": "",
+    "main": [
+      ["n", "星云"]
+    ],
+    "extra": []
+  },
+  "nebular": {
+    "core": "",
+    "main": [
+      ["adj", "星云的"]
+    ],
+    "extra": []
+  },
+  "nebulous": {
+    "core": "",
+    "main": [
+      ["adj", "模糊的，含混不清的"],
+      ["adj", "星云状的"]
+    ],
+    "extra": []
+  },
+  "necessitous": {
+    "core": "",
+    "main": [
+      ["adj", "贫困的，拮据的"]
+    ],
+    "extra": []
+  },
+  "necromancy": {
+    "core": "",
+    "main": [
+      ["n", "通灵术，招魂术"],
+      ["n", "巫术，邪术"]
+    ],
+    "extra": []
+  },
+  "necropolis": {
+    "core": "",
+    "main": [
+      ["n", "大墓地，古代公墓"]
+    ],
+    "extra": []
+  },
+  "necrosis": {
+    "core": "",
+    "main": [
+      ["n", "坏死（细胞或组织）"]
+    ],
+    "extra": []
+  },
+  "nectar": {
+    "core": "",
+    "main": [
+      ["n", "花蜜"],
+      ["n", "甘露，美味饮品"]
+    ],
+    "extra": []
+  },
+  "needlefish": {
+    "core": "",
+    "main": [
+      ["n", "颌针鱼（长喙海鱼）"]
+    ],
+    "extra": []
+  },
+  "needlelike": {
+    "core": "",
+    "main": [
+      ["adj", "针状的"]
+    ],
+    "extra": []
+  },
+  "needlework": {
+    "core": "",
+    "main": [
+      ["n", "针线活，刺绣，缝纫"]
+    ],
+    "extra": []
+  },
+  "needy": {
+    "core": "",
+    "main": [
+      ["adj", "贫困的，需要救济的"],
+      ["adj", "极度渴望关注或安慰的"]
+    ],
+    "extra": []
+  }
+}

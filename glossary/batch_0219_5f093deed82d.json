@@ -1,0 +1,382 @@
+{
+  "interstice": {
+    "core": "",
+    "main": [
+      ["n", "空隙，缝隙"]
+    ],
+    "extra": []
+  },
+  "interstitial": {
+    "core": "",
+    "main": [
+      ["adj", "空隙的，缝隙间的"],
+      ["adj", "间质的（生物、医学）"]
+    ],
+    "extra": []
+  },
+  "intertidal": {
+    "core": "",
+    "main": [
+      ["adj", "潮间带的（高潮线与低潮线之间）"],
+      ["n", "潮间带"]
+    ],
+    "extra": []
+  },
+  "intertwine": {
+    "core": "",
+    "main": [
+      ["v", "缠绕，交织，紧密联系"]
+    ],
+    "extra": []
+  },
+  "intervention": {
+    "core": "",
+    "main": [
+      ["n", "干预，干涉"],
+      ["n", "介入，调停"]
+    ],
+    "extra": []
+  },
+  "interviewer": {
+    "core": "",
+    "main": [
+      ["n", "面试官，采访者"]
+    ],
+    "extra": []
+  },
+  "interweave": {
+    "core": "",
+    "main": [
+      ["v", "交织，编织在一起"],
+      ["v", "紧密融合"]
+    ],
+    "extra": []
+  },
+  "intestate": {
+    "core": "",
+    "main": [
+      ["adj", "未立遗嘱的（去世时）"]
+    ],
+    "extra": []
+  },
+  "intestinal": {
+    "core": "",
+    "main": [
+      ["adj", "肠的，肠道的"]
+    ],
+    "extra": []
+  },
+  "intestine": {
+    "core": "",
+    "main": [
+      ["n", "肠，肠道"]
+    ],
+    "extra": []
+  },
+  "intimacy": {
+    "core": "",
+    "main": [
+      ["n", "亲密，亲密关系"],
+      ["n", "私密，隐私"],
+      ["n", "亲昵行为"]
+    ],
+    "extra": []
+  },
+  "intimately": {
+    "core": "",
+    "main": [
+      ["adv", "亲密地，密切地"],
+      ["adv", "深入地，详尽地（了解等）"]
+    ],
+    "extra": []
+  },
+  "intimidate": {
+    "core": "",
+    "main": [
+      ["v", "恐吓，威胁，吓唬"]
+    ],
+    "extra": []
+  },
+  "intolerant": {
+    "core": "",
+    "main": [
+      ["adj", "不宽容的，偏狭的"],
+      ["adj", "不耐受的（对食物、药物等）"]
+    ],
+    "extra": []
+  },
+  "intoxicant": {
+    "core": "",
+    "main": [
+      ["n", "致醉物，酒类或毒品"],
+      ["adj", "致醉的，令人陶醉的"]
+    ],
+    "extra": []
+  },
+  "intoxicate": {
+    "core": "",
+    "main": [
+      ["v", "使喝醉，致醉"],
+      ["v", "使陶醉，使兴奋"]
+    ],
+    "extra": []
+  },
+  "intoxication": {
+    "core": "",
+    "main": [
+      ["n", "醉酒，陶醉"],
+      ["n", "中毒（酒精或药物）"]
+    ],
+    "extra": []
+  },
+  "intractable": {
+    "core": "",
+    "main": [
+      ["adj", "棘手的，难以处理的（问题）"],
+      ["adj", "倔强的，难以管教的"]
+    ],
+    "extra": []
+  },
+  "intramural": {
+    "core": "",
+    "main": [
+      ["adj", "校内的，单位内部的"]
+    ],
+    "extra": []
+  },
+  "intransigence": {
+    "core": "",
+    "main": [
+      ["n", "不妥协，强硬立场"]
+    ],
+    "extra": []
+  },
+  "intransigent": {
+    "core": "",
+    "main": [
+      ["adj", "不妥协的，强硬的"],
+      ["n", "不妥协的人"]
+    ],
+    "extra": []
+  },
+  "intrepid": {
+    "core": "",
+    "main": [
+      ["adj", "无畏的，勇敢的"]
+    ],
+    "extra": []
+  },
+  "intrepidity": {
+    "core": "",
+    "main": [
+      ["n", "无畏，勇敢"]
+    ],
+    "extra": []
+  },
+  "intricacy": {
+    "core": "",
+    "main": [
+      ["n", "复杂，错综精细"],
+      ["n", "复杂细节（常用复数）"]
+    ],
+    "extra": []
+  },
+  "intricately": {
+    "core": "",
+    "main": [
+      ["adv", "复杂地，精巧繁复地"]
+    ],
+    "extra": []
+  },
+  "intriguing": {
+    "core": "",
+    "main": [
+      ["adj", "引人入胜的，有趣的，耐人寻味的"]
+    ],
+    "extra": []
+  },
+  "intrinsically": {
+    "core": "",
+    "main": [
+      ["adv", "本质上，固有地"]
+    ],
+    "extra": []
+  },
+  "introductory": {
+    "core": "",
+    "main": [
+      ["adj", "介绍性的，入门的（课程等）"],
+      ["adj", "开场的，引言的"]
+    ],
+    "extra": []
+  },
+  "intromit": {
+    "core": "",
+    "main": [
+      ["v", "插入，使进入"]
+    ],
+    "extra": []
+  },
+  "introspection": {
+    "core": "",
+    "main": [
+      ["n", "内省，自省，反思"]
+    ],
+    "extra": []
+  },
+  "introspective": {
+    "core": "",
+    "main": [
+      ["adj", "爱内省的，自省的"]
+    ],
+    "extra": []
+  },
+  "introvert": {
+    "core": "",
+    "main": [
+      ["n", "内向的人"],
+      ["adj", "性格内向的"]
+    ],
+    "extra": []
+  },
+  "intruder": {
+    "core": "",
+    "main": [
+      ["n", "入侵者，闯入者"]
+    ],
+    "extra": []
+  },
+  "intrusion": {
+    "core": "",
+    "main": [
+      ["n", "闯入，侵入"],
+      ["n", "侵扰，打扰（对隐私等）"]
+    ],
+    "extra": [
+      ["n", "侵入作用，侵入岩（地质）"]
+    ]
+  },
+  "intuitive": {
+    "core": "",
+    "main": [
+      ["adj", "直觉的，凭直觉的"],
+      ["adj", "直观的，易于理解的"]
+    ],
+    "extra": []
+  },
+  "intumescence": {
+    "core": "",
+    "main": [
+      ["n", "肿大，膨胀"]
+    ],
+    "extra": []
+  },
+  "inuit": {
+    "core": "",
+    "main": [
+      ["n", "因纽特人（首字母通常大写）"],
+      ["n", "因纽特语（首字母通常大写）"],
+      ["adj", "因纽特人的（首字母通常大写）"]
+    ],
+    "extra": []
+  },
+  "inundate": {
+    "core": "",
+    "main": [
+      ["v", "淹没，泛滥"],
+      ["v", "使不堪重负，涌来（大量事务等）"]
+    ],
+    "extra": []
+  },
+  "inundation": {
+    "core": "",
+    "main": [
+      ["n", "洪水，淹没"],
+      ["n", "大量涌入"]
+    ],
+    "extra": []
+  },
+  "invader": {
+    "core": "",
+    "main": [
+      ["n", "侵略者，入侵者"]
+    ],
+    "extra": []
+  },
+  "invalidate": {
+    "core": "",
+    "main": [
+      ["v", "使无效，使作废"],
+      ["v", "证明…错误或无效"]
+    ],
+    "extra": []
+  },
+  "invariable": {
+    "core": "",
+    "main": [
+      ["adj", "不变的，恒定的"],
+      ["n", "常数，不变的事物"]
+    ],
+    "extra": []
+  },
+  "invective": {
+    "core": "",
+    "main": [
+      ["n", "恶言谩骂，辱骂"]
+    ],
+    "extra": []
+  },
+  "inveigle": {
+    "core": "",
+    "main": [
+      ["v", "诱骗，哄骗（使人做某事）"]
+    ],
+    "extra": []
+  },
+  "inverse": {
+    "core": "",
+    "main": [
+      ["adj", "相反的，倒转的"],
+      ["adj", "反比的（数学）"],
+      ["n", "反面，倒数"]
+    ],
+    "extra": []
+  },
+  "invertebrate": {
+    "core": "",
+    "main": [
+      ["n", "无脊椎动物"],
+      ["adj", "无脊椎的"],
+      ["adj", "软弱无骨气的"]
+    ],
+    "extra": []
+  },
+  "investigator": {
+    "core": "",
+    "main": [
+      ["n", "调查人员，侦查员"]
+    ],
+    "extra": []
+  },
+  "investiture": {
+    "core": "",
+    "main": [
+      ["n", "授职仪式，授权"]
+    ],
+    "extra": []
+  },
+  "investor": {
+    "core": "",
+    "main": [
+      ["n", "投资者，投资人"]
+    ],
+    "extra": []
+  },
+  "inveterate": {
+    "core": "",
+    "main": [
+      ["adj", "积习难改的，成癖的（如烟瘾、赌徒）"]
+    ],
+    "extra": []
+  }
+}

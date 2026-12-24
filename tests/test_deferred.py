@@ -46,6 +46,31 @@ def test_defer_independent_of_mastery(tmp_path):
     assert db.get_study_words("KaoYan") == []
 
 
+def test_card_relations_bootstrap_and_defer_updates(tmp_path):
+    path = tmp_path / "vocab.db"
+    _seed_db(path)
+    with sqlite3.connect(path) as conn:
+        conn.executemany("INSERT INTO word_clusters VALUES(?, 'root', ?, '', ?)",
+                         [(1, 'campus', 3), (2, 'abandon', 2)])
+        conn.executemany("INSERT INTO word_cluster_members VALUES(?, ?)",
+                         [(1, 1), (1, 2), (1, 3), (2, 1), (2, 2)])
+    db = VocabDB(path)
+    api = WordBookAPI(db, AutoStartManager(store=FakeRegistryStore()), tmp_path / "app.exe")
+    groups = api.get_bootstrap_state()["card_relations"]
+    assert len(groups) == 2
+    group = next(row for row in groups if row[0] == 1)
+    assert group[1:4] == ("root", "campus", 3)
+    assert set(group[4].split(",")) == {"1", "2", "3"}
+    changes = api.set_deferred(3, True)["card_relations"]
+    assert len(changes) == 1
+    assert changes[0][0:4] == (1, "root", "abandon", 2)
+    assert all(row[3] == 1 for row in api.set_deferred(1, True)["card_relations"])
+    assert all(row[2:4] == (None, 0) for row in api.set_deferred(2, True)["card_relations"])
+    api.set_deferred(2, False)
+    api.set_deferred(1, False)
+    assert api.set_deferred(3, False)["card_relations"][0][:4] == group[:4]
+
+
 def test_defer_hides_members_and_empty_groups(tmp_path):
     path = tmp_path / "vocab.db"
     _seed_db(path)

@@ -1,0 +1,377 @@
+{
+  "protuberant": {
+    "core": "",
+    "main": [
+      ["adj", "突出的，鼓起的，隆起的"]
+    ],
+    "extra": []
+  },
+  "proudly": {
+    "core": "",
+    "main": [
+      ["adv", "自豪地，骄傲地"]
+    ],
+    "extra": []
+  },
+  "provenance": {
+    "core": "",
+    "main": [
+      ["n", "出处，起源，来源（尤指艺术品等）"]
+    ],
+    "extra": []
+  },
+  "provender": {
+    "core": "",
+    "main": [
+      ["n", "饲料，粮草"],
+      ["n", "食物，口粮（非正式或幽默）"]
+    ],
+    "extra": []
+  },
+  "proverbially": {
+    "core": "",
+    "main": [
+      ["adv", "尽人皆知地，正如谚语所说的"]
+    ],
+    "extra": []
+  },
+  "providence": {
+    "core": "",
+    "main": [
+      ["n", "天意，神佑"],
+      ["n", "深谋远虑，节俭持家"],
+      ["n", "普罗维登斯（美国城市，首字母大写）"]
+    ],
+    "extra": []
+  },
+  "provident": {
+    "core": "",
+    "main": [
+      ["adj", "有远见的，深谋远虑的"],
+      ["adj", "节俭储蓄的（为将来打算）"]
+    ],
+    "extra": []
+  },
+  "provincial": {
+    "core": "",
+    "main": [
+      ["adj", "省的，地方的"],
+      ["adj", "眼界狭隘的，土气的（含贬义）"],
+      ["n", "外地人，乡下人（含贬义）"]
+    ],
+    "extra": []
+  },
+  "provincialism": {
+    "core": "",
+    "main": [
+      ["n", "地方观念，眼界狭隘，土气"],
+      ["n", "地方方言，乡土习俗"]
+    ],
+    "extra": []
+  },
+  "provisional": {
+    "core": "",
+    "main": [
+      ["adj", "临时的，暂定的"]
+    ],
+    "extra": []
+  },
+  "provocation": {
+    "core": "",
+    "main": [
+      ["n", "挑衅，激怒，刺激"]
+    ],
+    "extra": []
+  },
+  "provocative": {
+    "core": "",
+    "main": [
+      ["adj", "挑衅的，煽动的，惹人争议的"],
+      ["adj", "挑逗的，刺激性欲的"]
+    ],
+    "extra": []
+  },
+  "provoking": {
+    "core": "",
+    "main": [
+      ["adj", "惹恼人的，令人生气的"]
+    ],
+    "extra": []
+  },
+  "prowess": {
+    "core": "",
+    "main": [
+      ["n", "高超技艺，杰出本领"],
+      ["n", "英勇，威力"]
+    ],
+    "extra": []
+  },
+  "prowl": {
+    "core": "",
+    "main": [
+      ["v", "潜行，悄悄徘徊（觅食或伺机作案）"],
+      ["n", "潜行，游荡"]
+    ],
+    "extra": []
+  },
+  "proximate": {
+    "core": "",
+    "main": [
+      ["adj", "最近的，最直接的（时间、空间或因果）"],
+      ["adj", "近似的"]
+    ],
+    "extra": []
+  },
+  "proximity": {
+    "core": "",
+    "main": [
+      ["n", "接近，邻近（距离或时间）"]
+    ],
+    "extra": []
+  },
+  "proxy": {
+    "core": "",
+    "main": [
+      ["n", "代理人，代表"],
+      ["n", "代理权，委托书"]
+    ],
+    "extra": []
+  },
+  "prude": {
+    "core": "",
+    "main": [
+      ["n", "假正经的人，过分拘谨的人（尤指在性问题上）"]
+    ],
+    "extra": []
+  },
+  "prudence": {
+    "core": "",
+    "main": [
+      ["n", "审慎，谨慎，精明持家"]
+    ],
+    "extra": []
+  },
+  "prudery": {
+    "core": "",
+    "main": [
+      ["n", "假正经，过分拘谨"]
+    ],
+    "extra": []
+  },
+  "prudish": {
+    "core": "",
+    "main": [
+      ["adj", "假正经的，过分拘谨的"]
+    ],
+    "extra": []
+  },
+  "prune": {
+    "core": "",
+    "main": [
+      ["v", "修剪（枝条）"],
+      ["v", "删节，削减（文章、开支等）"],
+      ["n", "西梅干，李子干"]
+    ],
+    "extra": []
+  },
+  "prurience": {
+    "core": "",
+    "main": [
+      ["n", "好色，淫念，对性事的病态兴趣"]
+    ],
+    "extra": []
+  },
+  "prurient": {
+    "core": "",
+    "main": [
+      ["adj", "好色的，色情的，对性事过度关注的（含贬义）"]
+    ],
+    "extra": []
+  },
+  "pry": {
+    "core": "",
+    "main": [
+      ["v", "窥探，打听隐私"],
+      ["v", "撬开，撬动（美）"]
+    ],
+    "extra": []
+  },
+  "prying": {
+    "core": "",
+    "main": [
+      ["adj", "爱打听隐私的，窥探的"]
+    ],
+    "extra": []
+  },
+  "psalm": {
+    "core": "",
+    "main": [
+      ["n", "圣诗，赞美诗（尤指《圣经·诗篇》）"]
+    ],
+    "extra": []
+  },
+  "psephology": {
+    "core": "",
+    "main": [
+      ["n", "选举学（研究投票行为与趋势）"]
+    ],
+    "extra": []
+  },
+  "pseudonym": {
+    "core": "",
+    "main": [
+      ["n", "笔名，假名"]
+    ],
+    "extra": []
+  },
+  "psychedelic": {
+    "core": "",
+    "main": [
+      ["adj", "迷幻的，引起幻觉的"],
+      ["adj", "色彩斑斓如幻觉的"],
+      ["n", "迷幻剂"]
+    ],
+    "extra": []
+  },
+  "psychiatric": {
+    "core": "",
+    "main": [
+      ["adj", "精神病学的，精神病治疗的"]
+    ],
+    "extra": []
+  },
+  "psychic": {
+    "core": "",
+    "main": [
+      ["adj", "精神的，心理的"],
+      ["adj", "通灵的，超自然的"],
+      ["n", "通灵者，灵媒"]
+    ],
+    "extra": []
+  },
+  "psychoanalysis": {
+    "core": "",
+    "main": [
+      ["n", "精神分析，心理分析"]
+    ],
+    "extra": []
+  },
+  "psychoanalyst": {
+    "core": "",
+    "main": [
+      ["n", "精神分析学家，心理分析师"]
+    ],
+    "extra": []
+  },
+  "psychodynamic": {
+    "core": "",
+    "main": [
+      ["adj", "精神动力的，心理动力学的"]
+    ],
+    "extra": []
+  },
+  "psychologically": {
+    "core": "",
+    "main": [
+      ["adv", "心理上，从心理学角度"]
+    ],
+    "extra": []
+  },
+  "psychologist": {
+    "core": "",
+    "main": [
+      ["n", "心理学家"]
+    ],
+    "extra": []
+  },
+  "psychosis": {
+    "core": "",
+    "main": [
+      ["n", "精神病，严重精神障碍"]
+    ],
+    "extra": []
+  },
+  "psychotic": {
+    "core": "",
+    "main": [
+      ["adj", "精神病的，患精神病的"],
+      ["n", "精神病患者"]
+    ],
+    "extra": []
+  },
+  "ptarmigan": {
+    "core": "",
+    "main": [
+      ["n", "雷鸟（寒带松鸡科鸟类）"]
+    ],
+    "extra": []
+  },
+  "pterosaur": {
+    "core": "",
+    "main": [
+      ["n", "翼龙（已灭绝的史前飞翔爬行动物）"]
+    ],
+    "extra": []
+  },
+  "puberty": {
+    "core": "",
+    "main": [
+      ["n", "青春期，性成熟期"]
+    ],
+    "extra": []
+  },
+  "publicize": {
+    "core": "",
+    "main": [
+      ["v", "宣传，公开宣扬"]
+    ],
+    "extra": []
+  },
+  "publicly": {
+    "core": "",
+    "main": [
+      ["adv", "公开地，公然地"],
+      ["adv", "由公众，以公众名义"]
+    ],
+    "extra": []
+  },
+  "publisher": {
+    "core": "",
+    "main": [
+      ["n", "出版商，出版社"],
+      ["n", "发行人"]
+    ],
+    "extra": []
+  },
+  "pucker": {
+    "core": "",
+    "main": [
+      ["v", "起皱，噘起（嘴唇）"],
+      ["v", "打褶，收缩"],
+      ["n", "褶皱，皱纹"]
+    ],
+    "extra": []
+  },
+  "puddle": {
+    "core": "",
+    "main": [
+      ["n", "水坑，小水洼"]
+    ],
+    "extra": []
+  },
+  "pueblo": {
+    "core": "",
+    "main": [
+      ["n", "印第安人村落（美国西南部）"],
+      ["n", "普韦布洛印第安人（首字母通常大写）"]
+    ],
+    "extra": []
+  },
+  "puerile": {
+    "core": "",
+    "main": [
+      ["adj", "幼稚的，愚蠢可笑的（含贬义）"]
+    ],
+    "extra": []
+  }
+}

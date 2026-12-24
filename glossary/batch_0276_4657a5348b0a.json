@@ -1,0 +1,385 @@
+{
+  "reradiate": {
+    "core": "",
+    "main": [
+      ["v", "再辐射"]
+    ],
+    "extra": []
+  },
+  "resale": {
+    "core": "",
+    "main": [
+      ["n", "转售，再销售"]
+    ],
+    "extra": []
+  },
+  "rescind": {
+    "core": "",
+    "main": [
+      ["v", "废除，撤销（法律、裁决、协议等）"]
+    ],
+    "extra": []
+  },
+  "rescript": {
+    "core": "",
+    "main": [
+      ["n", "官方法令，敕令，教宗复函（正式或历史）"]
+    ],
+    "extra": []
+  },
+  "researcher": {
+    "core": "",
+    "main": [
+      ["n", "研究员，研究者"]
+    ],
+    "extra": []
+  },
+  "resentment": {
+    "core": "",
+    "main": [
+      ["n", "怨恨，愤恨（因觉得不公）"]
+    ],
+    "extra": []
+  },
+  "reserved": {
+    "core": "",
+    "main": [
+      ["adj", "矜持的，内向不露感情的（性格）"],
+      ["adj", "预留的，保留的（座位、权利等）"]
+    ],
+    "extra": []
+  },
+  "reset": {
+    "core": "",
+    "main": [
+      ["v", "重置，重新设定，清零"],
+      ["n", "重置，复位"]
+    ],
+    "extra": []
+  },
+  "resettle": {
+    "core": "",
+    "main": [
+      ["v", "重新定居，重新安置"]
+    ],
+    "extra": []
+  },
+  "reshape": {
+    "core": "",
+    "main": [
+      ["v", "重塑，改造，重新塑造"]
+    ],
+    "extra": []
+  },
+  "reshuffle": {
+    "core": "",
+    "main": [
+      ["v", "改组，调整职位（政府、机构等）"],
+      ["v", "重新洗牌"],
+      ["n", "改组，人事调整"]
+    ],
+    "extra": []
+  },
+  "residency": {
+    "core": "",
+    "main": [
+      ["n", "居留权，居住（合法的）"],
+      ["n", "住院医师培训期（医学）"]
+    ],
+    "extra": []
+  },
+  "residential": {
+    "core": "",
+    "main": [
+      ["adj", "住宅的，居住的"]
+    ],
+    "extra": []
+  },
+  "residue": {
+    "core": "",
+    "main": [
+      ["n", "残留物，残渣，残余"]
+    ],
+    "extra": []
+  },
+  "resigned": {
+    "core": "",
+    "main": [
+      [
+        "adj",
+        "无奈接受的，听天由命的"
+      ],
+      [
+        "v",
+        "辞职，辞去（过去式或过去分词）"
+      ]
+    ],
+    "extra": []
+  },
+  "resilience": {
+    "core": "",
+    "main": [
+      ["n", "复原力，韧性（逆境后恢复）"],
+      ["n", "弹性，回弹力（材料）"]
+    ],
+    "extra": []
+  },
+  "resilient": {
+    "core": "",
+    "main": [
+      ["adj", "有韧性的，能迅速恢复的"],
+      ["adj", "有弹性的，能回弹的（材料）"]
+    ],
+    "extra": []
+  },
+  "resin": {
+    "core": "",
+    "main": [
+      ["n", "树脂"]
+    ],
+    "extra": []
+  },
+  "resonance": {
+    "core": "",
+    "main": [
+      ["n", "共鸣，反响（情感、文化等）"],
+      ["n", "共振，谐振（物理）"],
+      ["n", "回声，共鸣（声音）"]
+    ],
+    "extra": []
+  },
+  "resonant": {
+    "core": "",
+    "main": [
+      ["adj", "洪亮共鸣的（声音）"],
+      ["adj", "共振的，谐振的（物理）"],
+      ["adj", "引起共鸣的"]
+    ],
+    "extra": []
+  },
+  "resonator": {
+    "core": "",
+    "main": [
+      ["n", "共鸣器，谐振器"]
+    ],
+    "extra": []
+  },
+  "resourcefulness": {
+    "core": "",
+    "main": [
+      ["n", "足智多谋，善于应变"]
+    ],
+    "extra": []
+  },
+  "respectant": {
+    "core": "",
+    "main": [
+      ["adj", "相对的，面对面的（纹章学中动物）"]
+    ],
+    "extra": []
+  },
+  "respecter": {
+    "core": "",
+    "main": [
+      ["n", "尊重者，重视…的人"]
+    ],
+    "extra": []
+  },
+  "respiration": {
+    "core": "",
+    "main": [
+      ["n", "呼吸"],
+      ["n", "呼吸作用（生物）"]
+    ],
+    "extra": []
+  },
+  "respite": {
+    "core": "",
+    "main": [
+      ["n", "喘息机会，短暂缓解"],
+      ["n", "暂缓执行"]
+    ],
+    "extra": []
+  },
+  "resplendence": {
+    "core": "",
+    "main": [
+      ["n", "辉煌，灿烂，光彩夺目"]
+    ],
+    "extra": []
+  },
+  "resplendent": {
+    "core": "",
+    "main": [
+      ["adj", "辉煌灿烂的，光彩夺目的"]
+    ],
+    "extra": []
+  },
+  "respondent": {
+    "core": "",
+    "main": [
+      ["n", "受访者，调查对象"],
+      ["n", "被告，被上诉人（法律）"],
+      ["adj", "作出回应的"]
+    ],
+    "extra": []
+  },
+  "responsive": {
+    "core": "",
+    "main": [
+      ["adj", "反应迅速的，灵敏的（机器、系统）"],
+      ["adj", "积极回应的，善解人意的（人、政策）"]
+    ],
+    "extra": []
+  },
+  "responsiveness": {
+    "core": "",
+    "main": [
+      ["n", "响应速度，灵敏度"],
+      ["n", "积极回应，关切"]
+    ],
+    "extra": []
+  },
+  "restatement": {
+    "core": "",
+    "main": [
+      ["n", "重述，重新表述"]
+    ],
+    "extra": []
+  },
+  "restful": {
+    "core": "",
+    "main": [
+      ["adj", "宁静的，令人放松休息的"]
+    ],
+    "extra": []
+  },
+  "restitution": {
+    "core": "",
+    "main": [
+      ["n", "归还，赔偿（损失、失物等）"],
+      ["n", "恢复原状"]
+    ],
+    "extra": []
+  },
+  "restive": {
+    "core": "含焦躁不安之意，与宁静无关。",
+    "main": [
+      ["adj", "焦躁不安的，不耐烦的"],
+      ["adj", "倔强难控的"]
+    ],
+    "extra": []
+  },
+  "restlessness": {
+    "core": "",
+    "main": [
+      ["n", "焦躁不安，坐立不安"]
+    ],
+    "extra": []
+  },
+  "restoration": {
+    "core": "",
+    "main": [
+      ["n", "恢复，复原"],
+      ["n", "修复，整修（古迹、艺术品等）"],
+      ["n", "复辟（常大写）"]
+    ],
+    "extra": []
+  },
+  "restorative": {
+    "core": "",
+    "main": [
+      ["adj", "恢复健康的，提神的，滋补的"],
+      ["n", "补药，恢复精力的事物"]
+    ],
+    "extra": []
+  },
+  "restriction": {
+    "core": "",
+    "main": [
+      ["n", "限制，约束，规定"]
+    ],
+    "extra": []
+  },
+  "restrictive": {
+    "core": "",
+    "main": [
+      ["adj", "限制性的，约束的"]
+    ],
+    "extra": []
+  },
+  "resumption": {
+    "core": "",
+    "main": [
+      ["n", "恢复，重新开始（中断后的）"]
+    ],
+    "extra": []
+  },
+  "resurgence": {
+    "core": "",
+    "main": [
+      ["n", "复苏，卷土重来，再度兴起"]
+    ],
+    "extra": []
+  },
+  "resurgent": {
+    "core": "",
+    "main": [
+      ["adj", "复苏的，卷土重来的，重新兴起的"]
+    ],
+    "extra": []
+  },
+  "resurrect": {
+    "core": "",
+    "main": [
+      ["v", "使复苏，使重现，复兴"],
+      ["v", "使复活"]
+    ],
+    "extra": []
+  },
+  "resurrection": {
+    "core": "",
+    "main": [
+      ["n", "复兴，复苏，重现"],
+      ["n", "复活（尤指基督复活，常大写）"]
+    ],
+    "extra": []
+  },
+  "resuscitate": {
+    "core": "",
+    "main": [
+      ["v", "抢救苏醒，使复苏"],
+      ["v", "使复兴，挽救（濒临失败的）"]
+    ],
+    "extra": []
+  },
+  "retailer": {
+    "core": "",
+    "main": [
+      ["n", "零售商，零售店"]
+    ],
+    "extra": []
+  },
+  "retaliate": {
+    "core": "",
+    "main": [
+      ["v", "报复，回击"]
+    ],
+    "extra": []
+  },
+  "retardant": {
+    "core": "",
+    "main": [
+      ["n", "阻滞剂，延缓剂"],
+      ["adj", "阻滞的，延缓的"]
+    ],
+    "extra": []
+  },
+  "retarded": {
+    "core": "",
+    "main": [
+      ["adj", "智力障碍的，发育迟缓的（现多视为冒犯用语）"]
+    ],
+    "extra": []
+  }
+}

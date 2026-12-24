@@ -1,0 +1,393 @@
+{
+  "inequality": {
+    "core": "",
+    "main": [
+      ["n", "不平等，不公平"],
+      ["n", "不相等，不等式（数学）"]
+    ],
+    "extra": []
+  },
+  "inert": {
+    "core": "",
+    "main": [
+      ["adj", "惰性的（化学性质不活泼）"],
+      ["adj", "呆滞的，缺乏活力的"]
+    ],
+    "extra": []
+  },
+  "inexhaustible": {
+    "core": "",
+    "main": [
+      ["adj", "无穷无尽的，用之不竭的"]
+    ],
+    "extra": []
+  },
+  "inexorable": {
+    "core": "",
+    "main": [
+      ["adj", "不可阻挡的，无法改变的"],
+      ["adj", "无情的，铁石心肠的"]
+    ],
+    "extra": []
+  },
+  "inexpedient": {
+    "core": "",
+    "main": [
+      ["adj", "不明智的，不适宜的"]
+    ],
+    "extra": []
+  },
+  "inexpiable": {
+    "core": "",
+    "main": [
+      ["adj", "无法赎回的，不可抵偿的（罪过等）"]
+    ],
+    "extra": []
+  },
+  "inexplicable": {
+    "core": "",
+    "main": [
+      ["adj", "无法解释的，费解的"]
+    ],
+    "extra": []
+  },
+  "inextricable": {
+    "core": "",
+    "main": [
+      ["adj", "密不可分的，无法分开的"],
+      ["adj", "解不开的，难以摆脱的"]
+    ],
+    "extra": []
+  },
+  "inextricably": {
+    "core": "",
+    "main": [
+      ["adv", "密不可分地，无法摆脱地"]
+    ],
+    "extra": []
+  },
+  "infallibility": {
+    "core": "",
+    "main": [
+      ["n", "绝对正确，永不犯错"],
+      ["n", "绝对可靠"]
+    ],
+    "extra": []
+  },
+  "infallible": {
+    "core": "",
+    "main": [
+      ["adj", "永不出错的，绝无错误的"],
+      ["adj", "绝对可靠的"]
+    ],
+    "extra": []
+  },
+  "infamous": {
+    "core": "",
+    "main": [
+      ["adj", "臭名昭著的，声名狼藉的"]
+    ],
+    "extra": []
+  },
+  "infamy": {
+    "core": "",
+    "main": [
+      ["n", "臭名昭著，恶名"],
+      ["n", "丑行，卑劣行为"]
+    ],
+    "extra": []
+  },
+  "infancy": {
+    "core": "",
+    "main": [
+      ["n", "婴儿期，幼年"],
+      ["n", "初期，起步阶段"]
+    ],
+    "extra": []
+  },
+  "infantile": {
+    "core": "",
+    "main": [
+      ["adj", "幼稚的，孩子气的（含贬义）"],
+      ["adj", "婴儿的，幼儿期的"]
+    ],
+    "extra": []
+  },
+  "infantry": {
+    "core": "",
+    "main": [
+      ["n", "步兵，步兵部队"]
+    ],
+    "extra": []
+  },
+  "infatuated": {
+    "core": "",
+    "main": [
+      ["adj", "迷恋的，着迷的"]
+    ],
+    "extra": []
+  },
+  "infatuation": {
+    "core": "",
+    "main": [
+      ["n", "迷恋，痴迷（常指短暂而盲目的）"]
+    ],
+    "extra": []
+  },
+  "infection": {
+    "core": "",
+    "main": [
+      ["n", "感染，传染"],
+      ["n", "传染病"]
+    ],
+    "extra": []
+  },
+  "infelicitous": {
+    "core": "",
+    "main": [
+      ["adj", "不妥当的，不恰当的（措辞、举止等）"],
+      ["adj", "不幸的，不吉利的"]
+    ],
+    "extra": []
+  },
+  "inferential": {
+    "core": "",
+    "main": [
+      ["adj", "推理的，推论的"]
+    ],
+    "extra": []
+  },
+  "inferiority": {
+    "core": "",
+    "main": [
+      ["n", "自卑，自卑感"],
+      ["n", "低劣，次等，劣势"]
+    ],
+    "extra": []
+  },
+  "infernal": {
+    "core": "",
+    "main": [
+      ["adj", "可恶的，讨厌透顶的（非正式）"],
+      ["adj", "地狱般的，恶魔的"]
+    ],
+    "extra": []
+  },
+  "inferno": {
+    "core": "",
+    "main": [
+      ["n", "熊熊大火，火海"],
+      ["n", "地狱，苦难之地"]
+    ],
+    "extra": []
+  },
+  "infertile": {
+    "core": "",
+    "main": [
+      ["adj", "不能生育的，不育的"],
+      ["adj", "贫瘠的，不毛的（土地）"]
+    ],
+    "extra": []
+  },
+  "infest": {
+    "core": "",
+    "main": [
+      ["v", "大批出没，成群滋生（害虫、老鼠等）"],
+      ["v", "寄生于"]
+    ],
+    "extra": []
+  },
+  "infidel": {
+    "core": "",
+    "main": [
+      ["n", "异教徒，无信仰者"],
+      ["adj", "无信仰的，异端的"]
+    ],
+    "extra": []
+  },
+  "infidelity": {
+    "core": "",
+    "main": [
+      ["n", "不忠，出轨（感情或婚姻中）"],
+      ["n", "背叛，不忠实"]
+    ],
+    "extra": []
+  },
+  "infiltrate": {
+    "core": "",
+    "main": [
+      ["v", "渗入，渗透"],
+      ["v", "潜入，混入（组织或敌区）"]
+    ],
+    "extra": []
+  },
+  "infiltration": {
+    "core": "",
+    "main": [
+      ["n", "渗透，渗入"],
+      ["n", "潜入"]
+    ],
+    "extra": []
+  },
+  "infinitesimal": {
+    "core": "",
+    "main": [
+      ["adj", "极小的，微乎其微的"],
+      ["n", "无穷小量（数学）"]
+    ],
+    "extra": []
+  },
+  "infinitesimally": {
+    "core": "",
+    "main": [
+      ["adv", "极小地，微乎其微地"]
+    ],
+    "extra": []
+  },
+  "infirmary": {
+    "core": "",
+    "main": [
+      ["n", "医务室，小医院"],
+      ["n", "疗养院"]
+    ],
+    "extra": []
+  },
+  "infirmity": {
+    "core": "",
+    "main": [
+      ["n", "虚弱，体弱（尤指年老或患病）"],
+      ["n", "疾病，弱点"]
+    ],
+    "extra": []
+  },
+  "inflame": {
+    "core": "",
+    "main": [
+      ["v", "激怒，煽动（情绪等）"],
+      ["v", "使发炎，红肿"]
+    ],
+    "extra": []
+  },
+  "inflamed": {
+    "core": "",
+    "main": [
+      ["adj", "发炎的，红肿的"],
+      ["adj", "激愤的，激昂的"]
+    ],
+    "extra": []
+  },
+  "inflammable": {
+    "core": "表示容易起火，词首部分在这里不表示否定。",
+    "main": [
+      [
+        "adj",
+        "易燃的"
+      ],
+      [
+        "adj",
+        "易怒的，易激动的"
+      ]
+    ],
+    "extra": []
+  },
+  "inflated": {
+    "core": "",
+    "main": [
+      ["adj", "膨胀的，充了气的"],
+      ["adj", "夸大的，过高的（价格、自我评价等）"]
+    ],
+    "extra": []
+  },
+  "inflection": {
+    "core": "",
+    "main": [
+      ["n", "语调变化，抑扬"],
+      ["n", "词形变化（语法）"],
+      ["n", "弯曲，转折"]
+    ],
+    "extra": []
+  },
+  "inflexible": {
+    "core": "",
+    "main": [
+      ["adj", "僵硬的，不可弯曲的"],
+      ["adj", "不知变通的，死板的（规则、态度等）"]
+    ],
+    "extra": []
+  },
+  "inflexibly": {
+    "core": "",
+    "main": [
+      ["adv", "僵硬地，死板地"],
+      ["adv", "坚定不屈地"]
+    ],
+    "extra": []
+  },
+  "inflict": {
+    "core": "",
+    "main": [
+      ["v", "使遭受，强加（痛苦、损害等）"]
+    ],
+    "extra": []
+  },
+  "infliction": {
+    "core": "",
+    "main": [
+      ["n", "施加，强加（痛苦、惩罚等）"],
+      ["n", "苦难，惩罚"]
+    ],
+    "extra": []
+  },
+  "inflow": {
+    "core": "",
+    "main": [
+      ["n", "流入，涌入"],
+      ["n", "流入物（资金、人流等）"]
+    ],
+    "extra": []
+  },
+  "influx": {
+    "core": "",
+    "main": [
+      ["n", "大量涌入，汇集（人口、资金等）"]
+    ],
+    "extra": []
+  },
+  "informal": {
+    "core": "",
+    "main": [
+      ["adj", "非正式的，不拘礼节的"],
+      ["adj", "口语的，通俗的（语言）"]
+    ],
+    "extra": []
+  },
+  "informant": {
+    "core": "",
+    "main": [
+      ["n", "提供消息的人，线人"],
+      ["n", "受访者，信息提供者（研究、调查等）"]
+    ],
+    "extra": []
+  },
+  "informative": {
+    "core": "",
+    "main": [
+      ["adj", "提供有用信息的，有启发性的"]
+    ],
+    "extra": []
+  },
+  "informer": {
+    "core": "",
+    "main": [
+      ["n", "告密者，线人（常指为钱举报罪行）"]
+    ],
+    "extra": []
+  },
+  "infraction": {
+    "core": "",
+    "main": [
+      ["n", "违规，违法行为（多指较轻的）"]
+    ],
+    "extra": []
+  }
+}

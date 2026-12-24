@@ -1,0 +1,314 @@
+{
+  "undeveloped": {
+    "core": "",
+    "main": [
+      ["adj", "未开发的，不发达的"],
+      ["adj", "未充分发育的"]
+    ],
+    "extra": []
+  },
+  "undifferentiated": {
+    "core": "",
+    "main": [
+      ["adj", "无差别的，无区分的"],
+      ["adj", "未分化的（生物学）"]
+    ],
+    "extra": []
+  },
+  "undiscovered": {
+    "core": "",
+    "main": [["adj", "未被发现的，不为人知的"]],
+    "extra": []
+  },
+  "undisputed": {
+    "core": "",
+    "main": [["adj", "无可置辩的，公认的，毫无争议的"]],
+    "extra": []
+  },
+  "undisturbed": {
+    "core": "",
+    "main": [
+      ["adj", "未受干扰的，未被触动的"],
+      ["adj", "平静的，安宁的"]
+    ],
+    "extra": []
+  },
+  "undoing": {
+    "core": "",
+    "main": [
+      ["n", "垮台，毁灭，祸根"],
+      ["n", "解开，撤销"]
+    ],
+    "extra": []
+  },
+  "undue": {
+    "core": "",
+    "main": [
+      ["adj", "过分的，过度的，不适当的"],
+      ["adj", "未到期的（金融、法律）"]
+    ],
+    "extra": []
+  },
+  "undulate": {
+    "core": "",
+    "main": [
+      ["v", "（使）波动，起伏，呈波浪形"],
+      ["adj", "波浪状的，起伏的"]
+    ],
+    "extra": []
+  },
+  "unearned": {
+    "core": "",
+    "main": [
+      ["adj", "不劳而获的，非劳动所得的"],
+      ["adj", "不应得的"]
+    ],
+    "extra": []
+  },
+  "unearth": {
+    "core": "",
+    "main": [
+      ["v", "挖掘出，掘出"],
+      ["v", "发现，揭露"]
+    ],
+    "extra": []
+  },
+  "uneducated": {
+    "core": "",
+    "main": [["adj", "未受过良好教育的，缺乏教养的"]],
+    "extra": []
+  },
+  "unemployed": {
+    "core": "",
+    "main": [
+      ["adj", "失业的"],
+      ["adj", "未被利用的（资金、资源等）"]
+    ],
+    "extra": []
+  },
+  "unending": {
+    "core": "",
+    "main": [["adj", "无休止的，不断的，没完没了的"]],
+    "extra": []
+  },
+  "uneven": {
+    "core": "",
+    "main": [
+      ["adj", "不平坦的，高低不平的"],
+      ["adj", "不均匀的，不均衡的"],
+      ["adj", "奇数的（较少用）"]
+    ],
+    "extra": []
+  },
+  "unevenly": {
+    "core": "",
+    "main": [
+      ["adv", "不均匀地，不均衡地"],
+      ["adv", "不平坦地"]
+    ],
+    "extra": []
+  },
+  "unexampled": {
+    "core": "",
+    "main": [["adj", "前所未有的，无先例的，无可比拟的"]],
+    "extra": []
+  },
+  "unexpectedly": {
+    "core": "",
+    "main": [["adv", "出乎意料地，意外地"]],
+    "extra": []
+  },
+  "unexplored": {
+    "core": "",
+    "main": [["adj", "未经探索的，未勘查的"]],
+    "extra": []
+  },
+  "unfailing": {
+    "core": "",
+    "main": [
+      ["adj", "经久不衰的，始终如一的"],
+      ["adj", "可靠不竭的，源源不断的"]
+    ],
+    "extra": []
+  },
+  "unfailingly": {
+    "core": "",
+    "main": [["adv", "始终如一地，可靠地"]],
+    "extra": []
+  },
+  "unfair": {
+    "core": "",
+    "main": [["adj", "不公平的，不公正的"]],
+    "extra": []
+  },
+  "unfairly": {
+    "core": "",
+    "main": [["adv", "不公平地，不公正地"]],
+    "extra": []
+  },
+  "unfamiliar": {
+    "core": "",
+    "main": [["adj", "不熟悉的，陌生的"]],
+    "extra": []
+  },
+  "unfathomed": {
+    "core": "",
+    "main": [
+      ["adj", "未测深度的，深不可测的"],
+      ["adj", "难以理解的，未解决的"]
+    ],
+    "extra": []
+  },
+  "unfavorably": {
+    "core": "",
+    "main": [["adv", "不利地，不赞成地，反感地"]],
+    "extra": []
+  },
+  "unfertilized": {
+    "core": "",
+    "main": [
+      ["adj", "未受精的（生物学）"],
+      ["adj", "未施肥的（农业）"]
+    ],
+    "extra": []
+  },
+  "unfettered": {
+    "core": "",
+    "main": [["adj", "无拘无束的，不受限制的"]],
+    "extra": []
+  },
+  "unflappable": {
+    "core": "",
+    "main": [["adj", "镇定自若的，临危不乱的"]],
+    "extra": []
+  },
+  "unfocused": {
+    "core": "",
+    "main": [
+      ["adj", "没有重点的，漫无目标的"],
+      ["adj", "未聚焦的，模糊的（图像等）"]
+    ],
+    "extra": []
+  },
+  "unforeseen": {
+    "core": "",
+    "main": [["adj", "未预料到的，意外的"]],
+    "extra": []
+  },
+  "unfortunate": {
+    "core": "",
+    "main": [
+      ["adj", "不幸的，倒霉的"],
+      ["adj", "令人遗憾的，不合适的"],
+      ["n", "不幸的人"]
+    ],
+    "extra": []
+  },
+  "unfounded": {
+    "core": "",
+    "main": [["adj", "毫无根据的，无稽的"]],
+    "extra": []
+  },
+  "unfrequented": {
+    "core": "",
+    "main": [["adj", "人迹罕至的，很少有人去的"]],
+    "extra": []
+  },
+  "unfurl": {
+    "core": "",
+    "main": [
+      ["v", "展开，打开（旗帜、风帆等）"],
+      ["v", "展示，呈现"]
+    ],
+    "extra": []
+  },
+  "ungainly": {
+    "core": "",
+    "main": [
+      ["adj", "笨拙的，体态不雅的"],
+      ["adj", "笨重难拿的"]
+    ],
+    "extra": []
+  },
+  "unguarded": {
+    "core": "",
+    "main": [
+      ["adj", "毫无防备的，未设防的"],
+      ["adj", "脱口而出的，疏忽大意的"]
+    ],
+    "extra": []
+  },
+  "unguent": {
+    "core": "",
+    "main": [["n", "油膏，药膏，软膏"]],
+    "extra": []
+  },
+  "unhappy": {
+    "core": "",
+    "main": [
+      ["adj", "不开心的，难过的，不幸的"],
+      ["adj", "不满意的，不恰当的"]
+    ],
+    "extra": []
+  },
+  "unhindered": {
+    "core": "",
+    "main": [["adj", "不受阻碍的，畅通无阻的"]],
+    "extra": []
+  },
+  "unicorn": {
+    "core": "",
+    "main": [["n", "独角兽（传说中的动物）"]],
+    "extra": []
+  },
+  "uniformitarianism": {
+    "core": "",
+    "main": [["n", "均变论（地质学，认为地质变化是渐进的）"]],
+    "extra": []
+  },
+  "uniformity": {
+    "core": "",
+    "main": [["n", "一致性，均匀性，划一"]],
+    "extra": []
+  },
+  "unilateral": {
+    "core": "",
+    "main": [["adj", "单方面的，单边的"]],
+    "extra": []
+  },
+  "unimaginable": {
+    "core": "",
+    "main": [["adj", "难以想象的，不可思议的"]],
+    "extra": []
+  },
+  "unimpeachable": {
+    "core": "",
+    "main": [["adj", "无可挑剔的，无可指责的，确凿无疑的"]],
+    "extra": []
+  },
+  "unimportant": {
+    "core": "",
+    "main": [["adj", "不重要的，无关紧要的"]],
+    "extra": []
+  },
+  "unincorporated": {
+    "core": "",
+    "main": [["adj", "未组成公司的，未建制的"]],
+    "extra": []
+  },
+  "uninhabitable": {
+    "core": "",
+    "main": [["adj", "不适合居住的"]],
+    "extra": []
+  },
+  "uninhabited": {
+    "core": "",
+    "main": [["adj", "无人居住的，杳无人迹的"]],
+    "extra": []
+  },
+  "unintentionally": {
+    "core": "",
+    "main": [["adv", "无意地，非故意地"]],
+    "extra": []
+  }
+}

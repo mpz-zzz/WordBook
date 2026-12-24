@@ -1,0 +1,371 @@
+{
+  "pettish": {
+    "core": "",
+    "main": [
+      ["adj", "易怒的，爱闹脾气的"]
+    ],
+    "extra": []
+  },
+  "petulant": {
+    "core": "",
+    "main": [
+      ["adj", "脾气暴躁的，爱使性子的"]
+    ],
+    "extra": []
+  },
+  "phantasmal": {
+    "core": "",
+    "main": [
+      ["adj", "幻影般的，幽灵似的"]
+    ],
+    "extra": []
+  },
+  "phantom": {
+    "core": "",
+    "main": [
+      ["n", "幽灵，幻影"],
+      ["n", "虚幻的事物"],
+      ["adj", "幻觉的，幽灵般的"]
+    ],
+    "extra": []
+  },
+  "pharmaceutical": {
+    "core": "",
+    "main": [
+      ["adj", "制药的，药物的"],
+      ["n", "药物，药品"]
+    ],
+    "extra": []
+  },
+  "pharmacology": {
+    "core": "",
+    "main": [
+      ["n", "药理学"]
+    ],
+    "extra": []
+  },
+  "phatic": {
+    "core": "",
+    "main": [
+      ["adj", "寒暄交际的（重在建立联系而非传递信息）"]
+    ],
+    "extra": []
+  },
+  "phenom": {
+    "core": "",
+    "main": [
+      ["n", "奇才，杰出人物（尤指运动员，美口）"]
+    ],
+    "extra": []
+  },
+  "phenomenal": {
+    "core": "",
+    "main": [
+      ["adj", "非凡的，惊人的"],
+      ["adj", "现象的（哲学）"]
+    ],
+    "extra": []
+  },
+  "pheromone": {
+    "core": "",
+    "main": [
+      ["n", "信息素（动物分泌的化学信号）"]
+    ],
+    "extra": []
+  },
+  "phial": {
+    "core": "",
+    "main": [
+      ["n", "小玻璃瓶，小药瓶"]
+    ],
+    "extra": []
+  },
+  "philadelphia": {
+    "core": "",
+    "main": [
+      ["n", "费城（美国城市，首字母通常大写）"]
+    ],
+    "extra": []
+  },
+  "philander": {
+    "core": "",
+    "main": [
+      ["v", "四处调情，拈花惹草（多指男子）"]
+    ],
+    "extra": []
+  },
+  "philanthropist": {
+    "core": "",
+    "main": [
+      ["n", "慈善家，乐善好施者"]
+    ],
+    "extra": []
+  },
+  "philatelist": {
+    "core": "",
+    "main": [
+      ["n", "集邮家"]
+    ],
+    "extra": []
+  },
+  "philately": {
+    "core": "",
+    "main": [
+      ["n", "集邮，集邮学"]
+    ],
+    "extra": []
+  },
+  "philippine": {
+    "core": "",
+    "main": [
+      ["adj", "菲律宾的，菲律宾人的（首字母通常大写）"]
+    ],
+    "extra": []
+  },
+  "philistine": {
+    "core": "",
+    "main": [
+      ["n", "庸人，市侩（不关心或不欣赏艺术文化）"],
+      ["adj", "庸俗的，缺乏艺术修养的"]
+    ],
+    "extra": []
+  },
+  "philogyny": {
+    "core": "",
+    "main": [
+      ["n", "对女性的爱慕，喜爱女性"]
+    ],
+    "extra": []
+  },
+  "philology": {
+    "core": "",
+    "main": [
+      ["n", "语文学，历史语言学"],
+      ["n", "文献学"]
+    ],
+    "extra": []
+  },
+  "philosophic": {
+    "core": "",
+    "main": [
+      ["adj", "哲学的，哲学家的"],
+      ["adj", "达观的，冷静处事的"]
+    ],
+    "extra": []
+  },
+  "philosophical": {
+    "core": "",
+    "main": [
+      ["adj", "哲学的"],
+      ["adj", "达观的，冷静超然的"]
+    ],
+    "extra": []
+  },
+  "phlegmatic": {
+    "core": "",
+    "main": [
+      ["adj", "冷静沉着的，不易激动的"],
+      ["adj", "冷淡的，反应迟钝的"]
+    ],
+    "extra": []
+  },
+  "phobia": {
+    "core": "",
+    "main": [
+      ["n", "恐惧症，极度恐惧"]
+    ],
+    "extra": []
+  },
+  "phoenix": {
+    "core": "",
+    "main": [
+      ["n", "凤凰，不死鸟（神话中浴火重生）"],
+      ["n", "菲尼克斯，凤凰城（美国城市，首字母大写）"]
+    ],
+    "extra": []
+  },
+  "phonetic": {
+    "core": "",
+    "main": [
+      ["adj", "语音的，语音学的"]
+    ],
+    "extra": []
+  },
+  "phonograph": {
+    "core": "",
+    "main": [
+      ["n", "留声机"]
+    ],
+    "extra": []
+  },
+  "phony": {
+    "core": "",
+    "main": [
+      ["adj", "假的，虚伪的（非正式）"],
+      ["n", "假货，伪君子（非正式）"]
+    ],
+    "extra": []
+  },
+  "phosphate": {
+    "core": "",
+    "main": [
+      ["n", "磷酸盐"]
+    ],
+    "extra": []
+  },
+  "phosphorescence": {
+    "core": "",
+    "main": [
+      ["n", "磷光，微弱持续的光"]
+    ],
+    "extra": []
+  },
+  "phosphorus": {
+    "core": "",
+    "main": [
+      ["n", "磷（化学元素）"]
+    ],
+    "extra": []
+  },
+  "photodissociation": {
+    "core": "",
+    "main": [
+      ["n", "光解离，光解作用（化学、物理）"]
+    ],
+    "extra": []
+  },
+  "photoflash": {
+    "core": "",
+    "main": [
+      ["n", "闪光灯（摄影用）"]
+    ],
+    "extra": []
+  },
+  "photogrammetry": {
+    "core": "",
+    "main": [
+      ["n", "摄影测量法"]
+    ],
+    "extra": []
+  },
+  "photographer": {
+    "core": "",
+    "main": [
+      ["n", "摄影师"]
+    ],
+    "extra": []
+  },
+  "photojournalism": {
+    "core": "",
+    "main": [
+      ["n", "摄影新闻，新闻摄影"]
+    ],
+    "extra": []
+  },
+  "photophilous": {
+    "core": "",
+    "main": [
+      ["adj", "喜光的（生物学）"]
+    ],
+    "extra": []
+  },
+  "photosphere": {
+    "core": "",
+    "main": [
+      ["n", "光球，光球层（恒星表面）"]
+    ],
+    "extra": []
+  },
+  "photosynthesis": {
+    "core": "",
+    "main": [
+      ["n", "光合作用"]
+    ],
+    "extra": []
+  },
+  "phylum": {
+    "core": "",
+    "main": [
+      ["n", "门（生物分类层级）"],
+      ["n", "语系，大语群（语言学）"]
+    ],
+    "extra": []
+  },
+  "physic": {
+    "core": "",
+    "main": [
+      ["n", "药物，泻药（旧称）"],
+      ["v", "给…服药，治疗（旧称）"]
+    ],
+    "extra": []
+  },
+  "physiognomy": {
+    "core": "",
+    "main": [
+      ["n", "面容，相貌"],
+      ["n", "相面术，看相"],
+      ["n", "地貌，地形特征"]
+    ],
+    "extra": []
+  },
+  "physiologically": {
+    "core": "",
+    "main": [
+      ["adv", "生理上，在生理学方面"]
+    ],
+    "extra": []
+  },
+  "physiology": {
+    "core": "",
+    "main": [
+      ["n", "生理学"],
+      ["n", "生理机能"]
+    ],
+    "extra": []
+  },
+  "physique": {
+    "core": "",
+    "main": [
+      ["n", "体格，体形"]
+    ],
+    "extra": []
+  },
+  "phytoremediation": {
+    "core": "",
+    "main": [
+      ["n", "植物修复，植物治理（清除污染）"]
+    ],
+    "extra": []
+  },
+  "pianist": {
+    "core": "",
+    "main": [
+      ["n", "钢琴家，钢琴演奏者"]
+    ],
+    "extra": []
+  },
+  "piazza": {
+    "core": "",
+    "main": [
+      ["n", "广场（尤指意大利城镇的）"],
+      ["n", "柱廊，带顶外廊"]
+    ],
+    "extra": []
+  },
+  "picayunish": {
+    "core": "",
+    "main": [
+      ["adj", "微不足道的，琐碎的"],
+      ["adj", "小气的，廉价无价值的"]
+    ],
+    "extra": []
+  },
+  "pickaxe": {
+    "core": "",
+    "main": [
+      ["n", "鹤嘴锄，十字镐"],
+      ["v", "用鹤嘴锄挖掘"]
+    ],
+    "extra": []
+  }
+}

@@ -1,0 +1,305 @@
+{
+  "subtractive": {
+    "core": "",
+    "main": [
+      ["adj", "减去的，减法的"],
+      ["adj", "负的，带减号的"]
+    ],
+    "extra": []
+  },
+  "subtropic": {
+    "core": "",
+    "main": [["adj", "亚热带的，副热带的"]],
+    "extra": []
+  },
+  "subtropical": {
+    "core": "",
+    "main": [["adj", "亚热带的，副热带的"]],
+    "extra": []
+  },
+  "suburban": {
+    "core": "",
+    "main": [
+      ["adj", "郊区的，市郊的"],
+      ["adj", "狭隘庸俗的（见识、趣味等，含贬义）"]
+    ],
+    "extra": []
+  },
+  "suburbanization": {
+    "core": "",
+    "main": [["n", "郊区化，市郊化"]],
+    "extra": []
+  },
+  "subvention": {
+    "core": "",
+    "main": [["n", "补助金，津贴（多指政府发放的）"]],
+    "extra": []
+  },
+  "subversive": {
+    "core": "",
+    "main": [
+      ["adj", "颠覆性的，蓄意破坏制度的"],
+      ["n", "颠覆分子，破坏分子"]
+    ],
+    "extra": []
+  },
+  "subvert": {
+    "core": "",
+    "main": [
+      ["v", "颠覆，推翻（政权、制度等）"],
+      ["v", "暗中破坏，削弱（原则、信仰等）"]
+    ],
+    "extra": []
+  },
+  "succedaneum": {
+    "core": "",
+    "main": [["n", "替代品，代用品（尤指代用药）"]],
+    "extra": []
+  },
+  "successional": {
+    "core": "",
+    "main": [
+      ["adj", "连续的，接连不断的"],
+      ["adj", "演替的（生态学）"]
+    ],
+    "extra": []
+  },
+  "successively": {
+    "core": "",
+    "main": [["adv", "接连地，依次，相继地"]],
+    "extra": []
+  },
+  "succinct": {
+    "core": "",
+    "main": [["adj", "简明的，简洁扼要的"]],
+    "extra": []
+  },
+  "succinctly": {
+    "core": "",
+    "main": [["adv", "简明地，简洁扼要地"]],
+    "extra": []
+  },
+  "succor": {
+    "core": "",
+    "main": [
+      ["n", "援助，救助（困境中的）"],
+      ["v", "援助，救助（美式拼写）"]
+    ],
+    "extra": []
+  },
+  "succubus": {
+    "core": "",
+    "main": [["n", "女妖，女梦魔（传说中引诱熟睡男子的恶魔）"]],
+    "extra": []
+  },
+  "succulent": {
+    "core": "",
+    "main": [
+      ["adj", "多汁的，鲜美多汁的（食物等）"],
+      ["adj", "肉质多汁的（植物）"],
+      ["n", "多肉植物"]
+    ],
+    "extra": []
+  },
+  "succumb": {
+    "core": "",
+    "main": [
+      ["v", "屈服，屈从（诱惑、压力等）"],
+      ["v", "死于，因…而去世（疾病、伤势等）"]
+    ],
+    "extra": []
+  },
+  "suddenly": {
+    "core": "",
+    "main": [["adv", "突然，忽然"]],
+    "extra": []
+  },
+  "suede": {
+    "core": "",
+    "main": [["n", "绒面革，麂皮（表面起绒的软皮革）"]],
+    "extra": []
+  },
+  "sufficiency": {
+    "core": "",
+    "main": [["n", "充足，充分"]],
+    "extra": []
+  },
+  "suffocate": {
+    "core": "",
+    "main": [
+      ["v", "（使）窒息，闷死"],
+      ["v", "压抑，窒息（创造力、感情等）"]
+    ],
+    "extra": []
+  },
+  "suffrage": {
+    "core": "",
+    "main": [["n", "选举权，投票权（政治）"]],
+    "extra": []
+  },
+  "suffuse": {
+    "core": "",
+    "main": [["v", "充满，弥漫（光线、色彩、情绪等）"]],
+    "extra": []
+  },
+  "sugarcane": {
+    "core": "",
+    "main": [["n", "甘蔗"]],
+    "extra": []
+  },
+  "sugarlike": {
+    "core": "",
+    "main": [["adj", "像糖一样的，类糖的"]],
+    "extra": []
+  },
+  "suggestible": {
+    "core": "",
+    "main": [["adj", "易受暗示影响的，耳根软的"]],
+    "extra": []
+  },
+  "suggestive": {
+    "core": "",
+    "main": [
+      ["adj", "引起联想的，有所暗示的"],
+      ["adj", "含蓄色情的，带挑逗意味的"]
+    ],
+    "extra": []
+  },
+  "suitably": {
+    "core": "",
+    "main": [["adv", "适当地，恰如其分地"]],
+    "extra": []
+  },
+  "suitor": {
+    "core": "",
+    "main": [
+      ["n", "求婚者，追求者"],
+      ["n", "起诉人，原告（法律）"]
+    ],
+    "extra": []
+  },
+  "sulfate": {
+    "core": "",
+    "main": [["n", "硫酸盐（或硫酸酯，美式拼写）"]],
+    "extra": []
+  },
+  "sulfide": {
+    "core": "",
+    "main": [["n", "硫化物（美式拼写）"]],
+    "extra": []
+  },
+  "sulfuric": {
+    "core": "",
+    "main": [["adj", "硫的，含硫的（化学，美式拼写）"]],
+    "extra": []
+  },
+  "sulky": {
+    "core": "",
+    "main": [["adj", "生闷气的，阴沉不悦的"]],
+    "extra": []
+  },
+  "sully": {
+    "core": "",
+    "main": [
+      ["v", "玷污，损害（名声、形象等）"],
+      ["v", "弄脏"]
+    ],
+    "extra": []
+  },
+  "sultry": {
+    "core": "",
+    "main": [
+      ["adj", "闷热的，湿热的（天气、空气）"],
+      ["adj", "风情万种的，性感的（含诱惑意味）"]
+    ],
+    "extra": []
+  },
+  "sumerian": {
+    "core": "",
+    "main": [
+      ["n", "苏美尔人"],
+      ["n", "苏美尔语"],
+      ["adj", "苏美尔人的，苏美尔语的"]
+    ],
+    "extra": []
+  },
+  "summarily": {
+    "core": "",
+    "main": [
+      ["adv", "立即，草率地（不经正常程序）"],
+      ["adv", "简要地，概括地"]
+    ],
+    "extra": []
+  },
+  "summarization": {
+    "core": "",
+    "main": [["n", "概括，总结，摘要"]],
+    "extra": []
+  },
+  "summer": {
+    "core": "",
+    "main": [
+      ["n", "夏天，夏季"],
+      ["v", "过夏天，避暑"]
+    ],
+    "extra": []
+  },
+  "summertime": {
+    "core": "",
+    "main": [["n", "夏季，夏天"]],
+    "extra": []
+  },
+  "sumptuous": {
+    "core": "",
+    "main": [["adj", "奢华的，华丽的，丰盛的"]],
+    "extra": []
+  },
+  "sunbaked": {
+    "core": "",
+    "main": [["adj", "日晒的，被太阳晒干发硬的"]],
+    "extra": []
+  },
+  "sunburst": {
+    "core": "",
+    "main": [
+      ["n", "破云而出的阳光"],
+      ["n", "放射状太阳图案（或饰物）"]
+    ],
+    "extra": []
+  },
+  "sunder": {
+    "core": "",
+    "main": [["v", "撕裂，拆散，使分离（书面语）"]],
+    "extra": []
+  },
+  "sundial": {
+    "core": "",
+    "main": [["n", "日晷（靠日影计时的器具）"]],
+    "extra": []
+  },
+  "sundry": {
+    "core": "",
+    "main": [["adj", "各种各样的，零星的"]],
+    "extra": []
+  },
+  "sunflower": {
+    "core": "",
+    "main": [["n", "向日葵"]],
+    "extra": []
+  },
+  "sunlight": {
+    "core": "",
+    "main": [["n", "阳光，日光"]],
+    "extra": []
+  },
+  "sunlit": {
+    "core": "",
+    "main": [["adj", "阳光照射的，洒满阳光的"]],
+    "extra": []
+  },
+  "superabound": {
+    "core": "",
+    "main": [["v", "过剩，极为充裕"]],
+    "extra": []
+  }
+}

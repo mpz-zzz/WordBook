@@ -1,0 +1,383 @@
+{
+  "inscrutable": {
+    "core": "",
+    "main": [
+      ["adj", "难以捉摸的，深不可测的（表情、态度等）"]
+    ],
+    "extra": []
+  },
+  "insecure": {
+    "core": "",
+    "main": [
+      ["adj", "缺乏安全感的，不自信的"],
+      ["adj", "不安全的，不稳固的（工作、设施等）"]
+    ],
+    "extra": []
+  },
+  "insensitivity": {
+    "core": "",
+    "main": [
+      ["n", "迟钝，不敏感"],
+      ["n", "冷漠，缺乏体贴"]
+    ],
+    "extra": []
+  },
+  "insertion": {
+    "core": "",
+    "main": [
+      ["n", "插入，植入"],
+      ["n", "插入物，插页"]
+    ],
+    "extra": []
+  },
+  "insider": {
+    "core": "",
+    "main": [
+      ["n", "知情者，内部人员"]
+    ],
+    "extra": []
+  },
+  "insidious": {
+    "core": "",
+    "main": [
+      ["adj", "潜移默化有害的，暗中侵害的"],
+      ["adj", "阴险的，隐伏的"]
+    ],
+    "extra": []
+  },
+  "insightful": {
+    "core": "",
+    "main": [
+      ["adj", "富有洞察力的，有深刻见解的"]
+    ],
+    "extra": []
+  },
+  "insignia": {
+    "core": "",
+    "main": [
+      ["n", "徽章，袖章，标识（表示职衔或归属）"]
+    ],
+    "extra": []
+  },
+  "insinuate": {
+    "core": "",
+    "main": [
+      ["v", "暗指，影射（多含贬义）"],
+      ["v", "巧妙地挤入，慢慢渗入（某处或关系）"]
+    ],
+    "extra": []
+  },
+  "insipid": {
+    "core": "",
+    "main": [
+      ["adj", "淡而无味的（食物）"],
+      ["adj", "枯燥乏味的，平淡的（作品、谈话等）"]
+    ],
+    "extra": []
+  },
+  "insistence": {
+    "core": "",
+    "main": [
+      ["n", "坚持，坚决要求"]
+    ],
+    "extra": []
+  },
+  "insolate": {
+    "core": "",
+    "main": [
+      ["v", "曝晒，使受日晒"]
+    ],
+    "extra": []
+  },
+  "insolent": {
+    "core": "",
+    "main": [
+      ["adj", "傲慢无礼的，粗鲁的"]
+    ],
+    "extra": []
+  },
+  "insoluble": {
+    "core": "",
+    "main": [
+      ["adj", "难解决的，无解的（问题）"],
+      ["adj", "不溶解的（化学）"]
+    ],
+    "extra": []
+  },
+  "insolvent": {
+    "core": "",
+    "main": [
+      ["adj", "无偿债能力的，破产的"]
+    ],
+    "extra": []
+  },
+  "insomnia": {
+    "core": "",
+    "main": [
+      ["n", "失眠，失眠症"]
+    ],
+    "extra": []
+  },
+  "insouciance": {
+    "core": "",
+    "main": [
+      ["n", "无忧无虑，漫不经心"]
+    ],
+    "extra": []
+  },
+  "inspired": {
+    "core": "",
+    "main": [
+      ["adj", "有灵感的，卓越的，富有创意的"]
+    ],
+    "extra": []
+  },
+  "inspiring": {
+    "core": "",
+    "main": [
+      ["adj", "鼓舞人心的，令人振奋的"]
+    ],
+    "extra": []
+  },
+  "inspissate": {
+    "core": "",
+    "main": [
+      ["v", "浓缩，使变稠"]
+    ],
+    "extra": []
+  },
+  "instalment": {
+    "core": "英式拼法，美式拼法通常多一个字母。",
+    "main": [
+      [
+        "n",
+        "分期支付的每一笔款项"
+      ],
+      [
+        "n",
+        "连载的一期，连续剧的一集"
+      ]
+    ],
+    "extra": []
+  },
+  "instantaneously": {
+    "core": "",
+    "main": [
+      ["adv", "瞬间地，即刻地"]
+    ],
+    "extra": []
+  },
+  "instantiate": {
+    "core": "",
+    "main": [
+      ["v", "举例说明，例示"],
+      ["v", "实例化（计算机）"]
+    ],
+    "extra": []
+  },
+  "instigate": {
+    "core": "",
+    "main": [
+      ["v", "煽动，唆使，挑起（事端、暴乱等）"]
+    ],
+    "extra": []
+  },
+  "instigation": {
+    "core": "",
+    "main": [
+      ["n", "唆使，煽动，挑唆"]
+    ],
+    "extra": []
+  },
+  "instill": {
+    "core": "",
+    "main": [
+      ["v", "逐步灌输，使潜移默化（观念、信心等）"]
+    ],
+    "extra": []
+  },
+  "instinctive": {
+    "core": "",
+    "main": [
+      ["adj", "本能的，直觉的"]
+    ],
+    "extra": []
+  },
+  "instinctively": {
+    "core": "",
+    "main": [
+      ["adv", "本能地，直觉地"]
+    ],
+    "extra": []
+  },
+  "instructive": {
+    "core": "",
+    "main": [
+      ["adj", "有教育意义的，富有启发性的"]
+    ],
+    "extra": []
+  },
+  "instrumentalist": {
+    "core": "",
+    "main": [
+      ["n", "乐器演奏家"]
+    ],
+    "extra": [
+      ["n", "工具主义者（哲学）"]
+    ]
+  },
+  "insubordinate": {
+    "core": "",
+    "main": [
+      ["adj", "不服从上级指令的，桀骜不驯的"]
+    ],
+    "extra": []
+  },
+  "insufferable": {
+    "core": "",
+    "main": [
+      ["adj", "令人无法忍受的，讨厌透顶的（常指人或言行）"]
+    ],
+    "extra": []
+  },
+  "insufficiency": {
+    "core": "",
+    "main": [
+      ["n", "不足，不充分"],
+      ["n", "机能不全，功能不足（医学）"]
+    ],
+    "extra": []
+  },
+  "insular": {
+    "core": "",
+    "main": [
+      ["adj", "狭隘的，保守封闭的（眼界、观念等）"],
+      ["adj", "孤立的，与世隔绝的"],
+      ["adj", "海岛的，岛民的"]
+    ],
+    "extra": []
+  },
+  "insularity": {
+    "core": "",
+    "main": [
+      ["n", "狭隘，保守封闭（观念、态度等）"],
+      ["n", "孤立，岛屿特征"]
+    ],
+    "extra": []
+  },
+  "insulation": {
+    "core": "",
+    "main": [
+      ["n", "隔热，隔音，绝缘"],
+      ["n", "隔热材料，绝缘材料"]
+    ],
+    "extra": []
+  },
+  "insulin": {
+    "core": "",
+    "main": [
+      ["n", "胰岛素"]
+    ],
+    "extra": []
+  },
+  "insuperable": {
+    "core": "",
+    "main": [
+      ["adj", "难以克服的，无法逾越的"]
+    ],
+    "extra": []
+  },
+  "insurgent": {
+    "core": "",
+    "main": [
+      ["n", "叛乱者，起义者"],
+      ["adj", "起义的，反叛的"]
+    ],
+    "extra": []
+  },
+  "insurmountable": {
+    "core": "",
+    "main": [
+      ["adj", "难以克服的，不可逾越的"]
+    ],
+    "extra": []
+  },
+  "insurrection": {
+    "core": "",
+    "main": [
+      ["n", "起义，暴动，武装叛乱"]
+    ],
+    "extra": []
+  },
+  "intaglio": {
+    "core": "",
+    "main": [
+      ["n", "凹雕，阴雕"],
+      ["v", "作凹雕"]
+    ],
+    "extra": []
+  },
+  "intangible": {
+    "core": "",
+    "main": [
+      ["adj", "无形的（如资产、影响）"],
+      ["adj", "难以捉摸的，不易描述的"],
+      ["n", "无形资产"]
+    ],
+    "extra": []
+  },
+  "integrated": {
+    "core": "",
+    "main": [
+      ["adj", "综合的，一体化的"],
+      ["adj", "各群体融合的（种族、社群等）"]
+    ],
+    "extra": []
+  },
+  "integration": {
+    "core": "",
+    "main": [
+      ["n", "整合，融合，一体化"],
+      ["n", "集成（工程、电子）"],
+      ["n", "积分（数学）"]
+    ],
+    "extra": []
+  },
+  "integrative": {
+    "core": "",
+    "main": [
+      ["adj", "整合的，一体化的"]
+    ],
+    "extra": []
+  },
+  "integument": {
+    "core": "",
+    "main": [
+      ["n", "外皮，外壳（生物体的皮肤、果皮、种皮等）"]
+    ],
+    "extra": []
+  },
+  "intellectually": {
+    "core": "",
+    "main": [
+      ["adv", "智力上，知性地"],
+      ["adv", "理智地"]
+    ],
+    "extra": []
+  },
+  "intelligently": {
+    "core": "",
+    "main": [
+      ["adv", "聪明地，明智地"]
+    ],
+    "extra": []
+  },
+  "intemperate": {
+    "core": "",
+    "main": [
+      ["adj", "无节制的，过激的（言行、饮酒等）"],
+      ["adj", "极端的，不温和的（气候）"]
+    ],
+    "extra": []
+  }
+}

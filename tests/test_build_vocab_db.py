@@ -9,7 +9,7 @@ import pytest
 
 from scripts.build_vocab_db import DEFAULT_BOOKS, EXTRA_BOOKS, build_database, parse_word_entry
 from scripts.build_release_vocab import build_release
-from wordbook.glossary import Glossary, batch_id
+from wordbook.glossary import Glossary, batch_id, read_builtin_batches
 
 
 def test_release_requires_six_books_and_preserves_existing_data(tmp_path):
@@ -30,16 +30,21 @@ def test_release_requires_six_books_and_preserves_existing_data(tmp_path):
             archive.writestr("book.json", _make_entry("sandwich", 1, "夹心面包"))
     revised = {"sandwich": {"core": "", "main": [["n", "三明治"]], "extra": [["v", "把…夹在中间"]]}}
     batch = tmp_path / f"batch_0001_{batch_id(revised)}.json"
+    batch.write_text(json.dumps({"sandwich": None}), encoding="utf8")
+    with pytest.raises(ValueError, match="内置释义缺失"):
+        build_release(tmp_path, dictionary, destination, glossary_dir=tmp_path)
+    assert not destination.exists()
     batch.write_text(json.dumps(revised), encoding="utf8")
     build_release(tmp_path, dictionary, destination, glossary_dir=tmp_path)
     output = destination / "data" / "vocab.db"
-    assert {f.name for f in output.parent.iterdir()} == {"vocab.db", "meanings.json"}
+    assert {f.name for f in output.parent.iterdir()} == {"vocab.db"}
     glossary = Glossary(output.parent, revised)
-    assert glossary.entries == revised
+    assert read_builtin_batches(tmp_path, set(revised)) == revised
+    assert "三明治" in glossary.search["sandwich"]
     assert not glossary.snapshot()["canUndo"]
     with closing(sqlite3.connect(output)) as db:
         assert db.execute("SELECT count(DISTINCT book_code) FROM word_books").fetchone() == (6,)
-        assert "三明治" in db.execute("SELECT trans_json FROM words").fetchone()[0]
+        assert db.execute("SELECT trans_json FROM words").fetchone() == ("[]",)
         assert not db.execute("SELECT 1 FROM word_progress").fetchone()
     before = output.read_bytes()
     with pytest.raises(FileExistsError):
@@ -160,3 +165,11 @@ def test_demo_has_three_books_and_no_user_activity(tmp_path):
         assert kinds == {"root", "syno", "confusable"}
     finally:
         conn.close()
+
+
+def test_builtin_rejects_incomplete_coverage(tmp_path):
+    revised = {"sandwich": {"core": "", "main": [["n", "三明治"]], "extra": []}}
+    path = tmp_path / f"batch_0001_{batch_id(revised)}.json"
+    path.write_text(json.dumps(revised), "utf8")
+    with pytest.raises(ValueError, match="未覆盖"):
+        read_builtin_batches(tmp_path, {"sandwich", "commit"})

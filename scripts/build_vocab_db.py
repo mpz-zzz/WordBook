@@ -123,8 +123,11 @@ def _iter_zip_entries(zip_path: Path):
 
 def build_database(books: list[tuple[str, Path]], db_path: Path, *,
                    extend_from: Path | None = None,
-                   dictionary_path: Path | None = None) -> dict[str, Any]:
+                   dictionary_path: Path | None = None,
+                   builtin_only: bool = False) -> dict[str, Any]:
     """Build separately, then create the destination without overwriting study data."""
+    if builtin_only and extend_from is not None:
+        raise ValueError("内置词库必须从空库构建")
     db_path.parent.mkdir(parents=True, exist_ok=True)
     if db_path.exists():
         raise FileExistsError(f"已保留现有数据库 {db_path}。请用 --output 指定新文件。")
@@ -140,13 +143,14 @@ def build_database(books: list[tuple[str, Path]], db_path: Path, *,
             if extend_from:
                 folders.append(extend_from.parent)
             dictionary_path = next((d / "stardict.db" for d in folders if (d / "stardict.db").is_file()), None)
-        summary = _populate_database(books, temporary, dictionary_path)
+        summary = _populate_database(books, temporary, dictionary_path, builtin_only=builtin_only)
         with temporary.open("rb") as source, db_path.open("xb") as target:
             shutil.copyfileobj(source, target)
     return {**summary, "db_path": str(db_path)}
 
 
-def _populate_database(books: list[tuple[str, Path]], db_path: Path, dictionary_path: Path | None) -> dict[str, Any]:
+def _populate_database(books: list[tuple[str, Path]], db_path: Path, dictionary_path: Path | None,
+                       *, builtin_only: bool) -> dict[str, Any]:
     conn = sqlite3.connect(db_path)
     book_counts: dict[str, int] = {}
     contributions = defaultdict(lambda: defaultdict(list))
@@ -159,7 +163,8 @@ def _populate_database(books: list[tuple[str, Path]], db_path: Path, dictionary_
                 if not entry["head_word"]:
                     continue
                 lower = entry["head_word_lower"]
-                contributions[lower][book_code].extend(entry["trans"])
+                if not builtin_only:
+                    contributions[lower][book_code].extend(entry["trans"])
                 rank = entry["word_rank"] or idx
 
                 if lower not in word_id_by_lower:
@@ -175,7 +180,7 @@ def _populate_database(books: list[tuple[str, Path]], db_path: Path, dictionary_
                             lower,
                             entry["us_phone"],
                             entry["uk_phone"],
-                            json.dumps(entry["trans"], ensure_ascii=False),
+                            "[]" if builtin_only else json.dumps(entry["trans"], ensure_ascii=False),
                             json.dumps(entry["sentences"], ensure_ascii=False),
                             json.dumps(entry["phrases"], ensure_ascii=False),
                             json.dumps(entry["synonyms"], ensure_ascii=False),
@@ -195,7 +200,7 @@ def _populate_database(books: list[tuple[str, Path]], db_path: Path, dictionary_
                 "SELECT COUNT(*) FROM word_books WHERE book_code=?", (book_code,)
             ).fetchone()[0]
 
-        matched = merge_database(conn, contributions, dictionary_path)
+        matched = 0 if builtin_only else merge_database(conn, contributions, dictionary_path)
         conn.commit()
     finally:
         conn.close()

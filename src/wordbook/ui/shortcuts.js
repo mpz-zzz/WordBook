@@ -76,6 +76,9 @@ function bindShortcuts(saved, dictionary) {
         bar.append(hint);
       }
     }
+    for (const hint of document.querySelectorAll("#link-keys [data-key]")) {
+      hint.textContent = label(active[hint.dataset.key]);
+    }
     syncTemporaryHints();
   }
   hints();
@@ -198,6 +201,9 @@ function bindShortcuts(saved, dictionary) {
     }
     if (blocked(e)) return;
     const id = ids.find(action => active[action] === combo);
+    if (state.activeTab === "relations" && personalLinks.active()) {
+      return personalLinks.handleShortcut(e, id, combo);
+    }
     if (!id || id === "jump" || !studyReady) return;
     if (id === "lookup") {
       if (state.activeTab !== "study") return;

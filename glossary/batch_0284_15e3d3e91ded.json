@@ -1,0 +1,375 @@
+{
+  "seafarer": {
+    "core": "",
+    "main": [
+      ["n", "航海者，海员，船员"]
+    ],
+    "extra": []
+  },
+  "seafaring": {
+    "core": "",
+    "main": [
+      ["adj", "航海的，从事海上航行的"],
+      ["n", "航海业，海员职业"]
+    ],
+    "extra": []
+  },
+  "seafloor": {
+    "core": "",
+    "main": [
+      ["n", "海底，海床"]
+    ],
+    "extra": []
+  },
+  "seafood": {
+    "core": "",
+    "main": [
+      ["n", "海鲜，海产食品"]
+    ],
+    "extra": []
+  },
+  "seagoing": {
+    "core": "",
+    "main": [
+      ["adj", "远洋的，适于出海航行的"]
+    ],
+    "extra": []
+  },
+  "seaman": {
+    "core": "",
+    "main": [
+      ["n", "海员，水手"]
+    ],
+    "extra": []
+  },
+  "seamstress": {
+    "core": "",
+    "main": [
+      ["n", "女裁缝，缝纫女工"]
+    ],
+    "extra": []
+  },
+  "seamy": {
+    "core": "",
+    "main": [
+      ["adj", "丑恶的，阴暗肮脏的（社会面等）"]
+    ],
+    "extra": []
+  },
+  "sear": {
+    "core": "",
+    "main": [
+      ["v", "灼焦，烤焦，使枯萎"],
+      ["v", "猛火煎烤（肉类）"],
+      ["adj", "枯萎的，干枯的"]
+    ],
+    "extra": []
+  },
+  "searing": {
+    "core": "",
+    "main": [
+      ["adj", "灼热的，烫人的"],
+      ["adj", "剧烈的，刺痛的（痛苦等）"],
+      ["adj", "尖锐严厉的（批评等）"]
+    ],
+    "extra": []
+  },
+  "seascape": {
+    "core": "",
+    "main": [
+      ["n", "海景"],
+      ["n", "海景画"]
+    ],
+    "extra": []
+  },
+  "seashell": {
+    "core": "",
+    "main": [
+      ["n", "海贝壳"]
+    ],
+    "extra": []
+  },
+  "seashore": {
+    "core": "",
+    "main": [
+      ["n", "海滨，海岸"]
+    ],
+    "extra": []
+  },
+  "seasonal": {
+    "core": "",
+    "main": [
+      ["adj", "季节性的，随季节变化的"]
+    ],
+    "extra": []
+  },
+  "seasoning": {
+    "core": "",
+    "main": [
+      ["n", "调味品，调料，佐料"]
+    ],
+    "extra": []
+  },
+  "seattle": {
+    "core": "",
+    "main": [
+      ["n", "西雅图（美国城市，首字母通常大写）"]
+    ],
+    "extra": []
+  },
+  "seawater": {
+    "core": "",
+    "main": [
+      ["n", "海水"]
+    ],
+    "extra": []
+  },
+  "seaway": {
+    "core": "",
+    "main": [
+      ["n", "海上航道，内陆通海航道"]
+    ],
+    "extra": []
+  },
+  "seaweed": {
+    "core": "",
+    "main": [
+      ["n", "海藻，海草"]
+    ],
+    "extra": []
+  },
+  "secateurs": {
+    "core": "通常用复数形式。",
+    "main": [
+      ["n", "修枝剪，园艺剪（英）"]
+    ],
+    "extra": []
+  },
+  "secede": {
+    "core": "",
+    "main": [
+      ["v", "正式脱离，退出（国家、联盟等）"]
+    ],
+    "extra": []
+  },
+  "secession": {
+    "core": "",
+    "main": [
+      ["n", "脱离，退出（国家、联邦等）"]
+    ],
+    "extra": []
+  },
+  "seclude": {
+    "core": "",
+    "main": [
+      ["v", "使隔离，使隐退，避开他人"]
+    ],
+    "extra": []
+  },
+  "secluded": {
+    "core": "",
+    "main": [
+      ["adj", "隐蔽清静的，僻静的，隐居的"]
+    ],
+    "extra": []
+  },
+  "seclusion": {
+    "core": "",
+    "main": [
+      ["n", "隐居，清静，隔离"]
+    ],
+    "extra": []
+  },
+  "seclusive": {
+    "core": "",
+    "main": [
+      ["adj", "爱隐居的，僻静的，孤僻的"]
+    ],
+    "extra": []
+  },
+  "secondhand": {
+    "core": "",
+    "main": [
+      ["adj", "二手的，旧的"],
+      ["adj", "间接获得的，转述的"],
+      ["adv", "间接地，买旧货地"]
+    ],
+    "extra": []
+  },
+  "secrecy": {
+    "core": "",
+    "main": [
+      ["n", "保密，秘密状态"]
+    ],
+    "extra": []
+  },
+  "secretarial": {
+    "core": "",
+    "main": [
+      ["adj", "秘书的，文秘工作的"]
+    ],
+    "extra": []
+  },
+  "secrete": {
+    "core": "",
+    "main": [
+      ["v", "分泌（生物细胞、腺体等）"],
+      ["v", "藏匿，隐藏"]
+    ],
+    "extra": []
+  },
+  "secretin": {
+    "core": "",
+    "main": [
+      ["n", "促胰液素，胰泌素（消化道激素）"]
+    ],
+    "extra": []
+  },
+  "secretion": {
+    "core": "",
+    "main": [
+      ["n", "分泌"],
+      ["n", "分泌物，分泌液"]
+    ],
+    "extra": []
+  },
+  "sect": {
+    "core": "",
+    "main": [
+      ["n", "教派，宗派"],
+      ["n", "派别，流派"]
+    ],
+    "extra": []
+  },
+  "sectional": {
+    "core": "",
+    "main": [
+      ["adj", "局部的，部门的，分阶层的"],
+      ["adj", "组合式的，可拼接的"],
+      ["adj", "截面的，剖面的"],
+      ["n", "组合家具（尤指沙发）"]
+    ],
+    "extra": []
+  },
+  "secular": {
+    "core": "",
+    "main": [
+      ["adj", "世俗的，非宗教的"],
+      ["adj", "长期的，世俗周期的（天文、经济）"]
+    ],
+    "extra": []
+  },
+  "securely": {
+    "core": "",
+    "main": [
+      ["adv", "安全地，可靠地"],
+      ["adv", "牢固地，稳妥地"]
+    ],
+    "extra": []
+  },
+  "sedate": {
+    "core": "",
+    "main": [
+      ["adj", "沉稳端庄的，平静舒缓的"],
+      ["v", "给…服镇静剂，使镇静"]
+    ],
+    "extra": []
+  },
+  "sedative": {
+    "core": "",
+    "main": [
+      ["n", "镇静剂，安神药"],
+      ["adj", "镇静的，安神的"]
+    ],
+    "extra": []
+  },
+  "sedentary": {
+    "core": "",
+    "main": [
+      ["adj", "久坐的，缺乏活动的"],
+      ["adj", "定居的，不迁徙的"]
+    ],
+    "extra": []
+  },
+  "sedge": {
+    "core": "",
+    "main": [
+      ["n", "莎草（湿地草本植物）"]
+    ],
+    "extra": []
+  },
+  "sediment": {
+    "core": "",
+    "main": [
+      ["n", "沉积物，沉淀物"],
+      ["v", "沉积，沉淀"]
+    ],
+    "extra": []
+  },
+  "sedimentary": {
+    "core": "",
+    "main": [
+      ["adj", "沉积的，沉积岩的"]
+    ],
+    "extra": []
+  },
+  "sedimentation": {
+    "core": "",
+    "main": [
+      ["n", "沉积，沉降，沉淀作用"]
+    ],
+    "extra": []
+  },
+  "sedition": {
+    "core": "",
+    "main": [
+      ["n", "煽动叛乱，煽动反政府言行"]
+    ],
+    "extra": []
+  },
+  "seditious": {
+    "core": "",
+    "main": [
+      ["adj", "煽动叛乱的，煽动反政府的"]
+    ],
+    "extra": []
+  },
+  "seduce": {
+    "core": "",
+    "main": [
+      ["v", "诱惑，勾引"],
+      ["v", "引诱，诱使（背离原则或做某事）"]
+    ],
+    "extra": []
+  },
+  "seductive": {
+    "core": "",
+    "main": [
+      ["adj", "诱人的，富有魅力的"]
+    ],
+    "extra": []
+  },
+  "sedulous": {
+    "core": "",
+    "main": [
+      ["adj", "勤勉刻苦的，锲而不舍的"]
+    ],
+    "extra": []
+  },
+  "seedling": {
+    "core": "",
+    "main": [
+      ["n", "幼苗，秧苗，树苗"]
+    ],
+    "extra": []
+  },
+  "seedy": {
+    "core": "",
+    "main": [
+      ["adj", "破旧肮脏的，声名狼藉的"],
+      ["adj", "多种子的，结籽的"],
+      ["adj", "身体欠佳的，邋遢的"]
+    ],
+    "extra": []
+  }
+}

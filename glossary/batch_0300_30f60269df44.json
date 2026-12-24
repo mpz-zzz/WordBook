@@ -1,0 +1,330 @@
+{
+  "superannuated": {
+    "core": "",
+    "main": [
+      ["adj", "过时的，老旧不再适用的"],
+      ["adj", "年老退休的（含过时意味）"]
+    ],
+    "extra": []
+  },
+  "superbly": {
+    "core": "",
+    "main": [["adv", "极好地，出色地"]],
+    "extra": []
+  },
+  "supercilious": {
+    "core": "",
+    "main": [["adj", "目空一切的，傲慢自大的（含贬义）"]],
+    "extra": []
+  },
+  "supercontinent": {
+    "core": "",
+    "main": [["n", "超大陆（地质学，古陆块聚合而成的巨型大陆）"]],
+    "extra": []
+  },
+  "superfuse": {
+    "core": "",
+    "main": [
+      ["v", "倾注，浇注在表面上（罕用）"],
+      ["v", "（使）过冷"]
+    ],
+    "extra": []
+  },
+  "superimpose": {
+    "core": "",
+    "main": [
+      ["v", "叠放，叠加（图像、文字等）"],
+      ["v", "把…强加在，附加在…上"]
+    ],
+    "extra": []
+  },
+  "superintend": {
+    "core": "",
+    "main": [["v", "监督，主管，指挥（工作或运作）"]],
+    "extra": []
+  },
+  "superintendent": {
+    "core": "",
+    "main": [
+      ["n", "主管，监管人（机构、部门、公园等）"],
+      ["n", "公寓大楼管理员（美语）"],
+      ["n", "警司（英语，高级警官）"]
+    ],
+    "extra": []
+  },
+  "superlative": {
+    "core": "",
+    "main": [
+      ["adj", "极好的，出类拔萃的"],
+      ["adj", "最高级的（语法）"],
+      ["n", "最高级（语法）"],
+      ["n", "极度赞美之词"]
+    ],
+    "extra": []
+  },
+  "supermodel": {
+    "core": "",
+    "main": [["n", "超级名模，超模"]],
+    "extra": []
+  },
+  "supernal": {
+    "core": "",
+    "main": [["adj", "天上的，神圣的，非凡的（书面语）"]],
+    "extra": []
+  },
+  "supernatural": {
+    "core": "",
+    "main": [
+      ["adj", "超自然的，神奇的"],
+      ["n", "超自然现象，灵异力量"]
+    ],
+    "extra": []
+  },
+  "superorganism": {
+    "core": "",
+    "main": [["n", "超个体，超有机体（生物学）"]],
+    "extra": []
+  },
+  "superorganisms": {
+    "core": "",
+    "main": [["n", "超个体，超有机体（复数）"]],
+    "extra": []
+  },
+  "supersede": {
+    "core": "",
+    "main": [["v", "取代，替代（以新替旧）"]],
+    "extra": []
+  },
+  "superstructure": {
+    "core": "",
+    "main": [
+      ["n", "上层建筑（建立在经济基础上的政治文化体系）"],
+      ["n", "上部结构（建筑、船舶甲板以上部分）"]
+    ],
+    "extra": []
+  },
+  "supervision": {
+    "core": "",
+    "main": [["n", "监督，管理，监管"]],
+    "extra": []
+  },
+  "supervisor": {
+    "core": "",
+    "main": [
+      ["n", "主管，监督人，管理员"],
+      ["n", "导师（研究生指导教师）"]
+    ],
+    "extra": []
+  },
+  "supervisory": {
+    "core": "",
+    "main": [["adj", "监督的，监管的，管理的"]],
+    "extra": []
+  },
+  "supine": {
+    "core": "",
+    "main": [
+      ["adj", "仰卧的，面朝上的"],
+      ["adj", "懒散的，消极顺从的（含贬义）"]
+    ],
+    "extra": []
+  },
+  "supplant": {
+    "core": "",
+    "main": [["v", "取代，排挤掉（旧人或旧事物）"]],
+    "extra": []
+  },
+  "supple": {
+    "core": "",
+    "main": [
+      ["adj", "柔韧的，柔软灵活的（身体、材料等）"],
+      ["adj", "圆滑变通的，顺从的"]
+    ],
+    "extra": []
+  },
+  "supplementary": {
+    "core": "",
+    "main": [["adj", "补充的，增补的，附加的"]],
+    "extra": []
+  },
+  "supplementation": {
+    "core": "",
+    "main": [["n", "补充，增补（尤指服用营养补充剂）"]],
+    "extra": []
+  },
+  "supplicant": {
+    "core": "",
+    "main": [
+      ["n", "恳求者，祈求者"],
+      ["adj", "恳求的，哀求的"]
+    ],
+    "extra": []
+  },
+  "supplicate": {
+    "core": "",
+    "main": [["v", "恳求，哀求，祈祷"]],
+    "extra": []
+  },
+  "supplier": {
+    "core": "",
+    "main": [["n", "供应商，供应方"]],
+    "extra": []
+  },
+  "supporter": {
+    "core": "",
+    "main": [
+      ["n", "支持者，拥护者（政党、球队等）"],
+      ["n", "扶养人，供养者"]
+    ],
+    "extra": []
+  },
+  "supportive": {
+    "core": "",
+    "main": [["adj", "支持的，给予鼓励和帮助的"]],
+    "extra": []
+  },
+  "supposedly": {
+    "core": "",
+    "main": [["adv", "据说，据称，被认为（常含怀疑态度）"]],
+    "extra": []
+  },
+  "supposition": {
+    "core": "",
+    "main": [["n", "猜测，假定，推测（未经证实）"]],
+    "extra": []
+  },
+  "suppurate": {
+    "core": "",
+    "main": [["v", "化脓，流脓（医学）"]],
+    "extra": []
+  },
+  "supremacy": {
+    "core": "",
+    "main": [["n", "至高地位，霸权，绝对优势"]],
+    "extra": []
+  },
+  "supremely": {
+    "core": "",
+    "main": [["adv", "极其，无比地"]],
+    "extra": []
+  },
+  "surcease": {
+    "core": "",
+    "main": [
+      ["n", "停止，中止（书面语）"],
+      ["v", "停止，中止（书面语）"]
+    ],
+    "extra": []
+  },
+  "surcharge": {
+    "core": "",
+    "main": [
+      ["n", "附加费，额外费用"],
+      ["v", "收取附加费，加收费用"]
+    ],
+    "extra": []
+  },
+  "sure": {
+    "core": "",
+    "main": [
+      ["adj", "确信的，有把握的"],
+      ["adj", "一定的，必然的"],
+      ["adj", "可靠的，稳妥的"],
+      ["adv", "当然，确实（口语）"]
+    ],
+    "extra": []
+  },
+  "surefire": {
+    "core": "",
+    "main": [["adj", "稳妥的，必定成功的（非正式）"]],
+    "extra": []
+  },
+  "surfeit": {
+    "core": "",
+    "main": [
+      [
+        "n",
+        "过多，过量（尤指多得令人厌烦）"
+      ],
+      [
+        "v",
+        "使过饱，使生厌"
+      ]
+    ],
+    "extra": []
+  },
+  "surly": {
+    "core": "",
+    "main": [["adj", "态度粗暴的，阴沉无礼的"]],
+    "extra": []
+  },
+  "surmise": {
+    "core": "",
+    "main": [
+      ["v", "推测，猜测（凭有限线索）"],
+      ["n", "推测，猜测"]
+    ],
+    "extra": []
+  },
+  "surmount": {
+    "core": "",
+    "main": [
+      ["v", "克服，战胜（困难、障碍）"],
+      ["v", "翻越，越过"],
+      ["v", "置于…顶部，矗立在…上"]
+    ],
+    "extra": []
+  },
+  "surreptitious": {
+    "core": "",
+    "main": [["adj", "偷偷摸摸的，暗中进行的（避人耳目）"]],
+    "extra": []
+  },
+  "surrogate": {
+    "core": "",
+    "main": [
+      ["n", "代理人，替代物"],
+      ["adj", "代理的，替代的，代孕的"]
+    ],
+    "extra": []
+  },
+  "surrounding": {
+    "core": "作“环境”讲时通常用复数形式。",
+    "main": [["adj", "周围的，附近的"]],
+    "extra": []
+  },
+  "surveyor": {
+    "core": "",
+    "main": [
+      ["n", "测量员，勘测员"],
+      ["n", "房屋检查员（评估建筑状况）"]
+    ],
+    "extra": []
+  },
+  "survivability": {
+    "core": "",
+    "main": [["n", "生存能力，存活率，抗毁性"]],
+    "extra": []
+  },
+  "survivor": {
+    "core": "",
+    "main": [
+      ["n", "幸存者，生还者"],
+      ["n", "顽强挺过困境的人"]
+    ],
+    "extra": []
+  },
+  "susceptive": {
+    "core": "",
+    "main": [["adj", "易受影响的，敏感的（较罕用）"]],
+    "extra": []
+  },
+  "suspender": {
+    "core": "",
+    "main": [
+      ["n", "吊裤带，背带（美语，常用复数）"],
+      ["n", "袜带，吊袜带（英语）"]
+    ],
+    "extra": []
+  }
+}

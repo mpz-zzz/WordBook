@@ -1,0 +1,371 @@
+{
+  "pedant": {
+    "core": "",
+    "main": [
+      ["n", "学究，书呆子，爱掉书袋的人"]
+    ],
+    "extra": []
+  },
+  "pedantry": {
+    "core": "",
+    "main": [
+      ["n", "迂腐，卖弄学问，吹毛求疵"]
+    ],
+    "extra": []
+  },
+  "peddler": {
+    "core": "",
+    "main": [
+      ["n", "小贩，叫卖者"],
+      ["n", "贩卖者，散布者（谣言等）"]
+    ],
+    "extra": []
+  },
+  "peddling": {
+    "core": "",
+    "main": [
+      ["adj", "琐碎的，无关紧要的"],
+      ["n", "沿街叫卖，做小买卖"]
+    ],
+    "extra": []
+  },
+  "pedestal": {
+    "core": "",
+    "main": [
+      ["n", "底座，基座（雕像、柱子等）"],
+      ["n", "崇高地位"]
+    ],
+    "extra": []
+  },
+  "pediatrics": {
+    "core": "",
+    "main": [
+      ["n", "儿科学，小儿科"]
+    ],
+    "extra": []
+  },
+  "pedigree": {
+    "core": "",
+    "main": [
+      ["n", "血统，家谱，出身"],
+      ["n", "纯种血统（动物）"]
+    ],
+    "extra": []
+  },
+  "peek": {
+    "core": "",
+    "main": [
+      ["v", "偷看，窥视"],
+      ["n", "一瞥，偷偷看一眼"]
+    ],
+    "extra": []
+  },
+  "peepshow": {
+    "core": "",
+    "main": [
+      ["n", "西洋镜，拉洋片"]
+    ],
+    "extra": []
+  },
+  "peeve": {
+    "core": "",
+    "main": [
+      ["v", "使恼火，使气恼"],
+      ["n", "令人厌烦的事，怨气"]
+    ],
+    "extra": []
+  },
+  "peevish": {
+    "core": "",
+    "main": [
+      ["adj", "易怒的，暴躁的，爱发牢骚的"]
+    ],
+    "extra": []
+  },
+  "peg": {
+    "core": "",
+    "main": [
+      ["n", "木钉，挂钩，衣夹"],
+      ["v", "用钉固定"],
+      ["v", "挂钩，限定（价格、汇率等）"]
+    ],
+    "extra": []
+  },
+  "pejorative": {
+    "core": "",
+    "main": [
+      ["adj", "贬义的，轻蔑的"],
+      ["n", "贬义词"]
+    ],
+    "extra": []
+  },
+  "pelagic": {
+    "core": "",
+    "main": [
+      ["adj", "远洋的，大洋的"]
+    ],
+    "extra": []
+  },
+  "pelf": {
+    "core": "",
+    "main": [
+      ["n", "钱财，不义之财（多含贬义）"]
+    ],
+    "extra": []
+  },
+  "pella": {"core":"","main":[["n","佩拉（地名）"]],"extra":[]},
+  "pellet": {
+    "core": "",
+    "main": [
+      ["n", "小球，颗粒，丸状物"],
+      ["n", "弹丸，铅弹"]
+    ],
+    "extra": []
+  },
+  "pellucid": {
+    "core": "",
+    "main": [
+      ["adj", "清澈透明的"],
+      ["adj", "清晰易懂的"]
+    ],
+    "extra": []
+  },
+  "pelt": {
+    "core": "",
+    "main": [
+      ["v", "连续投掷，猛击"],
+      ["n", "毛皮，兽皮"]
+    ],
+    "extra": []
+  },
+  "penal": {
+    "core": "",
+    "main": [
+      ["adj", "刑罚的，刑事的"]
+    ],
+    "extra": []
+  },
+  "penalize": {
+    "core": "",
+    "main": [
+      ["v", "处罚，惩罚"],
+      ["v", "使处于不利地位"]
+    ],
+    "extra": []
+  },
+  "penance": {
+    "core": "",
+    "main": [
+      ["n", "赎罪，忏悔，自我惩罚"]
+    ],
+    "extra": []
+  },
+  "penchant": {
+    "core": "",
+    "main": [
+      ["n", "强烈偏好，倾向，爱好"]
+    ],
+    "extra": []
+  },
+  "pendant": {
+    "core": "",
+    "main": [
+      ["n", "吊坠，垂饰"]
+    ],
+    "extra": []
+  },
+  "pendent": {
+    "core": "",
+    "main": [
+      ["adj", "下垂的，悬挂着的"],
+      ["adj", "悬而未决的，未定的"]
+    ],
+    "extra": []
+  },
+  "pending": {
+    "core": "",
+    "main": [
+      ["adj", "待定的，未决的"],
+      ["adj", "即将发生的"],
+      ["prep", "等待…期间，直到…为止"]
+    ],
+    "extra": []
+  },
+  "pendulous": {
+    "core": "",
+    "main": [
+      ["adj", "下垂的，悬垂摇摆的"]
+    ],
+    "extra": []
+  },
+  "penetralia": {
+    "core": "",
+    "main": [
+      ["n", "最深处，隐秘处，密室"]
+    ],
+    "extra": []
+  },
+  "penetrating": {
+    "core": "",
+    "main": [
+      ["adj", "敏锐的，有洞察力的"],
+      ["adj", "尖锐刺耳的，穿透力强的"]
+    ],
+    "extra": []
+  },
+  "penicillin": {
+    "core": "",
+    "main": [
+      ["n", "青霉素，盘尼西林"]
+    ],
+    "extra": []
+  },
+  "penitent": {
+    "core": "",
+    "main": [
+      ["adj", "悔过的，忏悔的"],
+      ["n", "悔罪者，忏悔者"]
+    ],
+    "extra": []
+  },
+  "penitentiary": {
+    "core": "",
+    "main": [
+      ["n", "监狱（尤指重刑犯监狱）"]
+    ],
+    "extra": []
+  },
+  "pennant": {
+    "core": "",
+    "main": [
+      ["n", "细长三角旗，锦旗"]
+    ],
+    "extra": []
+  },
+  "pennsylvania": {
+    "core": "",
+    "main": [
+      ["n", "宾夕法尼亚州（美国，首字母通常大写）"]
+    ],
+    "extra": []
+  },
+  "pennycress": {
+    "core": "",
+    "main": [
+      ["n", "菥蓂（十字花科植物）"]
+    ],
+    "extra": []
+  },
+  "pensive": {
+    "core": "",
+    "main": [
+      ["adj", "沉思的，若有所思的（常含忧郁）"]
+    ],
+    "extra": []
+  },
+  "pentagon": {
+    "core": "",
+    "main": [
+      ["n", "五边形，五角形"],
+      ["n", "五角大楼（美国国防部，常大写）"]
+    ],
+    "extra": []
+  },
+  "penultimate": {
+    "core": "",
+    "main": [
+      ["adj", "倒数第二的"],
+      ["n", "倒数第二音节（或事物）"]
+    ],
+    "extra": []
+  },
+  "penumbra": {
+    "core": "",
+    "main": [
+      ["n", "半影（天文、光学）"],
+      ["n", "边缘地带，模糊区域"]
+    ],
+    "extra": []
+  },
+  "penurious": {
+    "core": "",
+    "main": [
+      ["adj", "吝啬的，小气的"],
+      ["adj", "赤贫的，匮乏的"]
+    ],
+    "extra": []
+  },
+  "penury": {
+    "core": "",
+    "main": [
+      ["n", "赤贫，极度贫困"]
+    ],
+    "extra": []
+  },
+  "peppery": {
+    "core": "",
+    "main": [
+      ["adj", "胡椒味的，辛辣的"],
+      ["adj", "火气大的，易怒的"]
+    ],
+    "extra": []
+  },
+  "pepsin": {
+    "core": "",
+    "main": [
+      ["n", "胃蛋白酶"]
+    ],
+    "extra": []
+  },
+  "peptic": {
+    "core": "",
+    "main": [
+      ["adj", "消化的，消化性的，胃液的"]
+    ],
+    "extra": []
+  },
+  "perambulate": {
+    "core": "",
+    "main": [
+      ["v", "漫步，闲逛"],
+      ["v", "巡视，徒步查勘"]
+    ],
+    "extra": []
+  },
+  "perceivable": {
+    "core": "",
+    "main": [
+      ["adj", "可察觉的，可感知的"]
+    ],
+    "extra": []
+  },
+  "perceptible": {
+    "core": "",
+    "main": [
+      ["adj", "可察觉的，看得出的"]
+    ],
+    "extra": []
+  },
+  "perceptive": {
+    "core": "",
+    "main": [
+      ["adj", "敏锐的，有洞察力的"],
+      ["adj", "知觉的，感知的"]
+    ],
+    "extra": []
+  },
+  "perceptual": {
+    "core": "",
+    "main": [
+      ["adj", "知觉的，感知的"]
+    ],
+    "extra": []
+  },
+  "percipient": {
+    "core": "",
+    "main": [
+      ["adj", "敏锐的，有洞察力的，有知觉的"]
+    ],
+    "extra": []
+  }
+}

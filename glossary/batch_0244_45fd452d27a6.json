@@ -1,0 +1,376 @@
+{
+  "nubile": {
+    "core": "",
+    "main": [
+      ["adj", "适婚的（常指年轻女性）"],
+      ["adj", "性感迷人的（非正式）"]
+    ],
+    "extra": []
+  },
+  "nucleic": {
+    "core": "",
+    "main": [
+      ["adj", "核酸的，核的（生化）"]
+    ],
+    "extra": []
+  },
+  "nude": {
+    "core": "",
+    "main": [
+      ["adj", "裸体的，赤裸的"],
+      ["adj", "肉色的，无装饰的"],
+      ["n", "裸体，裸体像"]
+    ],
+    "extra": []
+  },
+  "nudge": {
+    "core": "",
+    "main": [
+      ["v", "用肘轻推，提醒"],
+      ["v", "促使，推动"],
+      ["n", "轻推，提示"]
+    ],
+    "extra": []
+  },
+  "nudity": {
+    "core": "",
+    "main": [
+      ["n", "裸体，赤裸"]
+    ],
+    "extra": []
+  },
+  "nugae": {
+    "core": "",
+    "main": [
+      ["n", "琐事，无价值之物"]
+    ],
+    "extra": []
+  },
+  "nugatory": {
+    "core": "",
+    "main": [
+      ["adj", "无价值的，无用的，无效的"]
+    ],
+    "extra": []
+  },
+  "null": {
+    "core": "",
+    "main": [
+      ["adj", "无效的（法律等）"],
+      ["adj", "空的，零的（计算、数学）"],
+      ["n", "空值，零"]
+    ],
+    "extra": []
+  },
+  "nullify": {
+    "core": "",
+    "main": [
+      ["v", "使无效，废除"],
+      ["v", "抵消，使化为乌有"]
+    ],
+    "extra": []
+  },
+  "nullity": {
+    "core": "",
+    "main": [
+      ["n", "无效，无效行为（法律）"],
+      ["n", "无足轻重的事物"]
+    ],
+    "extra": []
+  },
+  "numeral": {
+    "core": "",
+    "main": [
+      ["n", "数字，数字符号"],
+      ["adj", "数字的，表示数目的"]
+    ],
+    "extra": []
+  },
+  "numerate": {
+    "core": "",
+    "main": [
+      ["adj", "有计算能力的，通晓数学的"],
+      ["v", "数，列举"]
+    ],
+    "extra": []
+  },
+  "numerology": {
+    "core": "",
+    "main": [
+      ["n", "数字命理学"]
+    ],
+    "extra": []
+  },
+  "numinous": {
+    "core": "",
+    "main": [
+      ["adj", "神圣的，充满灵性的"]
+    ],
+    "extra": []
+  },
+  "numismatic": {
+    "core": "",
+    "main": [
+      ["adj", "钱币学的，货币的"]
+    ],
+    "extra": []
+  },
+  "numismatist": {
+    "core": "",
+    "main": [
+      ["n", "钱币学者，钱币收藏家"]
+    ],
+    "extra": []
+  },
+  "nuncupative": {
+    "core": "",
+    "main": [
+      ["adj", "口述的，口头的（尤指遗嘱）"]
+    ],
+    "extra": []
+  },
+  "nunnery": {
+    "core": "",
+    "main": [
+      ["n", "女修道院，尼姑庵"]
+    ],
+    "extra": []
+  },
+  "nuptial": {
+    "core": "",
+    "main": [
+      ["adj", "婚礼的，婚姻的"],
+      ["n", "婚礼（常用复数）"]
+    ],
+    "extra": []
+  },
+  "nursing": {
+    "core": "",
+    "main": [
+      ["n", "护理，护理工作"],
+      ["n", "哺育，养育"]
+    ],
+    "extra": []
+  },
+  "nutrient": {
+    "core": "",
+    "main": [
+      ["n", "营养素，养分"],
+      ["adj", "营养的，滋养的"]
+    ],
+    "extra": []
+  },
+  "nutritional": {
+    "core": "",
+    "main": [
+      ["adj", "营养的，与营养有关的"]
+    ],
+    "extra": []
+  },
+  "nutritionally": {
+    "core": "",
+    "main": [
+      ["adv", "在营养方面"]
+    ],
+    "extra": []
+  },
+  "nutritionist": {
+    "core": "",
+    "main": [
+      ["n", "营养学家，营养师"]
+    ],
+    "extra": []
+  },
+  "nutritious": {
+    "core": "",
+    "main": [
+      ["adj", "营养丰富的，有营养的"]
+    ],
+    "extra": []
+  },
+  "nutritive": {
+    "core": "",
+    "main": [
+      ["adj", "营养的，滋养的"],
+      ["n", "营养物"]
+    ],
+    "extra": []
+  },
+  "nuzzle": {
+    "core": "",
+    "main": [
+      ["v", "用鼻蹭，依偎摩挲"]
+    ],
+    "extra": []
+  },
+  "nyctalopia": {
+    "core": "",
+    "main": [
+      ["n", "夜盲症"]
+    ],
+    "extra": []
+  },
+  "nymph": {
+    "core": "",
+    "main": [
+      ["n", "自然女神，仙女"],
+      ["n", "若虫，稚虫（昆虫）"]
+    ],
+    "extra": []
+  },
+  "nystatin": {
+    "core": "",
+    "main": [
+      ["n", "制霉菌素（抗真菌药）"]
+    ],
+    "extra": []
+  },
+  "oafish": {
+    "core": "",
+    "main": [
+      ["adj", "笨拙蠢笨的，粗鲁的"]
+    ],
+    "extra": []
+  },
+  "oakland": {
+    "core": "",
+    "main": [
+      ["n", "奥克兰（美国城市，首字母通常大写）"]
+    ],
+    "extra": []
+  },
+  "oasis": {
+    "core": "",
+    "main": [
+      ["n", "绿洲"],
+      ["n", "惬意宁静之处"]
+    ],
+    "extra": []
+  },
+  "oat": {
+    "core": "",
+    "main": [
+      ["n", "燕麦（常用复数）"]
+    ],
+    "extra": []
+  },
+  "obbligato": {
+    "core": "",
+    "main": [
+      ["n", "助奏，必不可少的伴奏声部"],
+      ["adj", "不可或缺的"]
+    ],
+    "extra": []
+  },
+  "obdurate": {
+    "core": "",
+    "main": [
+      ["adj", "顽固的，执拗的，铁石心肠的"]
+    ],
+    "extra": []
+  },
+  "obeisance": {
+    "core": "",
+    "main": [
+      ["n", "鞠躬敬礼，屈从"],
+      ["n", "敬意，顺从"]
+    ],
+    "extra": []
+  },
+  "obese": {
+    "core": "",
+    "main": [
+      ["adj", "肥胖的（过胖影响健康）"]
+    ],
+    "extra": []
+  },
+  "obesity": {
+    "core": "",
+    "main": [
+      ["n", "肥胖，肥胖症"]
+    ],
+    "extra": []
+  },
+  "obfuscate": {
+    "core": "",
+    "main": [
+      ["v", "使模糊，故意混淆，使难懂"]
+    ],
+    "extra": []
+  },
+  "objectify": {
+    "core": "",
+    "main": [
+      ["v", "物化（把人当物件看待）"],
+      ["v", "使客观化，具体化"]
+    ],
+    "extra": []
+  },
+  "objectionable": {
+    "core": "",
+    "main": [
+      ["adj", "令人反感的，引起反对的"]
+    ],
+    "extra": []
+  },
+  "objectively": {
+    "core": "",
+    "main": [
+      ["adv", "客观地"]
+    ],
+    "extra": []
+  },
+  "objurgate": {
+    "core": "",
+    "main": [
+      ["v", "严厉斥责，痛骂"]
+    ],
+    "extra": []
+  },
+  "oblation": {
+    "core": "",
+    "main": [
+      ["n", "祭品，供奉物"],
+      ["n", "奉献，捐赠"]
+    ],
+    "extra": []
+  },
+  "obligate": {
+    "core": "",
+    "main": [
+      ["v", "使负有义务，迫使"],
+      ["adj", "专性的，必性的（生物）"]
+    ],
+    "extra": []
+  },
+  "obligatory": {
+    "core": "",
+    "main": [
+      ["adj", "强制性的，必须的"]
+    ],
+    "extra": []
+  },
+  "obliging": {
+    "core": "",
+    "main": [
+      ["adj", "乐于助人的，热情体贴的"]
+    ],
+    "extra": []
+  },
+  "oblique": {
+    "core": "",
+    "main": [
+      ["adj", "倾斜的，斜的"],
+      ["adj", "间接的，含沙射影的"]
+    ],
+    "extra": []
+  },
+  "obliterate": {
+    "core": "",
+    "main": [
+      ["v", "彻底摧毁，消灭"],
+      ["v", "抹去，消除（痕迹、记忆等）"]
+    ],
+    "extra": []
+  }
+}

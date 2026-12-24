@@ -88,6 +88,7 @@ class WordBookAPI:
             "settings": settings,
             "stats": self._db.get_stats(active_book),
             "word_notes": self._db.word_notes(),
+            "card_relations": self._db.card_relations(),
             "book_stats": {code: self._db.get_stats(code) for code in VALID_BOOKS},
             "floating_enabled": bool(self._floating and self._floating.enabled),
             "quiet_start": self._quiet_start,
@@ -152,6 +153,7 @@ class WordBookAPI:
         """Move a word into or out of the deferred list."""
         result = self._db.set_deferred(int(word_id), bool(deferred))
         return {
+            "card_relations": self._db.card_relations(int(word_id)),
             "result": result,
             "stats": self._db.get_stats(book_code),
             "all_stats": self._db.get_stats("ALL"),

@@ -1,0 +1,324 @@
+{
+  "twentieth": {
+    "core": "",
+    "main": [
+      ["num", "第二十"],
+      ["n", "二十分之一"]
+    ],
+    "extra": []
+  },
+  "twenty": {
+    "core": "",
+    "main": [["num", "二十，二十个"]],
+    "extra": []
+  },
+  "twice": {
+    "core": "",
+    "main": [["adv", "两次，两倍"]],
+    "extra": []
+  },
+  "twig": {
+    "core": "",
+    "main": [
+      ["n", "嫩枝，细枝"],
+      ["v", "恍然大悟，明白（英式非正式）"]
+    ],
+    "extra": []
+  },
+  "twine": {
+    "core": "",
+    "main": [
+      ["n", "麻线，细绳，合股线"],
+      ["v", "缠绕，搓捻，交织"]
+    ],
+    "extra": []
+  },
+  "twinge": {
+    "core": "",
+    "main": [
+      ["n", "一阵刺痛，一阵剧痛"],
+      ["n", "一阵愧疚（或不安）"],
+      ["v", "（使）一阵刺痛"]
+    ],
+    "extra": []
+  },
+  "twirl": {
+    "core": "",
+    "main": [
+      ["v", "（使）快速旋转，捻弄"],
+      ["n", "旋转，转动"]
+    ],
+    "extra": []
+  },
+  "twit": {
+    "core": "",
+    "main": [
+      ["v", "戏弄，嘲笑，责备"],
+      ["n", "傻瓜，蠢货（英式非正式）"]
+    ],
+    "extra": []
+  },
+  "tycoon": {
+    "core": "",
+    "main": [["n", "商业大亨，巨头"]],
+    "extra": []
+  },
+  "typhoid": {
+    "core": "",
+    "main": [
+      ["n", "伤寒（传染病）"],
+      ["adj", "伤寒的"]
+    ],
+    "extra": []
+  },
+  "typify": {
+    "core": "",
+    "main": [["v", "是…的典型代表，体现…的特征"]],
+    "extra": []
+  },
+  "typography": {
+    "core": "",
+    "main": [
+      ["n", "排版艺术，字体设计，排印样式"],
+      ["n", "凸版印刷术"]
+    ],
+    "extra": []
+  },
+  "tyrannical": {
+    "core": "",
+    "main": [["adj", "专制暴虐的，残暴的，横行霸道的"]],
+    "extra": []
+  },
+  "tyro": {
+    "core": "",
+    "main": [["n", "新手，初学者，生手"]],
+    "extra": []
+  },
+  "ubiquitous": {
+    "core": "",
+    "main": [["adj", "无所不在的，随处可见的，普遍存在的"]],
+    "extra": []
+  },
+  "ulcer": {
+    "core": "",
+    "main": [["n", "溃疡（皮肤或消化道等处的疮口）"]],
+    "extra": []
+  },
+  "ulcerate": {
+    "core": "",
+    "main": [
+      ["v", "溃烂，形成溃疡"],
+      ["v", "腐化，败坏"]
+    ],
+    "extra": []
+  },
+  "ulterior": {
+    "core": "",
+    "main": [
+      ["adj", "隐蔽的，暗藏的，别有用心的"],
+      ["adj", "较远的，将来的（较少用）"]
+    ],
+    "extra": []
+  },
+  "ultimately": {
+    "core": "",
+    "main": [["adv", "最终，归根结底"]],
+    "extra": []
+  },
+  "ultimatum": {
+    "core": "",
+    "main": [["n", "最后通牒"]],
+    "extra": []
+  },
+  "ultramundane": {
+    "core": "",
+    "main": [
+      ["adj", "超俗的，超尘世的"],
+      ["adj", "太阳系外的，世界之外的"]
+    ],
+    "extra": []
+  },
+  "umbrage": {
+    "core": "",
+    "main": [
+      ["n", "不满，生气，被冒犯感"],
+      ["n", "树荫，阴影（书面语）"]
+    ],
+    "extra": []
+  },
+  "umpire": {
+    "core": "",
+    "main": [
+      ["n", "裁判员（棒球、网球等）"],
+      ["n", "仲裁人"],
+      ["v", "担任裁判，仲裁"]
+    ],
+    "extra": []
+  },
+  "umpteen": {
+    "core": "",
+    "main": [["adj", "无数的，数不清的（口语）"]],
+    "extra": []
+  },
+  "unabashed": {
+    "core": "",
+    "main": [["adj", "毫不害羞的，坦然的，厚颜无耻的"]],
+    "extra": []
+  },
+  "unable": {
+    "core": "",
+    "main": [["adj", "不能的，不会的，无能力的"]],
+    "extra": []
+  },
+  "unacceptable": {
+    "core": "",
+    "main": [["adj", "不能接受的，令人无法容忍的"]],
+    "extra": []
+  },
+  "unadorned": {
+    "core": "",
+    "main": [["adj", "朴素的，未加装饰的，质朴直白的"]],
+    "extra": []
+  },
+  "unadvised": {
+    "core": "",
+    "main": [
+      ["adj", "欠考虑的，轻率的"],
+      ["adj", "未获建议或指导的"]
+    ],
+    "extra": []
+  },
+  "unaffected": {
+    "core": "",
+    "main": [
+      ["adj", "未受影响的，无动于衷的"],
+      ["adj", "质朴自然的，不矫揉造作的"]
+    ],
+    "extra": []
+  },
+  "unaided": {
+    "core": "",
+    "main": [
+      ["adj", "独立完成的，未受协助的"],
+      ["adv", "独自地，不借助工具地"]
+    ],
+    "extra": []
+  },
+  "unalloyed": {
+    "core": "",
+    "main": [
+      ["adj", "纯粹的，未掺杂的（感情等）"],
+      ["adj", "非合金的（金属）"]
+    ],
+    "extra": []
+  },
+  "unaltered": {
+    "core": "",
+    "main": [["adj", "未被改变的，原封不动的"]],
+    "extra": []
+  },
+  "unanimity": {
+    "core": "",
+    "main": [["n", "全体一致，一致同意"]],
+    "extra": []
+  },
+  "unanswered": {
+    "core": "",
+    "main": [["adj", "未答复的，无人回应的"]],
+    "extra": []
+  },
+  "unanticipated": {
+    "core": "",
+    "main": [["adj", "未曾预料到的，意外的"]],
+    "extra": []
+  },
+  "unassuming": {
+    "core": "",
+    "main": [["adj", "谦逊低调的，不装腔作势的"]],
+    "extra": []
+  },
+  "unattractive": {
+    "core": "",
+    "main": [["adj", "缺乏吸引力的，不好看的，乏味的"]],
+    "extra": []
+  },
+  "unavailable": {
+    "core": "",
+    "main": [
+      ["adj", "无法获得的，买不到的"],
+      ["adj", "无空的，不可用的"]
+    ],
+    "extra": []
+  },
+  "unavailing": {
+    "core": "",
+    "main": [["adj", "徒劳的，无效的，白费力气的"]],
+    "extra": []
+  },
+  "unavoidable": {
+    "core": "",
+    "main": [["adj", "不可避免的，无法回避的"]],
+    "extra": []
+  },
+  "unavoidably": {
+    "core": "",
+    "main": [["adv", "不可避免地，不得已地"]],
+    "extra": []
+  },
+  "unaware": {
+    "core": "",
+    "main": [["adj", "未察觉到的，不知道的"]],
+    "extra": []
+  },
+  "unawares": {
+    "core": "",
+    "main": [
+      ["adv", "不知不觉地，无意中"],
+      ["adv", "出其不意地，冷不防"]
+    ],
+    "extra": []
+  },
+  "unbalance": {
+    "core": "",
+    "main": [
+      ["v", "使失去平衡"],
+      ["v", "使精神失常，使心神错乱"],
+      ["n", "失衡，不平衡"]
+    ],
+    "extra": []
+  },
+  "unbecoming": {
+    "core": "",
+    "main": [
+      ["adj", "不合身份的，有失体统的（举止等）"],
+      ["adj", "不衬身的，不好看的（衣物）"]
+    ],
+    "extra": []
+  },
+  "unbelievable": {
+    "core": "",
+    "main": [["adj", "难以置信的，不可思议的"]],
+    "extra": []
+  },
+  "unbiased": {
+    "core": "",
+    "main": [["adj", "公正的，没有偏见的，客观的"]],
+    "extra": []
+  },
+  "unbidden": {
+    "core": "",
+    "main": [
+      ["adj", "未受邀请的，不请自来的"],
+      ["adj", "自发的，不由自主的"]
+    ],
+    "extra": []
+  },
+  "unbind": {
+    "core": "",
+    "main": [
+      ["v", "解开，松开（捆绑物）"],
+      ["v", "解放，解除束缚"]
+    ],
+    "extra": []
+  }
+}

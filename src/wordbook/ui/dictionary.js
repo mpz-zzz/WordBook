@@ -77,12 +77,7 @@ function bindDictionary() {
     const here = state.studyMode === "card" && currentCard()?.id === word.id;
     const status = index < 0 ? cardStatus(word) + " · 临时查看" : "待背 · 第 " + (index + 1) + " 词";
     add(header, "span", (word.is_favorite ? "★ " : "") + (here ? "当前卡片" : status));
-    const senses = glossUI.rows(word).filter(t => !t.more).slice(0, 3);
-    for (const sense of senses) {
-      const row = add(box, "div", "", "lookup-sense");
-      if (sense.pos) add(row, "b", sense.pos + ".");
-      row.append(sense.tranCn);
-    }
+    box.insertAdjacentHTML("beforeend", formatTransHtml(glossUI.rows(word)));
     const example = word.sentences?.[0];
     const phrase = word.phrases?.[0];
     if (example || phrase) {
@@ -137,26 +132,30 @@ function bindDictionary() {
         if (entry.phonetic) add(body, "p", "/" + entry.phonetic + "/", "lookup-phone");
         body.append(wordNotes.control(entry.word));
       }
-      if (entry.revised && !resultCard) {
-        add(body, "p", "背词释义", "lookup-label");
-        add(body, "p", entry.revised, "lookup-gloss");
-        add(body, "p", "原词典", "lookup-label");
-      } else if (resultCard) add(body, "p", data.source === "WordBook" ? "词书原释义" : "词典释义", "lookup-label");
-      if (entry.translation) add(body, "p", entry.translation, "lookup-gloss");
-      if (entry.definition && entry.translation) {
-        const details = add(body, "details", "");
-        add(details, "summary", "英文释义");
-        add(details, "p", entry.definition, "lookup-gloss");
-      } else if (!entry.translation) {
-        add(body, "p", entry.definition || "未收录释义，可在牛津词典中查询。", "lookup-gloss");
-      }
-      if (entry.forms.length) {
-        const forms = add(body, "div", "", "lookup-links");
-        for (const [label, term] of entry.forms) {
-          add(forms, "button", label + " " + term).onclick = () => select(term);
+      if (data.source === "WordBook" && (resultCard || entry.revised)) {
+        if (!resultCard) add(body, "p", entry.revised, "lookup-gloss");
+      } else {
+        if (entry.revised && !resultCard) {
+          add(body, "p", "背词释义", "lookup-label");
+          add(body, "p", entry.revised, "lookup-gloss");
+          add(body, "p", "离线词典", "lookup-label");
+        } else if (resultCard) add(body, "p", "离线词典", "lookup-label");
+        if (entry.translation) add(body, "p", entry.translation, "lookup-gloss");
+        if (entry.definition && entry.translation) {
+          const details = add(body, "details", "");
+          add(details, "summary", "英文释义");
+          add(details, "p", entry.definition, "lookup-gloss");
+        } else if (!entry.translation) {
+          add(body, "p", entry.definition || "未收录释义，可在牛津词典中查询。", "lookup-gloss");
+        }
+        if (entry.forms.length) {
+          const forms = add(body, "div", "", "lookup-links");
+          for (const [label, term] of entry.forms) {
+            add(forms, "button", label + " " + term).onclick = () => select(term);
+          }
         }
       }
-    } else if (!matches.length && !related.length && !data.indexing) {
+    } else if (!resultCard && !matches.length && !related.length && !data.indexing) {
       add(body, "p", reverse ? "没找到相关释义，试试更短的中文关键词。"
         : "未找到这个词。请检查拼写，或点击下方的牛津词典在线查询。");
     }

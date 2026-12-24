@@ -78,22 +78,43 @@ function escapeHtml(text) {
   return div.innerHTML;
 }
 
-function formatTransHtml(trans, {inline = false, showAll = false} = {}) {
+function formatTransHtml(trans, {showAll = false} = {}) {
   if (!trans?.length) return '<div class="trans-item">暂无释义</div>';
-  const primary = trans.filter(t => !t.more);
+  const groups = new Map();
+  const main = trans.filter(t => !t.more);
   const extra = trans.filter(t => t.more);
-  function row(item) {
-    const pos = item.pos ? '<span class="pos-tag">' + escapeHtml(item.pos) + '.</span>' : "";
-    return '<div class="trans-item">' + pos + escapeHtml(item.tranCn) + '</div>';
+  for (const item of [...main, ...extra]) {
+    const pos = item.pos || "";
+    if (!groups.has(pos)) groups.set(pos, []);
+    groups.get(pos).push(item);
   }
-  const main = inline
-    ? primary.map(t => escapeHtml((t.pos ? t.pos + ". " : "") + t.tranCn)).join("；")
-    : primary.map(row).join("");
-  if (!extra.length) return main;
-  const more = '<div class="extra-senses">' + extra.map(row).join("") + '</div>';
-  if (showAll) return main + more;
-  return main + '<details class="extra-meanings"><summary>更多释义</summary>' + more + '</details>';
+
+  const compact = !showAll && main.length && extra.length;
+  let html = '<div class="sense-list">';
+  for (const [pos, items] of groups) {
+    const onlyExtra = items[0].more ? " extra-only" : "";
+    html += '<div class="sense-group' + onlyExtra + '">';
+    html += '<span class="pos-tag">' + (pos ? escapeHtml(pos) + "." : "") + '</span>';
+    html += '<div class="sense-lines">';
+    for (const item of items) {
+      html += item.more ? '<div class="trans-item extra-sense" title="补充释义">' : '<div class="trans-item">';
+      html += escapeHtml(item.tranCn) + '</div>';
+    }
+    html += '</div></div>';
+  }
+  if (compact) {
+    html += '<button type="button" class="extra-meanings" aria-expanded="false">更多释义</button>';
+  }
+  return html + '</div>';
 }
+
+document.addEventListener("click", e => {
+  const toggle = e.target.closest(".extra-meanings");
+  if (!toggle) return;
+  const expand = toggle.getAttribute("aria-expanded") === "false";
+  toggle.setAttribute("aria-expanded", String(expand));
+  toggle.textContent = expand ? "收起补充释义" : "更多释义";
+});
 
 function formatPhone(word) {
   const parts = [];
@@ -338,7 +359,7 @@ function renderStudyCard() {
   updateCardMask();
   wordNotes.card(word.head_word);
   personalLinks.card(word.head_word);
-  renderCardRelations(word.id);
+  renderCardRelations(word);
 }
 
 function renderCardUsage(word) {
@@ -363,14 +384,35 @@ function renderCardUsage(word) {
   ).join("");
 }
 
-async function renderCardRelations(wordId) {
-  const relEl = document.getElementById("card-relations");
-  relEl.classList.add("hidden");
-  relEl.innerHTML = "";
+// Automatic groups are fixed for the lifetime of a vocabulary database.
+// A deferred word only changes the labels and counts of groups it belongs to.
+const cardGroups = new Map();
+const groupsByWord = new Map();
+const groupPriority = {root: 0, confusable: 1, syno: 2};
 
-  const clusters = await api().get_word_clusters(wordId);
-  const current = currentCard();
-  if (!current || current.id !== wordId || !clusters.length) return;
+function indexCardRelations(rows) {
+  for (const [id, cluster_type, title, word_count, members] of rows) {
+    const known = cardGroups.has(id);
+    cardGroups.set(id, {id, cluster_type, title, word_count});
+    if (known) continue;
+    for (const wordId of members.split(",").map(Number)) {
+      if (!groupsByWord.has(wordId)) groupsByWord.set(wordId, []);
+      groupsByWord.get(wordId).push(id);
+    }
+  }
+}
+
+function renderCardRelations(word) {
+  const relEl = byId("card-relations");
+  const clusters = word.is_deferred ? [] : (groupsByWord.get(word.id) || [])
+    .map(id => cardGroups.get(id))
+    .filter(c => c.word_count >= 2)
+    .sort((a, b) => groupPriority[a.cluster_type] - groupPriority[b.cluster_type]
+      || b.word_count - a.word_count || a.id - b.id)
+    .slice(0, 6);
+  relEl.replaceChildren();
+  relEl.classList.toggle("hidden", !clusters.length);
+  if (!clusters.length) return;
 
   const label = document.createElement("span");
   label.className = "card-rel-label";
@@ -390,7 +432,6 @@ async function renderCardRelations(wordId) {
     btn.addEventListener("click", () => openRelationCluster(c.id, c.cluster_type));
     relEl.appendChild(btn);
   });
-  relEl.classList.remove("hidden");
 }
 
 async function openRelationCluster(clusterId, clusterType) {
@@ -540,7 +581,7 @@ function renderClusterDetail() {
     const hideMeaning = !state.showChinese;
     const firstSentence = word.sentences && word.sentences[0] ? word.sentences[0] : null;
     const meaningHtml = `
-      <div>${formatTransHtml(glossUI.rows(word))}</div>
+      <div class="trans-list">${glossUI.fullMeaningHtml(word)}</div>
       ${
         firstSentence
           ? `<div class="cluster-card-sentence">${escapeHtml(firstSentence.sContent)}<br>${escapeHtml(firstSentence.sCn)}</div>`
@@ -568,8 +609,7 @@ function renderClusterDetail() {
     });
 
     const meaningEl = card.querySelector('[data-act="peek"]');
-    meaningEl.addEventListener("click", e => {
-      if (e.target.closest(".extra-meanings")) return;
+    meaningEl.addEventListener("click", () => {
       if (meaningEl.classList.contains("is-hidden")) {
         meaningEl.classList.remove("is-hidden");
         meaningEl.innerHTML = meaningHtml;
@@ -593,7 +633,7 @@ function buildWordRowElement(word) {
   const phone = formatPhone(word);
   const tagsHtml = bookTags(word);
 
-  const inlineMeaning = formatTransHtml(glossUI.rows(word), {inline:true});
+  const meaningHtml = formatTransHtml(glossUI.rows(word));
   const hideMeaning = !state.showChinese;
 
   row.innerHTML = `
@@ -607,7 +647,7 @@ function buildWordRowElement(word) {
     </div>
     <div>
       <div class="row-meaning ${hideMeaning ? "is-hidden" : ""}" data-act="peek">
-        ${hideMeaning ? "点击查看中文释义" : inlineMeaning}
+        ${hideMeaning ? "点击查看中文释义" : meaningHtml}
       </div>
     </div>
     <div class="row-actions"></div>
@@ -618,7 +658,7 @@ function buildWordRowElement(word) {
     if (e.target.closest(".extra-meanings")) return;
     if (meaningEl.classList.contains("is-hidden")) {
       meaningEl.classList.remove("is-hidden");
-      meaningEl.innerHTML = inlineMeaning;
+      meaningEl.innerHTML = meaningHtml;
     } else if (!state.showChinese) {
       meaningEl.classList.add("is-hidden");
       meaningEl.textContent = "点击查看中文释义";
@@ -829,6 +869,7 @@ async function applyChange(change, operation, history) {
   const value = undo ? previous : !previous;
   const res = await api()[`set_${kind}`](word.id, value, state.activeBook);
   if (history !== state.history) return;
+  if (kind === "deferred") indexCardRelations(res.card_relations);
   word[`is_${kind}`] = value;
   recordChange(change, operation, history);
   updateStatsUI(res.stats);
@@ -1259,7 +1300,7 @@ function bindEvents() {
   });
 
   document.getElementById("meaning-panel").addEventListener("click", e => {
-    if (e.target.closest("#card-usage, .gloss-tools, .gloss-original")) return;
+    if (e.target.closest("#card-usage, .gloss-tools")) return;
     if (!state.showChinese || e.target.closest("#meaning-mask")) toggleCardChinese();
   });
 
@@ -1311,6 +1352,7 @@ async function initApp() {
   const dictionary = bindDictionary();
   bindShortcuts(boot.settings.shortcuts, dictionary);
   wordNotes.init(boot.word_notes);
+  indexCardRelations(boot.card_relations);
   for (const button of document.querySelectorAll("#book-pills [data-book]")) {
     const code = button.dataset.book;
     const total = boot.book_stats[code]?.total || 0;
