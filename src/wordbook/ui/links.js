@@ -22,10 +22,19 @@ const personalLinks = (() => {
     byId("link-mine").textContent = "我的关联 (" + groups.length + ")";
   }
   function related(group, k) {
-    const names = new Map(group.members.map(m => [m.key, m.word]));
-    return group.edges.filter(edge => connects(edge, k)).map(edge => ({
-      word: names.get(edge.a === k ? edge.b : edge.a), note: edge.note,
-    }));
+    const members = new Map(group.members.map(m => [m.key, m]));
+    return group.edges.filter(edge => connects(edge, k)).map(edge => {
+      const member = members.get(edge.a === k ? edge.b : edge.a);
+      return {word: member.word, member, note: edge.note};
+    });
+  }
+
+  function briefMeaning(member) {
+    const first = glossUI.rows({head_word: member.key})?.[0]?.tranCn;
+    if (first) return first;
+    // Dictionary-only links keep a plain-text translation with the saved pair.
+    const line = (member.meaning || "").trim().split(/[\n;；]/, 1)[0];
+    return /[\u3400-\u9fff]/.test(line) ? line.replace(/^[a-z]+\.\s*/i, "").split(", ", 1)[0] : "";
   }
 
   let targets = [];
@@ -39,9 +48,11 @@ const personalLinks = (() => {
     if (!group) return;
     // Notes describe individual edges, not every member of the connected group.
     targets = related(group, k);
-    for (const {word: other, note} of targets) {
+    for (const {word: other, member, note} of targets) {
       const row = button("card-pair", "", () => open(word, other));
+      const brief = briefMeaning(member);
       row.append(make("strong", "", other));
+      if (brief) row.append(make("span", "card-pair-brief", brief));
       if (note) row.append(make("span", "card-pair-note", note));
       row.title = note ? "编辑关联说明：" + note : "添加关联说明";
       pairs.append(row);

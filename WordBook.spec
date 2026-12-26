@@ -30,8 +30,7 @@ gui = EXE(
     upx=False,
 )
 
-# Keep the console importer in one-directory mode so its existing relative
-# paths still resolve to raw_books and data beside the executables.
+# Place the optional importer beside its dependencies, away from the GUI.
 builder = Analysis(['scripts/build_vocab_db.py'], pathex=['src'])
 cli = EXE(
     PYZ(builder.pure),
@@ -39,7 +38,10 @@ cli = EXE(
     [],
     exclude_binaries=True,
     name='BuildVocabulary',
+    contents_directory='.',
     console=True,
     upx=False,
 )
 bundle = COLLECT(gui, cli, builder.binaries, builder.datas, name='WordBook', upx=False)
+root = Path(bundle.name)
+(root / 'BuildVocabulary.exe').replace(root / '_internal' / 'BuildVocabulary.exe')

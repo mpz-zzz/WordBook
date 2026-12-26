@@ -14,7 +14,12 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
-ROOT_DIR = Path(sys.executable).parent if getattr(sys, "frozen", False) else Path(__file__).resolve().parents[1]
+if getattr(sys, "frozen", False):
+    ROOT_DIR = Path(sys.executable).resolve().parent
+    if ROOT_DIR.name == "_internal":
+        ROOT_DIR = ROOT_DIR.parent
+else:
+    ROOT_DIR = Path(__file__).resolve().parents[1]
 if str(ROOT_DIR / "src") not in sys.path:
     sys.path.insert(0, str(ROOT_DIR / "src"))
 

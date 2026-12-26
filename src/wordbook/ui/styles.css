@@ -1166,14 +1166,22 @@ kbd {
   background:none; border:0; font:inherit; color:inherit; cursor:pointer; line-height:1.55;
 }
 .card-pair {
-  display:flex; align-items:baseline; gap:12px; width:100%; padding:4px 0;
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 10px; width:100%; padding:4px 0;
   text-align:left; overflow-wrap:anywhere;
 }
 .card-pair + .card-pair { border-top:1px solid #e5def8 }
+.card-pair strong, .link-choice strong { flex:none; max-width:40% }
 .card-pair strong { color:#4f318f; font-size:16px; font-weight:600 }
+.card-pair-brief { color:#66548c; font-weight:500; max-width:100% }
+.card-pair .card-pair-note { flex:1 1 9em }
+.card-pair-brief + .card-pair-note { border-left:1px solid #d8cfef; padding-left:10px }
 .card-pair-note {
-  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;
-  overflow:hidden; white-space:pre-line; color:#51466c; font-size:14px; font-weight:400;
+  min-width:0; white-space:pre-wrap; overflow-wrap:anywhere;
+  color:#51466c; font-size:14px; font-weight:400;
+}
+@media (max-width:760px) {
+  #card-links { grid-template-columns:auto minmax(0,1fr); row-gap:4px }
+  .card-link-actions { grid-column:2; flex-wrap:wrap }
 }
 #link-current { flex:none; font-size:12px; font-weight:500 }
 .card-pair:hover strong, #link-current:hover { text-decoration:underline }
@@ -1373,7 +1381,7 @@ kbd {
 .gloss-tools span, .gloss-actions > :first-child { margin-right:auto }
 .gloss-link { background:none; border:0; color:var(--primary); font:inherit; cursor:pointer; padding:3px 0 }
 .gloss-link:hover { text-decoration:underline }
-.gloss-core { border-left:3px solid #9773ec; background:#f2edff; color:#55349a; padding:9px 12px; border-radius:6px; font-size:15px; line-height:1.55 }
+.gloss-core { border-left:3px solid #42b888; background:#eaf9f1; color:#185c40; padding:9px 12px; border-radius:6px; font-size:15px; line-height:1.55 }
 #usage-toggle kbd { margin-left:3px; color:var(--text-muted); font-weight:400 }
 .gloss-dialog { margin:auto; padding:24px; border:none; border-radius:18px; width:min(590px,94vw); max-height:90vh; overflow:auto; color:var(--text); font-size:14px; box-shadow:0 18px 65px #12285c24 }
 .gloss-dialog::backdrop { background:#0f1c384d }
@@ -1395,3 +1403,62 @@ kbd {
 #gloss-core { display:block; width:100%; margin:6px 0 }
 #gloss-rows > div { display:grid; grid-template-columns:70px 1fr 72px 42px; gap:6px; padding:4px 1px }
 #gloss-rows button { color:var(--text-muted) }
+
+/* Offline affix reference */
+.editor-heading { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap }
+.editor-affix { height:30px; padding:4px 9px; color:var(--primary) }
+.editor-affix kbd { color:var(--text-muted); font-weight:400 }
+#affix-open kbd { max-width:90px; overflow:hidden; text-overflow:ellipsis; color:var(--text-muted) }
+@media (max-width:1190px) {
+  #affix-open kbd { display:none }
+  #affix-open { padding-inline:9px }
+}
+#affix-dialog {
+  margin:auto; width:min(940px,94vw); height:min(760px,90vh); padding:0;
+  color:var(--text); background:white; border:none; border-radius:18px;
+  box-shadow:0 20px 72px #12285c30; overflow:hidden;
+}
+#affix-dialog[open] { display:flex; flex-direction:column }
+#affix-dialog::backdrop { background:#0f1c384d }
+#affix-dialog header, .affix-controls, .affix-examples, #affix-dialog footer {
+  display:flex; align-items:center; gap:12px; padding:0 24px;
+}
+#affix-dialog header { padding-block:18px 14px }
+#affix-title { font-size:21px }
+#affix-count { font-size:13px; color:var(--text-muted) }
+#affix-close {
+  margin-left:auto; background:var(--surface-alt); color:#475569; border:none;
+  width:32px; height:32px; border-radius:8px; font-size:22px; cursor:pointer;
+}
+#affix-close:hover { color:var(--primary); background:var(--primary-soft) }
+.affix-controls .search-box { flex:1; min-width:0 }
+#affix-query { width:100%; font-size:15px; padding:10px 14px; user-select:text }
+#affix-tabs button { font-family:inherit; font-size:14px; padding:8px 16px; color:#475569 }
+#affix-tabs button.active { color:var(--primary) }
+.affix-examples { gap:8px; padding-block:10px 16px; font-size:12px; color:var(--text-muted) }
+.affix-examples button {
+  padding:3px 9px; font:inherit; font-size:13px; border-radius:6px;
+  border:1px solid var(--border); color:#34517c; background:white; cursor:pointer;
+}
+.affix-examples button:hover { color:var(--primary); border-color:#93b7ff }
+#affix-scroll { flex:1; min-height:0; overflow:auto; overscroll-behavior:contain; user-select:text }
+#affix-scroll table { border-spacing:0; width:100%; table-layout:fixed; text-align:left; font-size:14px; line-height:1.65 }
+#affix-scroll th, #affix-scroll td { vertical-align:top; border-bottom:1px solid var(--border); padding:15px 14px; overflow-wrap:anywhere }
+#affix-scroll th:first-child { width:23%; padding-left:24px }
+#affix-scroll th:last-child { width:36% }
+#affix-scroll td:last-child { padding-right:24px; font-size:13px; color:#475569 }
+#affix-scroll thead th {
+  position:sticky; top:0; background:#f4f7fc; color:#53647c;
+  font-size:13px; padding-block:9px; border-top:1px solid var(--border);
+}
+#affix-scroll tbody tr:hover { background:#f9fbff }
+#affix-scroll tbody th { font-weight:400; text-align:left }
+#affix-scroll strong { font-size:18px; color:#184eca }
+#affix-scroll small { margin-left:8px; color:var(--text-muted); font-size:12px }
+#affix-scroll th div { color:#48638d; white-space:pre-wrap; font-size:14px; margin-top:3px }
+#affix-scroll td p { color:#596b82; font-size:13px; margin-top:5px }
+#affix-scroll td b { font-size:14px; font-weight:600; color:var(--text); margin-right:4px }
+#affix-scroll em { color:var(--primary); font-style:normal }
+#affix-empty { text-align:center; margin:54px 12px; color:var(--text-muted); font-size:14px }
+#affix-dialog footer { justify-content:space-between; padding-block:13px; color:var(--text-muted); font-size:12px; border-top:1px solid var(--border) }
+#affix-dialog footer span:last-child { white-space:nowrap }

@@ -48,7 +48,7 @@ def test_release_dictionary_is_ready_after_extraction(tmp_path):
         db.execute("CREATE TABLE private_data (note TEXT)")
         db.commit()
     assert build_dictionary(source, bundle) == 10
-    assert (bundle / "licenses" / "LICENSE-ECDICT.txt").read_text() == "test license"
+    assert (bundle / "_internal" / "licenses" / "LICENSE-ECDICT.txt").read_text() == "test license"
     data = bundle / "data"
     make_api(data)
     dictionary = data / "stardict.db"

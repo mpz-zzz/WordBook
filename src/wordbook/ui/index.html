@@ -25,6 +25,7 @@
         </div>
       </nav>
       <div class="header-tools">
+        <button class="tool" id="affix-open" aria-haspopup="dialog" aria-controls="affix-dialog">词缀表 <kbd></kbd></button>
         <div id="lookup" class="search-box">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>
           <input type="search" id="lookup-input" placeholder="中英文查词" aria-label="中文反查、英文查词和拼写建议" autocomplete="off"
@@ -316,7 +317,11 @@
   </div>
 
   <dialog id="note-dialog" aria-labelledby="note-word">
-    <label for="note-text">我的短笔记</label>
+    <div class="editor-heading">
+      <label for="note-text">我的短笔记</label>
+      <button type="button" class="tool editor-affix" aria-haspopup="dialog" aria-controls="affix-dialog"
+              aria-keyshortcuts="Control+K" title="打开词缀表，可先选中文字查询">词缀表 <kbd>Ctrl+K</kbd></button>
+    </div>
     <h2 id="note-word"></h2>
     <textarea id="note-text" rows="3" maxlength="120" placeholder="写下你的联想、辨析或记忆方法…"></textarea>
     <div class="note-hint"><small>Ctrl + Enter 保存 · 留空保存可清除</small><small id="note-count"></small></div>
@@ -335,7 +340,11 @@
     </div>
   </dialog>
   <dialog id="link-dialog" aria-labelledby="link-title">
-    <h2 id="link-title">添加关联</h2>
+    <div class="editor-heading">
+      <h2 id="link-title">添加关联</h2>
+      <button type="button" class="tool editor-affix" aria-haspopup="dialog" aria-controls="affix-dialog"
+              aria-keyshortcuts="Control+K" title="打开词缀表，可先选中文字查询">词缀表 <kbd>Ctrl+K</kbd></button>
+    </div>
     <div class="link-pair"><strong id="link-from"></strong><span></span><strong id="link-to"></strong></div>
     <div id="link-picker">
       <label for="link-search">查找要关联的单词</label>
@@ -350,6 +359,36 @@
       <button class="btn btn-secondary btn-sm" id="link-cancel" aria-keyshortcuts="Escape">取消 <kbd>Esc</kbd></button>
       <button class="btn btn-primary btn-sm" id="link-save" aria-keyshortcuts="Control+Enter"><span id="link-save-label">保存关联</span> <kbd>Ctrl+Enter</kbd></button>
     </div>
+  </dialog>
+  <dialog id="affix-dialog" aria-labelledby="affix-title">
+    <header>
+      <h2 id="affix-title">词缀表</h2>
+      <span id="affix-count" role="status"></span>
+      <button id="affix-close" aria-label="关闭词缀表" aria-keyshortcuts="Control+K Escape" title="关闭 (Ctrl+K 或 Esc)">×</button>
+    </header>
+    <div class="affix-controls">
+      <div class="search-box">
+        <input type="search" id="affix-query" aria-label="搜索词缀、变体、中文含义或例词" autofocus
+               placeholder="输入词缀、变体、中文含义或例词" maxlength="80" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="segmented" id="affix-tabs" role="group" aria-label="词缀类型">
+        <button class="seg-btn active" data-kind="all" aria-pressed="true">全部</button>
+        <button class="seg-btn" data-kind="prefix" aria-pressed="false">前缀</button>
+        <button class="seg-btn" data-kind="suffix" aria-pressed="false">后缀</button>
+      </div>
+    </div>
+    <div class="affix-examples">试试
+      <button>dis-</button><button>con-</button><button>-tion</button><button>否定</button><button>加强</button>
+    </div>
+    <div id="affix-scroll" tabindex="0" role="region" aria-label="词缀查询结果">
+      <table aria-label="前缀和后缀对照表">
+        <thead><tr><th scope="col">词缀与变体</th><th scope="col">含义与用法</th><th scope="col">例词</th></tr></thead>
+        <tbody id="affix-rows"></tbody>
+      </table>
+      <div id="affix-empty" hidden>没有找到匹配的词缀。<button class="text-btn">查看全部</button></div>
+    </div>
+    <footer><span>含常用构词成分。相同拼写可能有不同来源，请结合例词判断。</span>
+      <span><kbd>↑</kbd> <kbd>↓</kbd> 浏览　<kbd>Ctrl+K</kbd> 或 <kbd>Esc</kbd> 关闭</span></footer>
   </dialog>
   <dialog id="shortcut-dialog" aria-labelledby="shortcut-title">
     <h2 id="shortcut-title">自定义快捷键</h2>
@@ -404,5 +443,7 @@
   <script src="links.js"></script>
   <script src="dictionary.js"></script>
   <script src="app.js"></script>
+  <script src="affix-data.js"></script>
+  <script src="affixes.js"></script>
 </body>
 </html>

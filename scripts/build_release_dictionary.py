@@ -45,8 +45,8 @@ def build_dictionary(source: Path, destination: Path) -> int:
             if not count or count != db.execute("SELECT COUNT(*) FROM original.stardict").fetchone()[0]:
                 raise ValueError("ECDICT 词条数量异常")
         build_index(dictionary, index)
-        licenses = destination / "licenses"
-        licenses.mkdir(exist_ok=True)
+        licenses = destination / "_internal" / "licenses"
+        licenses.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(license_file, licenses / license_file.name)
         dictionary.rename(data / names[0])
         index.rename(data / names[1])

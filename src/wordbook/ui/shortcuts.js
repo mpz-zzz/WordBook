@@ -9,6 +9,7 @@ function bindShortcuts(saved, dictionary) {
     favorite: ["收藏", "F", "btn-favorite"],
     defer: ["暂不背", "P", "btn-defer"],
     master: ["标熟移出", "M", "btn-master"],
+    affix: ["词缀表", "Ctrl+K", "affix-open"],
     lookup: ["查词", "Ctrl+F", "lookup-input"],
     jump: ["查词跳转", "Ctrl+Enter"],
     note: ["笔记", "N", "note-new"],
@@ -41,6 +42,7 @@ function bindShortcuts(saved, dictionary) {
     migrate("jump", ["Ctrl+Shift+Enter", "Shift+Enter", "Enter", ..."JGBKLDIRUOPMN".split("").map(k => "Ctrl+" + k)]);
     migrate("linkJump", ["Ctrl+Shift+L", "Ctrl+J", ..."JGKRTUIOBDXCA"]);
     migrate("linkEdit", ["Ctrl+Shift+L", ..."LEJKRTUIOBDXCAG".split("").map(k => "Shift+" + k)]);
+    migrate("affix", ["A", "Shift+A", ..."BGHJKQRTUWXY".split("").map(k => "Shift+" + k)]);
     const keys = ids.map(id => overrides[id] ?? defaults[id]);
     if (keys.every(valid) && usableJump(overrides.jump ?? defaults.jump) && new Set(keys).size === ids.length) {
       ids.forEach((id, i) => { active[id] = keys[i]; });
@@ -60,7 +62,7 @@ function bindShortcuts(saved, dictionary) {
         el.title = (el.dataset.actionTitle || name) + " (" + help + ")";
       }
       if (id === "note" || id === "link") el.textContent = "＋ " + name + " (" + key + ")";
-      else if (id === "linkJump" || id === "linkEdit") el.querySelector("kbd").textContent = key;
+      else if (id === "linkJump" || id === "linkEdit" || id === "affix") el.querySelector("kbd").textContent = key;
       else if (id === "lookup") document.querySelector("#lookup > kbd").textContent = key;
       else if (id === "jump") dictionary.setShortcut(active.jump, key);
       else {
@@ -201,6 +203,11 @@ function bindShortcuts(saved, dictionary) {
     }
     if (blocked(e)) return;
     const id = ids.find(action => active[action] === combo);
+    if (id === "affix") {
+      e.preventDefault();
+      if (!e.repeat) byId("affix-open").click();
+      return;
+    }
     if (state.activeTab === "relations" && personalLinks.active()) {
       return personalLinks.handleShortcut(e, id, combo);
     }

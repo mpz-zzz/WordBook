@@ -1,14 +1,14 @@
 # WordBook
 
-**[下载 WordBook](https://github.com/mpz-zzz/WordBook/releases/download/v1.5.0/WordBook-v1.5.0-win-x64.zip)**　Windows 64 位（x64） · v1.5.0 · ZIP · 约 242 MB
+**[下载 WordBook](https://github.com/mpz-zzz/WordBook/releases/download/v1.6.0/WordBook-v1.6.0-win-x64.zip)**　Windows 64 位（x64） · v1.6.0 · ZIP · 约 242 MB
 
 ## 开始使用
 
 1. 右键点击下载的压缩包，选择「全部提取」。
-2. 打开解压后的 `WordBook` 文件夹，双击 **`WordBook.exe`**。六本词书已内置，无需运行 `BuildVocabulary.exe`。
+2. 打开解压后的 `WordBook` 文件夹，双击 **`WordBook.exe`**。六本词书已内置，打开就能背。
 3. 点击右上角的「全部词库」，选择一本词书，点击空白处收起菜单。按**空格键**切换到下一个单词。
 
-下图蓝色选中的就是启动程序。下载包解压后会多出一些文件，请将它们和程序放在一起。
+下图蓝色选中的就是启动程序。请保留旁边的 `_internal` 和 `data` 文件夹。
 
 [![在文件夹中双击蓝色选中的 WordBook.exe](docs/images/wordbook-launch.png)](docs/images/wordbook-launch.png)
 
@@ -26,7 +26,7 @@ WordBook 是一款 Windows 离线背单词软件，内置四级、六级、考�
 
 [![雅思词书的 trail 卡片，按词性列出释义，下方显示同根词和形近词](docs/images/trail-card.png)](docs/images/trail-card.png)
 
-图中选择了「雅思」，首次打开时右上角显示「全部词库」。下载版 v1.5.0 没有截图中的「词缀表」按钮。
+图中选的是「雅思」，并开启了乱序。首次打开时默认显示「全部词库」，进度从第一个词开始。
 
 ### 管理学习进度
 
@@ -65,7 +65,17 @@ WordBook 是一款 Windows 离线背单词软件，内置四级、六级、考�
 
 [![borrow 和 lend 的卡片并排显示，连线上写有借入和借出的区别](docs/images/borrow-lend.png)](docs/images/borrow-lend.png)
 
-一个词可以关联多个词，每条连线都可以单独写说明。
+回到 **borrow** 的背词卡片，就能看到 **lend** 和它的简短释义「借出，借给」。一个词可以关联多个词，每条连线都可以单独写说明。
+
+### 离线查词缀
+
+点击右上方的「词缀表」或按 `Ctrl + K`，可以查到 145 条常用前缀和后缀。
+
+- 想知道 **disagree** 里的 **dis-** 是什么意思，可以直接输入 `disagree`，对照 **dishonest**、**disconnect** 等例词看用法。
+- 想找表示否定的前缀，可以输入「否定」。也可以直接输入 `-tion` 查后缀。
+- 写笔记或关联说明时，选中文字再按 `Ctrl + K`，词缀表会自动填入选中的内容。按 `Esc` 返回，接着写就好。
+
+[![在词缀表中搜索「否定」，查看 dis-、in- 等前缀及其例词](docs/images/affixes.png)](docs/images/affixes.png)
 
 ### 离线查词
 
@@ -108,6 +118,7 @@ WordBook 是一款 Windows 离线背单词软件，内置四级、六级、考�
 | 听发音 / 展开例句与短语 | V / E |
 | 收藏 / 标熟 / 暂不背 | F / M / P |
 | 写笔记 / 添加关联 | N / L |
+| 打开或关闭词缀表 | Ctrl + K |
 | 保存笔记或关联 / 取消编辑 | Ctrl + Enter / Esc |
 | 查词 / 跳到结果对应的背词卡片 | Ctrl + F / Ctrl + Enter |
 | 撤销 / 重做 | Ctrl + Z / Ctrl + Y |
@@ -217,13 +228,14 @@ py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m pytest -q
 ~~~
 
-使用 PyInstaller 生成 Windows 便携版。请在全新的打包目录中执行以下命令。发行版需备齐上文的六本词书，并在项目根目录的 data 文件夹准备 [ECDICT 增强版](https://github.com/skywind3000/ECDICT/releases/tag/1.0.28) 的 `stardict.db`（解压 `ecdict-sqlite-28.zip`）和 [LICENSE](https://github.com/skywind3000/ECDICT/blob/master/LICENSE)（保存为 `LICENSE-ECDICT.txt`）。建库脚本会拒绝覆盖已有 data 目录。主程序内置界面和 Python.NET 组件，建库工具使用 `_internal` 目录中的运行库。
+使用 PyInstaller 生成 Windows 便携版。请在全新的打包目录中执行以下命令。发行版需备齐上文的六本词书，并在项目根目录的 data 文件夹准备 [ECDICT 增强版](https://github.com/skywind3000/ECDICT/releases/tag/1.0.28) 的 `stardict.db`（解压 `ecdict-sqlite-28.zip`）和 [LICENSE](https://github.com/skywind3000/ECDICT/blob/master/LICENSE)（保存为 `LICENSE-ECDICT.txt`）。建库脚本会拒绝覆盖已有 data 目录。主程序内置界面和 Python.NET 组件，可选建库工具位于 `_internal\BuildVocabulary.exe`。
 
 ~~~powershell
 .\.venv\Scripts\python.exe -m PyInstaller WordBook.spec
 .\.venv\Scripts\python.exe scripts\build_release_vocab.py --dictionary .\data\stardict.db
 .\.venv\Scripts\python.exe scripts\build_release_dictionary.py --dictionary .\data\stardict.db
-Copy-Item -LiteralPath .\LICENSE -Destination .\dist\WordBook\LICENSE
+Copy-Item -LiteralPath .\LICENSE -Destination .\dist\WordBook\_internal\licenses\LICENSE
+Copy-Item -LiteralPath .\README.txt -Destination .\dist\WordBook\README.txt
 ~~~
 
 词典打包脚本保留所有词条和 WordBook 用到的字段，生成中文反查和拼写建议索引，并复制词典许可证。
@@ -246,4 +258,4 @@ PyInstaller 将 `glossary/batch_*.json` 合并为程序内置的只读资源。�
 
 WordBook 的原创代码采用 [MIT 许可证](LICENSE)。分发软件副本或其中的实质性部分时，请保留版权声明和许可声明。
 
-发行版中的六本有道考试词书来自 [kajweb/dict](https://github.com/kajweb/dict)，内置英汉词典和部分考试词释义来自 [ECDICT](https://github.com/skywind3000/ECDICT)，其 MIT 许可见发行包中的 `licenses/LICENSE-ECDICT.txt`。第三方依赖和外部词库各自适用原有许可。WordBook 的 MIT 许可证不涵盖从 [kajweb/dict](https://github.com/kajweb/dict) 导入的词条、释义、例句等内容。
+发行版中的六本有道考试词书来自 [kajweb/dict](https://github.com/kajweb/dict)，内置英汉词典和部分考试词释义来自 [ECDICT](https://github.com/skywind3000/ECDICT)，其 MIT 许可见发行包中的 `_internal/licenses/LICENSE-ECDICT.txt`。第三方依赖和外部词库各自适用原有许可。WordBook 的 MIT 许可证不涵盖从 [kajweb/dict](https://github.com/kajweb/dict) 导入的词条、释义、例句等内容。
