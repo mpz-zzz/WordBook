@@ -6,10 +6,21 @@ import os
 from pathlib import Path
 import re
 import sys
-from tempfile import NamedTemporaryFile
+from tempfile import NamedTemporaryFile, mkdtemp
 from threading import RLock
 
 POS = "n v adj adv prep pron conj num int aux art det abbr pref suff phr".split()
+TEMPLATE_SIZE = 50
+AI_INSTRUCTIONS = f"""请校订所附 WordBook JSON 文件中的英文单词释义，面向备考和阅读学习者。请逐份返回可以直接下载、以 UTF-8 编码保存的 JSON 文件。
+
+1. 保留每份文件的原始文件名（包括校验码）、全部单词键和原拼写。不要新增或删除单词、拆分或合并文件。不要在 JSON 内添加注释或 Markdown。
+2. 逐词核对词性、常用义和语境，优先简洁准确的中文，避免生硬直译。值为 null 的词请补全。不确定或无需修改的词可将整个值设为 null，导入时会跳过。
+3. 文件顶层是单词对象。每个需要导入的词只有 core、main、extra 三个字段。格式示例
+{{"apple":{{"core":"一种水果","main":[["n","苹果"]],"extra":[]}}}}
+4. core 是不超过 50 字的中文核心提示，可为 ""。main 填 1 至 6 条主要释义，extra 填 0 至 12 条补充释义，可为 []。每条都是 [词性, 中文释义]，不要重复。
+5. 词性仅限 {' '.join(POS)}，不加句点。每条释义不超过 80 字。提示和释义用简体中文及中文标点，必须含汉字（空提示除外），不要写英文、音标、换行或首尾空格。
+6. 每份文件不超过 512 KiB。返回前检查 JSON 语法和单词清单，保证文件名和原始文件完全一致。
+"""
 BATCH = re.compile(r"batch_\d{4}_([0-9a-f]{12})\.json")
 HAN = re.compile(r"[\u3400-\u9fff]")
 TEXT = re.compile(r"[\u3400-\u9fff0-9 ，。、；：！？（）《》【】“”‘’…—·～\-％/]+")
@@ -161,6 +172,37 @@ class Glossary:
     def _check(self):
         if self.errors:
             raise ValueError("请先修复或移走无法读取的释义文件，以免覆盖")
+
+    def export_templates(self, directory, words, prefill=True):
+        """Export only validated headwords and optional current glosses, never study data."""
+        if not isinstance(words, list) or not words or not all(isinstance(k, str) for k in words):
+            raise ValueError("请至少选择一个单词")
+        keys = list(dict.fromkeys(words))
+        with self.lock:
+            self._check()
+            if not self.known.issuperset(keys):
+                raise ValueError("所选单词不在当前词库中，请重新选择")
+            entries = self.entries
+        files = {}
+        for start in range(0, len(keys), TEMPLATE_SIZE):
+            rows = {k: entries.get(k) if prefill else None for k in keys[start:start + TEMPLATE_SIZE]}
+            name = f"batch_{start // TEMPLATE_SIZE + 1:04d}_{batch_id(rows)}.json"
+            text = json.dumps(rows, ensure_ascii=False, indent=2) + "\n"
+            if len(text.encode("utf8")) > 512 * 1024:
+                raise ValueError("单个批次过大，请减少所选单词")
+            parse_data(text, self.known, batch=name)
+            files[name] = text
+        folder = Path(mkdtemp(prefix="WordBook-释义模板-", dir=directory))
+        try:
+            for name, text in files.items():
+                (folder / name).write_text(text, encoding="utf8", newline="\n")
+            (folder / "AI校订提示词.txt").write_text(AI_INSTRUCTIONS, encoding="utf8")
+        except OSError:
+            for name in (*files, "AI校订提示词.txt"):
+                (folder / name).unlink(missing_ok=True)
+            folder.rmdir()
+            raise
+        return {"path": str(folder), "words": len(keys), "files": len(files)}
 
     def batches(self, files, apply=False):
         with self.lock:

@@ -78,11 +78,12 @@ def main() -> None:
                       floating=floating, quiet_start=start_hidden)
 
     window = webview.create_window(
-        title="WordBook · 背单词",
+        title="WordBook",
         url=index_html.as_uri(),
         js_api=api,
         hidden=start_hidden,
         maximized=True,
+        text_select=True,
         width=1120,
         height=760,
         min_size=(880, 620),

@@ -16,6 +16,7 @@ builtin.write_text(json.dumps(entries, ensure_ascii=False, separators=(",", ":")
 app = Analysis(
     ['run_wordbook.py'],
     pathex=['src'],
+    excludes=['playwright','pytest'],
     datas=[('src/wordbook/ui', 'wordbook/ui'), (str(builtin), 'wordbook')],
 )
 gui = EXE(

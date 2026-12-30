@@ -1,12 +1,14 @@
 # WordBook
 
-**[下载 WordBook](https://github.com/mpz-zzz/WordBook/releases/download/v1.6.0/WordBook-v1.6.0-win-x64.zip)**　Windows 64 位（x64） · v1.6.0 · ZIP · 约 242 MB
+**[下载 WordBook](https://github.com/mpz-zzz/WordBook/releases/download/v1.7.0/WordBook-v1.7.0-win-x64.zip)**　Windows 64 位（x64） · v1.7.0 · ZIP · 约 243 MB
+
+WordBook 把背单词和英语阅读放在一起。读文章时点词查义，随手收藏词书里的生词、写笔记或标熟。回到背词卡片，仍能看到这些记录。
 
 ## 开始使用
 
 1. 右键点击下载的压缩包，选择「全部提取」。
 2. 打开解压后的 `WordBook` 文件夹，双击 **`WordBook.exe`**。六本词书已内置，打开就能背。
-3. 点击右上角的「全部词库」，选择一本词书，点击空白处收起菜单。按**空格键**切换到下一个单词。
+3. 在「背单词」页点击右上角的「全部词库」，选择一本词书，点击空白处收起菜单。按**空格键**切换到下一个单词。
 
 下图蓝色选中的就是启动程序。请保留旁边的 `_internal` 和 `data` 文件夹。
 
@@ -17,6 +19,17 @@
 WordBook 是一款 Windows 离线背单词软件，内置四级、六级、考研、雅思、托福和 GRE 六本词书。学习进度会自动保存在电脑上，下次打开可以接着背。
 
 遇到容易混淆的词，可以把它们并排放在一起，比较释义，再把自己的记法写在两个词之间。
+
+### 阅读英文文章
+
+点「英语阅读」就能试读 4 篇原创练习。点正文中的单词，右侧会显示释义、词形和它所在的句子。打开「本篇词表」查看与词书匹配的单词。
+
+[![阅读原创练习，点击正文单词，在右侧查看词义](docs/images/reading.png)](docs/images/reading.png)
+
+- **导入自己的文章。** 点「＋ 导入文章」，粘贴正文或选择 TXT、Markdown、DOCX、文字版 PDF。核对分段，选择分类，点「保存并阅读」。扫描件请先做文字识别。[查看导入格式和分类说明](英语阅读.md)
+- **复习文章里的词。** 在「阅读设置」里选择标注范围。用方向键选词，按 `V` 发音，用 `Shift + F` 收藏变形。点「完成阅读」后，可在目录筛选未读文章。
+- **请 AI 解释长难句。** 选中原文，点「询问 ChatGPT」。软件会复制选文和问题，尝试打开桌面应用或 ChatGPT 网页。按 `Ctrl + V` 粘贴，检查后自行发送。联网和账号由所用服务提供。
+- 下载包不含外刊或考试试卷全文。请自行导入有权使用的材料。
 
 ### 用卡片背词
 
@@ -40,11 +53,15 @@ WordBook 是一款 Windows 离线背单词软件，内置四级、六级、考�
 
 ### 选择词书和学习顺序
 
-六本词书合计 **16,195 个不同的单词**。同时选四级和六级，重复的词只出现一次，共用学习记录和笔记。
+六本词书合计 **16,267 个不同的单词**。同时选四级和六级，重复的词只出现一次，共用学习记录和笔记。
 
 在「筛选与排序」里，可以按首字母筛选、切换顺序或乱序，也可以选「速览」，一页查看多个词。乱序会自动保存，点击「重新洗牌」才会重新排列。
 
-[![点击右上角的「全部词库」选择词书](docs/images/choose-book.png)](docs/images/choose-book.png)
+[![在「背单词」页点击右上角的「全部词库」选择词书](docs/images/choose-book.png)](docs/images/choose-book.png)
+
+### 按考研词汇重要性复习
+
+新版考研词书有 **5,852 个词**。选中「考研」，打开「筛选与排序」，可按真题重要性排序，或单独看核心词、补充词以及从四六级补入的词。分级依据历年材料中的出现情况，供安排复习顺序参考。点击「真题搭配与前缀」可检索搭配、前缀及中文含义。
 
 ### 自动分组
 
@@ -67,15 +84,13 @@ WordBook 是一款 Windows 离线背单词软件，内置四级、六级、考�
 
 回到 **borrow** 的背词卡片，就能看到 **lend** 和它的简短释义「借出，借给」。一个词可以关联多个词，每条连线都可以单独写说明。
 
-### 离线查词缀
+### 查词根、前缀和后缀
 
-点击右上方的「词缀表」或按 `Ctrl + K`，可以查到 145 条常用前缀和后缀。
+按 `Ctrl + K` 打开「构词表」。例如搜索 **demo**，可以看到 **demo-** 表示「人民、民众、人口」，再看 **democracy** 和 **demography** 两个例词。也可以搜索 `-tion` 或「否定」。
 
-- 想知道 **disagree** 里的 **dis-** 是什么意思，可以直接输入 `disagree`，对照 **dishonest**、**disconnect** 等例词看用法。
-- 想找表示否定的前缀，可以输入「否定」。也可以直接输入 `-tion` 查后缀。
-- 写笔记或关联说明时，选中文字再按 `Ctrl + K`，词缀表会自动填入选中的内容。按 `Esc` 返回，接着写就好。
+写笔记或关联说明时，选中文字再按 `Ctrl + K`，构词表会自动填入选中的内容。按 `Esc` 返回原处继续写。
 
-[![在词缀表中搜索「否定」，查看 dis-、in- 等前缀及其例词](docs/images/affixes.png)](docs/images/affixes.png)
+[![在构词表里搜索 demo，查看词根、释义和例词](docs/images/roots.png)](docs/images/roots.png)
 
 ### 离线查词
 
@@ -88,6 +103,16 @@ WordBook 是一款 Windows 离线背单词软件，内置四级、六级、考�
 点「＋ 笔记」，写下最多 120 字的记忆提示，再点「保存笔记」。同一个词在不同词书里共用这份笔记。隐藏中文时，笔记和关联提示也会一起隐藏。
 
 卡片上灰色的字是补充释义。六本词书的中文释义经过 AI 辅助校订，仍可能有错。点释义旁的「修正」，改好后点「保存修正」。想恢复时，再点「修正」里的「清除个人修正」。
+
+打开「我的笔记」可以集中查看和搜索写过笔记的词。背词卡片上的笔记与关联说明共用一个紫色区域。按 `N` 编辑笔记，按 `L` 添加关联。
+
+### 批量校订中文释义
+
+1. 打开「设置 → 中文释义管理 → 导出模板」。可以按词书筛选、搜索中英文，或直接粘贴一串单词。勾选「预填当前释义」即可带上现有释义。
+2. 点「选择文件夹并导出」。每份 JSON 最多 50 词。把需要校订的文件和同目录的 `AI校订提示词.txt` 交给 AI，要求保留文件名、全部单词和原拼写。导出只在本地生成文件，不会自动上传。
+3. 点「导入其他校订文件…」，选择返回的 JSON。检查预览再点「确认导入」。个人修正优先显示，可撤销最近一次导入。AI 生成的词义仍需核对。
+
+[![选择单词并预填当前释义，导出供 AI 校订的 JSON](docs/images/template.png)](docs/images/template.png)
 
 ### 桌面悬浮窗
 
@@ -118,7 +143,7 @@ WordBook 是一款 Windows 离线背单词软件，内置四级、六级、考�
 | 听发音 / 展开例句与短语 | V / E |
 | 收藏 / 标熟 / 暂不背 | F / M / P |
 | 写笔记 / 添加关联 | N / L |
-| 打开或关闭词缀表 | Ctrl + K |
+| 打开或关闭构词表 | Ctrl + K |
 | 保存笔记或关联 / 取消编辑 | Ctrl + Enter / Esc |
 | 查词 / 跳到结果对应的背词卡片 | Ctrl + F / Ctrl + Enter |
 | 撤销 / 重做 | Ctrl + Z / Ctrl + Y |
@@ -150,7 +175,7 @@ WordBook 是一款 Windows 离线背单词软件，内置四级、六级、考�
 
 - **原样换电脑。** 如果开了「开机自启」，先在旧电脑关闭。退出后把整个 WordBook 文件夹复制到新电脑，打开其中的 `WordBook.exe`。确认记录还在后，按需重新开启自启。
 - **升级到新版。** 关闭旧版自启并退出，备份后把新版解压到新文件夹。旧版只有 9 个示例词的，直接用新版即可。
-- **要沿用原来的完整词库和进度。** 在新版首次打开前，将旧版备份里的 `vocab.db`、`associations.db` 和 `personal-meanings.json` 复制到新版的 `data` 文件夹。后两个文件如果没有就跳过。这样会沿用旧学习库，两份学习库不会自动合并。
+- **要沿用原来的完整词库和进度。** 在新版首次打开前，将旧版备份里的 `vocab.db`、`associations.db`、`reading.db` 和 `personal-meanings.json` 复制到新版的 `data` 文件夹。没有的文件可以跳过。两份学习库不会自动合并，替换后会沿用旧词书的词数和分组。
 - 保留新版的 `stardict.db` 和 `ecdict-search.db`。内置释义随程序提供，旧的 `meanings.json` 和 `meanings.previous.json` 无需复制。自行导入的额外批次可在「设置 → 中文释义管理」里重新导入。
 
 [查看各版本的下载文件和更新说明](https://github.com/mpz-zzz/WordBook/releases)
@@ -177,7 +202,7 @@ py -3.13 -m venv .venv
 
 #### 校订中文释义
 
-程序内置[全部 325 批校订结果](glossary)。如需导入其他批次，打开「设置 → 中文释义管理」，先预览，再确认导入。个人修正优先于其他导入，其他导入优先于内置释义。可以撤销最近一次有变化的导入。
+程序内置[全部 327 批校订结果](glossary)。如需导入其他批次，打开「设置 → 中文释义管理」，先预览，再确认导入。个人修正优先于其他导入，其他导入优先于内置释义。可以撤销最近一次有变化的导入。
 
 开发者可用 `python scripts/export_glossary.py raw_books output --dictionary data/stardict.db` 从六本原始词书导出参考资料。每批结果文件名与单词键须和任务完全一致。结果仅包含中文核心提示、常用义和更多义。例如单词值可写为 `{"core":"","main":[["n","三明治"]],"extra":[["v","把…夹在两者之间"]]}`。额外导入时可填 null 跳过不确定的词，发行版内置批次须覆盖全部词头。应用会校验格式和词表，语义需要另行复核。
 
@@ -234,13 +259,14 @@ py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m PyInstaller WordBook.spec
 .\.venv\Scripts\python.exe scripts\build_release_vocab.py --dictionary .\data\stardict.db
 .\.venv\Scripts\python.exe scripts\build_release_dictionary.py --dictionary .\data\stardict.db
+Copy-Item -LiteralPath .\英语阅读.md -Destination .\dist\WordBook\英语阅读.md
 Copy-Item -LiteralPath .\LICENSE -Destination .\dist\WordBook\_internal\licenses\LICENSE
 Copy-Item -LiteralPath .\README.txt -Destination .\dist\WordBook\README.txt
 ~~~
 
 词典打包脚本保留所有词条和 WordBook 用到的字段，生成中文反查和拼写建议索引，并复制词典许可证。
 
-PyInstaller 将 `glossary/batch_*.json` 合并为程序内置的只读资源。建库脚本检查校订批次是否覆盖六本词书，并检查词头和释义格式。修改校订结果后需重新打包程序。使用便携版时请保留整个 `dist\WordBook` 目录。下一次构建可能会替换打包目录，请把日常使用的程序放到其他可写目录中。
+发行词库脚本在六本词书的基础上补充新词及考研词书归属。PyInstaller 将 `glossary/batch_*.json` 合并为程序内置的只读资源。建库脚本检查校订批次是否覆盖六本词书，并检查词头和释义格式。修改校订结果后需重新打包程序。使用便携版时请保留整个 `dist\WordBook` 目录。下一次构建可能会替换打包目录，请把日常使用的程序放到其他可写目录中。
 
 发布前请从浏览器下载 ZIP，用 Windows 资源管理器解压到新目录。确认能看到单词卡片、切换到「关联学习」，并检查建库工具不会覆盖已有数据库。
 
@@ -258,4 +284,4 @@ PyInstaller 将 `glossary/batch_*.json` 合并为程序内置的只读资源。�
 
 WordBook 的原创代码采用 [MIT 许可证](LICENSE)。分发软件副本或其中的实质性部分时，请保留版权声明和许可声明。
 
-发行版中的六本有道考试词书来自 [kajweb/dict](https://github.com/kajweb/dict)，内置英汉词典和部分考试词释义来自 [ECDICT](https://github.com/skywind3000/ECDICT)，其 MIT 许可见发行包中的 `_internal/licenses/LICENSE-ECDICT.txt`。第三方依赖和外部词库各自适用原有许可。WordBook 的 MIT 许可证不涵盖从 [kajweb/dict](https://github.com/kajweb/dict) 导入的词条、释义、例句等内容。
+发行版中的六本有道考试词书来自 [kajweb/dict](https://github.com/kajweb/dict)，内置英汉词典和部分考试词释义来自 [ECDICT](https://github.com/skywind3000/ECDICT)，其 MIT 许可见发行包中的 `_internal/licenses/LICENSE-ECDICT.txt`。文字版 PDF 的提取使用 [pypdf](https://github.com/py-pdf/pypdf)，许可见发行包中的 `_internal/licenses/LICENSE-pypdf.txt`。第三方依赖和外部词库各自适用原有许可。WordBook 的 MIT 许可证不涵盖从 [kajweb/dict](https://github.com/kajweb/dict) 导入的词条、释义、例句等内容。

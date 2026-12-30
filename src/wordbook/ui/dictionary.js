@@ -62,7 +62,13 @@ function bindDictionary() {
   };
 
   function jumpToCard() {
-    if (!resultCard || composing || !studyReady || state.activeTab !== "study") return;
+    if (!resultCard || composing) return;
+    if (state.activeTab === "reader") {
+      const target = resultCard;
+      close();
+      return reading.openCard(target);
+    }
+    if (!studyReady || state.activeTab !== "study") return;
     const word = resultCard;
     close();
     queueChange("jump", word);
@@ -74,8 +80,8 @@ function bindDictionary() {
     const tags = add(header, "div", "", "book-tags");
     tags.innerHTML = bookTags(word);
     const index = state.studyWords.findIndex(w => w.id === word.id);
-    const here = state.studyMode === "card" && currentCard()?.id === word.id;
-    const status = index < 0 ? cardStatus(word) + " · 临时查看" : "待背 · 第 " + (index + 1) + " 词";
+    const here = state.activeTab === "study" && state.studyMode === "card" && currentCard()?.id === word.id;
+    const status = state.activeTab === "reader" ? (word.is_deferred || word.is_mastered ? cardStatus(word) : "待背") : index < 0 ? cardStatus(word) + " · 临时查看" : "待背 · 第 " + (index + 1) + " 词";
     add(header, "span", (word.is_favorite ? "★ " : "") + (here ? "当前卡片" : status));
     box.insertAdjacentHTML("beforeend", formatTransHtml(glossUI.rows(word)));
     const example = word.sentences?.[0];
@@ -83,9 +89,9 @@ function bindDictionary() {
     if (example || phrase) {
       const detail = add(box, "div", "", "lookup-example");
       add(detail, "div", example ? example.sContent : phrase.pContent);
-      add(detail, "div", example ? example.sCn : phrase.pCn);
+      if (!example || state.activeTab !== "reader") add(detail, "div", example ? example.sCn : phrase.pCn);
     }
-    const jump = add(box, "button", here ? "返回当前卡片" : "跳转到背词卡片", "lookup-jump");
+    const jump = add(box, "button", state.activeTab === "reader" ? "在阅读侧栏查看" : here ? "返回当前卡片" : "跳转到背词卡片", "lookup-jump");
     add(jump, "kbd", jumpLabel);
     jump.setAttribute("aria-keyshortcuts", jumpKey);
     jump.onclick = jumpToCard;

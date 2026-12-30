@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import webbrowser
 from pathlib import Path
 from urllib.parse import urlencode
@@ -10,6 +11,7 @@ from typing import Any
 from wordbook.autostart import AutoStartManager, login_command
 from wordbook.db import VALID_BOOKS, VocabDB
 from wordbook.links import PersonalLinks
+from wordbook.reader import Reader, extract_text, open_resource
 from wordbook.dictionary import lookup, normalize_query
 
 
@@ -30,6 +32,41 @@ class WordBookAPI:
         self._autostart = autostart
         self._launch_target = launch_target
         self._links = PersonalLinks(db.db_path)
+        self._reader = Reader(db)
+        self._last_gloss_export = None
+
+    def reader_shelves(self, action, key="", value="", article=0):
+        return self._reader.shelves(action, key, value, article)
+
+    def reader_library(self, article_id=0):
+        return self._reader.library(article_id)
+
+    def reader_save(self, article):
+        return self._reader.save(article)
+
+    def reader_delete(self, article_id):
+        return self._reader.delete(article_id)
+
+    def reader_match(self, tokens):
+        return self._reader.match(tokens)
+
+    def reader_lookup(self, word):
+        return self._reader.lookup(word)
+
+    def reader_add(self, word, definition, sentence, title):
+        return self._reader.add(word, definition, sentence, title)
+
+    def reader_resource(self, key):
+        return open_resource(key)
+
+    def reader_extract(self, ext, data):
+        return extract_text(ext, data)
+
+    def reader_configure(self, key, model):
+        return self._reader.configure(key, model)
+
+    def reader_ask(self, prompt):
+        return self._reader.ask(prompt)
 
     def get_personal_groups(self):
         return self._links.groups()
@@ -51,6 +88,32 @@ class WordBookAPI:
 
     def get_glossary(self):
         return self._db.glossary.snapshot()
+
+    def glossary_catalog(self):
+        return self._db.glossary_catalog()
+
+    def export_glosses(self, words, prefill=True):
+        import webview
+        try:
+            directory = self._last_gloss_export.parent if self._last_gloss_export else Path.home()
+            folders = webview.windows[0].create_file_dialog(webview.FileDialog.FOLDER, directory=str(directory))
+            if not folders:
+                return {"cancelled": True}
+            result = self._db.glossary.export_templates(folders[0], words, prefill is True)
+            self._last_gloss_export = Path(result["path"])
+            return result
+        except (OSError, ValueError, IndexError) as exc:
+            return {"error": f"导出失败，请检查文件夹和单词清单。{exc}"}
+
+    def open_gloss_export(self):
+        folder = self._last_gloss_export
+        if not folder or not folder.is_dir():
+            return {"error": "未找到上次导出的文件夹"}
+        try:
+            os.startfile(str(folder))
+            return {"ok": True}
+        except OSError as exc:
+            return {"error": f"无法打开文件夹。{exc}"}
 
     def import_glosses(self, files, apply=False):
         try:

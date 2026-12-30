@@ -16,6 +16,46 @@ def item(text):
     return {"core": "中途停止", "main": [["v", text]], "extra": [["v", "放纵自己"]]}
 
 
+def test_export_round_trip(tmp_path):
+    from pathlib import Path
+    g = Glossary(tmp_path, ["abandon", "campus", "unknown-local"])
+    g.save_personal("abandon", item("个人释义"))
+    g.batches([batch({"campus": item("校园")})], True)
+    files_before = {p.name: p.read_bytes() for p in tmp_path.iterdir()}
+    result = g.export_templates(tmp_path, ["campus", "abandon", "campus", "unknown-local"])
+    assert result["words"] == 3 and result["files"] == 1
+    assert all((tmp_path / k).read_bytes() == v for k, v in files_before.items())
+    path = Path(result["path"])
+    assert (path / "AI校订提示词.txt").is_file()
+    template, = path.glob("*.json")
+    data = parse_data(template.read_text("utf8"), g.known, batch=template.name)
+    assert data == {"abandon": item("个人释义"), "campus": item("校园"), "unknown-local": None}
+    data["campus"] = item("校区")
+    uploaded = [{"name": template.name, "text": json.dumps(data)}]
+    assert g.batches(uploaded)["protected"] == 1
+    assert g.entries["campus"] == item("校园")
+    g.batches(uploaded, True)
+    assert g.entries["abandon"] == item("个人释义")
+    assert g.entries["campus"] == item("校区")
+    g.undo()
+    assert g.entries["campus"] == item("校园")
+
+
+def test_export_batches_and_rejections(tmp_path):
+    from pathlib import Path
+    words = [f"word {i}" for i in range(101)]
+    g = Glossary(tmp_path, words)
+    for invalid in ([], ["outside"], "abc", [False], [None]):
+        with pytest.raises(ValueError):
+            g.export_templates(tmp_path, invalid)
+    assert not list(tmp_path.iterdir())
+    a, b = [g.export_templates(tmp_path, words, False) for _ in range(2)]
+    assert a["path"] != b["path"] and a["files"] == 3
+    files = [{"name": p.name, "text": p.read_text("utf8")} for p in Path(a["path"]).glob("*.json")]
+    assert g.batches(files)["skipped"] == len(words)
+    assert not g.path.exists()
+
+
 def test_builtin_only_lookup_and_search(tmp_path):
     path = tmp_path / "vocab.db"
     _seed_db(path)

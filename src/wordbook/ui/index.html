@@ -4,20 +4,26 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/svg+xml" href="wordbook.svg" />
-  <title>WordBook · 背单词</title>
+  <title>WordBook</title>
+  <link rel="stylesheet" href="reader.css" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="form-favorites.css" />
+  <link rel="stylesheet" href="kaoyan.css">
 </head>
 <body>
   <div class="app-shell">
     <header class="topbar">
       <div class="brand"><img class="brand-icon" src="wordbook.svg" alt="" /><span class="brand-title">WordBook</span></div>
       <nav class="nav-tabs" aria-label="主功能导航">
-        <button class="nav-tab active" data-tab="study">背单词 <span class="badge" id="badge-study">0</span></button>
+        <button class="nav-tab" data-tab="reader">英语阅读</button>
+        <button class="nav-tab" data-tab="study">背单词 <span class="badge" id="badge-study">0</span></button>
         <button class="nav-tab" data-tab="relations">关联学习</button>
+        <button class="nav-tab" data-tab="notes">我的笔记 <span class="badge" id="badge-notes">0</span></button>
         <div class="menu-host">
           <button class="nav-tab dropdown" id="library-button" aria-controls="library-menu" aria-expanded="false">我的词库</button>
           <div id="library-menu" class="menu hidden">
             <button class="nav-tab" data-tab="favorite">已收藏 <span class="badge" id="badge-favorite">0</span></button>
+            <button class="nav-tab" id="forms-open" aria-haspopup="dialog">变形收藏 <span class="badge" id="forms-count">0</span></button>
             <button class="nav-tab" data-tab="mastered">已标熟 <span class="badge" id="badge-mastered">0</span></button>
             <button class="nav-tab" data-tab="deferred">暂不背 <span class="badge" id="badge-deferred">0</span></button>
             <button class="nav-tab" data-tab="all">词库检索</button>
@@ -25,7 +31,7 @@
         </div>
       </nav>
       <div class="header-tools">
-        <button class="tool" id="affix-open" aria-haspopup="dialog" aria-controls="affix-dialog">词缀表 <kbd></kbd></button>
+        <button class="tool" id="affix-open" aria-haspopup="dialog" aria-controls="affix-dialog">构词表 <kbd></kbd></button>
         <div id="lookup" class="search-box">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>
           <input type="search" id="lookup-input" placeholder="中英文查词" aria-label="中文反查、英文查词和拼写建议" autocomplete="off"
@@ -74,6 +80,10 @@
           <section class="menu hidden" id="filter-panel" aria-label="筛选与排序">
             <div class="menu-line"><strong id="filter-title">学习方式</strong><button class="text-btn" id="reset-filter">重置筛选</button></div>
             <div id="study-controls">
+              <div class="menu-line" id="ky-filter-line">
+                <label for="ky-filter">考研</label><select id="ky-filter"></select>
+              </div>
+              <button type="button" id="ky-open" class="text-btn">真题搭配与前缀 →</button>
               <div class="menu-line">
                 <span>排列</span>
                 <div class="segmented">
@@ -125,14 +135,14 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4l.6 2.5 2.8 1.6 2.4-.7 2 3.4-1.9 1.9v3l1.9 1.9-2 3.4-2.4-.7-2.8 1.6L14 22h-4l-.6-2.1-2.8-1.6-2.4.7-2-3.4 1.9-1.9v-3L2.2 8.8l2-3.4 2.4.7 2.8-1.6Z"/><circle cx="12" cy="12" r="3.5"/></svg>
           </button>
           <section class="menu hidden" id="settings-menu" aria-label="设置">
-            <strong>学习偏好</strong>
-            <label class="switch-pill">启动时继续上次学习<input type="checkbox" id="toggle-resume" checked/><span class="switch-slider"></span></label>
+            <strong>设置</strong>
+            <label class="switch-pill">启动时恢复上次页面和进度<input type="checkbox" id="toggle-resume" checked/><span class="switch-slider"></span></label>
             <label class="switch-pill">显示中文<input type="checkbox" id="toggle-chinese" checked/><span class="switch-slider"></span></label>
             <label class="switch-pill">自动发音<input type="checkbox" id="toggle-auto-speak"/><span class="switch-slider"></span></label>
             <label class="switch-pill">底部快捷键提示<input type="checkbox" id="toggle-hints" checked/><span class="switch-slider"></span></label>
             <label class="switch-pill">桌面悬浮窗<input type="checkbox" id="toggle-floating" aria-describedby="floating-help"/><span class="switch-slider"></span></label>
             <label class="switch-pill">开机自启<input type="checkbox" id="toggle-autostart"/><span class="switch-slider"></span></label>
-            <p id="floating-help" hidden>单击 W 打开或收起主窗口，拖动可移动。点 × 收起，右键 W 可退出。开启自启后，登录时只显示悬浮窗。</p>
+            <p id="floating-help" hidden>单击悬浮窗打开或收起主窗口，拖动可调整位置。点 × 收起，右键单击悬浮窗退出。开启自启后，登录时只显示悬浮窗。</p>
             <button id="gloss-open" aria-haspopup="dialog">中文释义管理<span aria-hidden="true">›</span></button>
             <button id="shortcut-open" aria-haspopup="dialog" aria-controls="shortcut-dialog">自定义快捷键<span aria-hidden="true">›</span></button>
           </section>
@@ -143,8 +153,82 @@
 
     <!-- 主内容区 -->
     <main class="main-content">
+      <section id="view-reader" class="hidden" aria-label="英语阅读">
+  <div class="shelf-row">
+    <nav id="r-shelves" aria-label="阅读分类"></nav>
+    <div class="reader-controls">
+      <button id="r-import" class="r-btn" aria-haspopup="dialog">＋ 导入文章</button>
+      <button id="r-browse" class="r-btn" aria-haspopup="dialog" title="搜索文章，按分类或已读状态筛选">文章目录</button>
+      <div class="shelf-pager"><button id="r-prev" title="上一篇" aria-label="上一篇">‹</button><span id="r-index"></span><button id="r-next" title="下一篇" aria-label="下一篇">›</button></div>
+      <button id="r-options" aria-haspopup="dialog" aria-controls="r-settings" title="字号和单词标注">阅读设置</button>
+      <button id="r-more" aria-haspopup="dialog" aria-controls="r-actions-menu" aria-label="更多文章操作" title="更多文章操作">•••</button>
+    </div>
+  </div>
+  <dialog id="r-settings" class="r-flyout" aria-labelledby="r-settings-title">
+    <div class="r-row"><strong id="r-settings-title">阅读设置</strong><button class="r-dismiss" aria-label="关闭阅读设置">×</button></div>
+    <div class="r-row">正文字号
+      <div class="read-flex"><button id="r-smaller" class="r-btn" aria-label="缩小字号">A−</button><output id="r-size"></output><button id="r-bigger" class="r-btn" aria-label="放大字号">A＋</button></div>
+    </div>
+    <label class="r-row">标注词库 <select id="r-focus" aria-label="标注词库">
+              <option value="KaoYan">考研</option><option value="CET4">四级</option><option value="CET6">六级</option>
+              <option value="IELTS">雅思</option><option value="TOEFL">托福</option><option value="GRE">GRE</option>
+              <option value="Exams">考研＋四六级</option><option value="Current">跟随背词页</option>
+              <option value="ALL">全部词库</option>
+            </select></label>
+    <label class="r-row">标注范围 <select id="r-mode" aria-label="单词标注方式">
+              <option value="study">待背与收藏</option><option value="all">含已熟与暂不背</option>
+              <option value="star">仅收藏</option><option value="off">关闭标注</option>
+            </select></label>
+    <label class="r-row" title="切换文章时沿用当前标注词库和标注范围">跨篇沿用标注设置<input type="checkbox" id="r-pin"></label>
+    <div class="r-legend"><i></i>待背 <i></i>收藏 <i></i>已熟 <i></i>暂不背</div>
+  </dialog>
+  <dialog id="r-actions-menu" class="r-flyout" aria-label="文章操作">
+    <button id="r-complete" aria-pressed="false">完成阅读</button>
+    <button id="r-move">移动文章…</button>
+    <button id="r-manage">管理分类…</button>
+    <button id="r-delete" hidden>删除文章…</button>
+  </dialog>
+  <div class="read-grid">
+    <div class="read-paper">
+      <div class="read-progress"><span id="r-bar"></span></div>
+      <div id="r-scroll" tabindex="0" aria-label="文章正文">
+        <article class="read-article">
+          <div id="r-meta"></div>
+          <h1 id="r-title"></h1>
+          <div id="r-body"></div>
+          <div class="r-end"><span id="r-end-label">全文完</span><button id="r-end-complete" class="r-btn r-finish" aria-pressed="false">完成阅读</button><button class="r-link" id="r-to-next">下一篇 →</button><button id="r-top" class="r-link">回到开头 ↑</button></div>
+        </article>
+      </div>
+    </div>
+    <aside class="read-side">
+      <nav id="r-tabs" aria-label="阅读工具" role="tablist">
+        <button data-panel="word">查词</button>
+        <button data-panel="list">本篇词表</button>
+      </nav>
+      <div class="r-pane" id="r-word">
+        <div id="r-detail"></div>
+        <div class="r-sidenote">
+          <h4>阅读时可以这样做</h4>
+          <p>点单词查释义，用方向键移动选词。拖选原文后可按 Ctrl+C 复制。</p>
+
+        </div>
+      </div>
+      <div class="r-pane" id="r-list" hidden>
+        <div id="r-count"></div>
+        <div id="r-words"></div>
+      </div>
+    </aside>
+  </div>
+  <dialog id="r-dialog" class="r-modal">
+    <div class="r-row"><h2 id="r-dtitle">导入文章</h2><button class="r-link" id="r-x" aria-label="关闭">×</button></div>
+    <div id="r-form"></div>
+    <p class="r-hint" id="r-msg" role="alert"></p>
+    <div class="read-flex r-bottom"><button id="r-cancel" class="r-btn">取消</button><button id="r-ok" class="r-btn r-blue">确定</button></div>
+  </dialog>
+</section>
+
       <!-- 1. 背单词 · 卡片模式 -->
-      <section id="view-study-card" class="study-card-wrap">
+      <section id="view-study-card" class="study-card-wrap hidden">
         <div class="study-overview">
           <span id="study-summary"></span>
           <span class="progress-summary" id="progress-summary"></span>
@@ -176,14 +260,22 @@
             <div class="phonetics" id="card-phonetics"></div>
           </div>
 
-          <div id="card-note"></div>
-          <div id="card-links" class="hidden">
-            <span class="card-links-label">关联</span>
-            <div id="card-pairs"></div>
-            <div class="card-link-actions">
-              <button id="link-edit">编辑 <kbd>Shift+L</kbd></button>
-              <button id="link-jump">跳转 <kbd>Ctrl+L</kbd></button>
-              <button id="link-current">查看关联图</button>
+          <div id="forms-card" hidden></div>
+          <div id="card-context">
+            <div id="card-note" class="hidden">
+              <button class="word-note filled" title="编辑笔记">
+                <span class="card-note-edit">编辑 <kbd data-key="note"></kbd></span>
+                <span class="card-note-text"></span>
+              </button>
+            </div>
+            <div id="card-links" class="hidden">
+              <span class="card-links-label">关联</span>
+              <div class="card-link-actions">
+                <button id="link-edit">编辑 <kbd>Shift+L</kbd></button>
+                <button id="link-jump">跳转 <kbd>Ctrl+L</kbd></button>
+                <button id="link-current">查看关联图</button>
+              </div>
+              <div id="card-pairs"></div>
             </div>
           </div>
           <!-- 中文释义与例句区域 -->
@@ -245,7 +337,7 @@
 
       <!-- 3. 管理视图（已收藏 / 已标熟 / 词库检索） -->
       <section id="view-manage" class="list-wrap hidden">
-        <div class="manage-summary" id="manage-summary">共 0 个单词</div>
+        <div class="manage-summary" id="manage-summary" role="status">共 0 个单词</div>
         <div class="word-list" id="manage-list-container"></div>
         <div class="list-footer">
           <button class="btn btn-secondary hidden" id="btn-load-more-manage">加载更多</button>
@@ -262,13 +354,15 @@
           <div class="segmented link-tabs">
             <button id="link-auto" class="seg-btn active" aria-pressed="true">自动分组</button>
             <button id="link-mine" class="seg-btn" aria-pressed="false">我的关联</button>
+            <button id="link-forms" class="seg-btn" aria-pressed="false">变形收藏 <span id="link-forms-count">0</span></button>
           </div>
           <div id="link-list" class="cluster-list"></div>
           <div id="link-keys" aria-label="我的关联快捷键">
             <span><kbd>↑ ↓</kbd>切换组</span><span><kbd>← →</kbd>选词</span>
             <span><kbd data-key="lookup"></kbd>搜索</span><span><kbd data-key="linkJump"></kbd>跳转</span>
             <span><kbd data-key="speak"></kbd>发音</span><span><kbd data-key="note"></kbd>笔记</span>
-            <span><kbd data-key="link"></kbd>继续关联</span><span><kbd data-key="linkEdit"></kbd>编辑</span>
+            <span class="manual-only"><kbd data-key="link"></kbd>继续关联</span><span class="manual-only"><kbd data-key="linkEdit"></kbd>编辑</span>
+            <span class="forms-only"><kbd data-key="undo"></kbd>撤销</span><span class="forms-only"><kbd data-key="redo"></kbd>重做</span>
           </div>
           <div class="cluster-pane-head" id="cluster-summary">共 0 组关联词</div>
           <div class="cluster-list" id="cluster-list"></div>
@@ -320,7 +414,7 @@
     <div class="editor-heading">
       <label for="note-text">我的短笔记</label>
       <button type="button" class="tool editor-affix" aria-haspopup="dialog" aria-controls="affix-dialog"
-              aria-keyshortcuts="Control+K" title="打开词缀表，可先选中文字查询">词缀表 <kbd>Ctrl+K</kbd></button>
+              aria-keyshortcuts="Control+K" title="打开构词表，可先选中文字查询">构词表 <kbd>Ctrl+K</kbd></button>
     </div>
     <h2 id="note-word"></h2>
     <textarea id="note-text" rows="3" maxlength="120" placeholder="写下你的联想、辨析或记忆方法…"></textarea>
@@ -343,7 +437,7 @@
     <div class="editor-heading">
       <h2 id="link-title">添加关联</h2>
       <button type="button" class="tool editor-affix" aria-haspopup="dialog" aria-controls="affix-dialog"
-              aria-keyshortcuts="Control+K" title="打开词缀表，可先选中文字查询">词缀表 <kbd>Ctrl+K</kbd></button>
+              aria-keyshortcuts="Control+K" title="打开构词表，可先选中文字查询">构词表 <kbd>Ctrl+K</kbd></button>
     </div>
     <div class="link-pair"><strong id="link-from"></strong><span></span><strong id="link-to"></strong></div>
     <div id="link-picker">
@@ -362,33 +456,41 @@
   </dialog>
   <dialog id="affix-dialog" aria-labelledby="affix-title">
     <header>
-      <h2 id="affix-title">词缀表</h2>
+      <h2 id="affix-title">构词表</h2>
       <span id="affix-count" role="status"></span>
-      <button id="affix-close" aria-label="关闭词缀表" aria-keyshortcuts="Control+K Escape" title="关闭 (Ctrl+K 或 Esc)">×</button>
+      <button id="affix-close" aria-label="关闭构词表" aria-keyshortcuts="Control+K Escape" title="关闭 (Ctrl+K 或 Esc)">×</button>
     </header>
     <div class="affix-controls">
       <div class="search-box">
-        <input type="search" id="affix-query" aria-label="搜索词缀、变体、中文含义或例词" autofocus
-               placeholder="输入词缀、变体、中文含义或例词" maxlength="80" autocomplete="off" spellcheck="false" />
+        <input type="search" id="affix-query" aria-label="搜索词根、词缀、中文含义或例词" autofocus
+               placeholder="输入词根、词缀、中文含义或例词" maxlength="80" autocomplete="off" spellcheck="false" />
       </div>
-      <div class="segmented" id="affix-tabs" role="group" aria-label="词缀类型">
+      <div class="segmented" id="affix-tabs" role="group" aria-label="构词成分类型">
         <button class="seg-btn active" data-kind="all" aria-pressed="true">全部</button>
         <button class="seg-btn" data-kind="prefix" aria-pressed="false">前缀</button>
+        <button class="seg-btn" data-kind="root" aria-pressed="false">词根与组合形式</button>
         <button class="seg-btn" data-kind="suffix" aria-pressed="false">后缀</button>
       </div>
     </div>
     <div class="affix-examples">试试
-      <button>dis-</button><button>con-</button><button>-tion</button><button>否定</button><button>加强</button>
+      <button>demo</button><button>spect</button><button>dis-</button><button>-tion</button><button>否定</button>
+      <button id="affix-current" hidden></button>
     </div>
-    <div id="affix-scroll" tabindex="0" role="region" aria-label="词缀查询结果">
-      <table aria-label="前缀和后缀对照表">
-        <thead><tr><th scope="col">词缀与变体</th><th scope="col">含义与用法</th><th scope="col">例词</th></tr></thead>
+    <div id="affix-scroll" tabindex="0" role="region" aria-label="构词查询结果">
+      <table aria-label="构词成分对照表">
+        <thead><tr><th scope="col">构词成分与变体</th><th scope="col">含义与用法</th><th scope="col">例词</th></tr></thead>
         <tbody id="affix-rows"></tbody>
       </table>
-      <div id="affix-empty" hidden>没有找到匹配的词缀。<button class="text-btn">查看全部</button></div>
+      <div id="affix-empty" hidden>没有找到匹配的构词成分。<button class="text-btn">查看全部</button></div>
     </div>
-    <footer><span>含常用构词成分。相同拼写可能有不同来源，请结合例词判断。</span>
+    <footer><span>点例词可反查表内成分。同样的字母可能有不同来源。</span>
       <span><kbd>↑</kbd> <kbd>↓</kbd> 浏览　<kbd>Ctrl+K</kbd> 或 <kbd>Esc</kbd> 关闭</span></footer>
+  </dialog>
+  <dialog id="forms-dialog" aria-labelledby="forms-title">
+    <header><h2 id="forms-title">变形收藏</h2><span id="forms-total"></span><button type="button" id="forms-close" aria-label="关闭">×</button></header>
+    <input type="search" id="forms-find" aria-label="搜索变形收藏" placeholder="搜索原形、变形、原句或文章标题" />
+    <div id="forms-list"></div>
+    <footer><span>点原形看释义，点变形听发音，点文章标题回到原文。</span><span role="status" id="forms-message"></span><button id="forms-undo" hidden>撤销上次操作</button></footer>
   </dialog>
   <dialog id="shortcut-dialog" aria-labelledby="shortcut-title">
     <h2 id="shortcut-title">自定义快捷键</h2>
@@ -410,18 +512,71 @@
     <p id="gloss-count"></p>
     <p>六本词书共用内置校订释义，无需导入。释义按词性分组，<span class="extra-sense">灰色文字</span>表示补充释义。</p>
     <section class="gloss-help" aria-labelledby="gloss-help-title">
-      <h3 id="gloss-help-title">如何修正单词释义</h3>
-      <p>在背词卡片的释义区右上角点击<strong>「修正」</strong>，可修改中文释义和词性、增删义项或填写核心提示。点击<strong>「保存修正」</strong>后，同一个词在各本词书中都优先显示你的版本。</p>
-      <p>个人修正只保存在本机。想恢复默认释义，再次打开「修正」，点击<strong>「清除个人修正」</strong>并确认即可。</p>
+      <h3 id="gloss-help-title">如何用 AI 校订释义</h3>
+      <p><strong>导出模板</strong>　选词并导出，把 JSON 文件和同目录的「AI校订提示词.txt」交给 AI。每份最多 50 词。</p>
+      <p><strong>文件格式</strong>　使用 WordBook 的批量校订文件（JSON）。保留原文件名和全部单词，不修改的词填 <code>null</code>。</p>
+      <p><strong>导入步骤</strong>　点击「导入其他校订文件…」，选择一个或多个文件。预览释义变化后，点击「确认导入」。</p>
+      <p><strong>导入效果</strong>　各词书中的同一个词共用新释义，个人修正仍优先显示。学习进度不变，可撤销上次导入。</p>
+      <details>
+        <summary>查看 JSON 示例与格式要求</summary>
+        <p>以下示例只包含 apple，文件名为 <code>batch_0001_3a7bd3e2360a.json</code>。</p>
+        <pre>{
+  "apple": {
+    "core": "一种水果",
+    "main": [["n", "苹果"]],
+    "extra": []
+  }
+}</pre>
+        <p>每个词都要保留这三个字段。<code>core</code> 是核心提示（最多 50 字，可填 <code>""</code>），<code>main</code> 是主要释义（1–6 条），<code>extra</code> 是补充释义（0–12 条）。每条按「词性、中文释义」填写，释义最多 80 字。</p>
+        <p>请用 UTF-8 编码，单个文件不超过 512 KB。文件名末尾的 12 位校验码与单词清单对应，不能直接套用到其他单词。多选时各文件不能包含相同的词。</p>
+      </details>
     </section>
     <input id="gloss-files" type="file" multiple accept=".json" hidden>
-    <button id="gloss-pick" class="btn btn-secondary btn-sm">导入其他校订文件…</button>
+    <div class="gloss-file-actions">
+      <button id="gloss-export" class="btn btn-secondary btn-sm">导出模板…</button>
+      <button id="gloss-pick" class="btn btn-secondary btn-sm">导入其他校订文件…</button>
+    </div>
     <p id="gloss-info" role="status"></p>
     <div id="gloss-sample"></div>
     <div class="gloss-actions">
       <button id="gloss-undo" class="gloss-link">撤销上次导入</button>
       <button id="gloss-close" class="btn btn-secondary btn-sm">关闭</button>
       <button id="gloss-apply" class="btn btn-primary btn-sm" disabled>确认导入</button>
+    </div>
+  </dialog>
+  <dialog class="gloss-dialog" id="gloss-exporter" aria-labelledby="export-title">
+    <div class="editor-heading">
+      <h2 id="export-title">导出释义模板</h2>
+      <button class="gloss-link" id="export-current" hidden></button>
+    </div>
+    <p>勾选要校订的单词，或粘贴一份词表。切换词书和搜索时保留已选单词。</p>
+    <div class="export-tools">
+      <input id="export-query" type="search" placeholder="搜索单词或中文释义" aria-label="搜索单词或中文释义" autocomplete="off" autofocus>
+      <select id="export-book" aria-label="筛选词书"><option value="">全部词书</option></select>
+      <button class="gloss-link" id="export-paste" aria-expanded="false" aria-controls="export-bulk">粘贴词表</button>
+    </div>
+    <div id="export-bulk" hidden>
+      <textarea id="export-words" rows="3" placeholder="每行一个词，也可用逗号或空格分隔" aria-label="批量添加单词" spellcheck="false"></textarea>
+      <div class="export-tools"><span id="export-feedback" role="status"></span><button id="export-add" class="gloss-link">加入已选</button></div>
+    </div>
+    <div class="export-tools export-summary">
+      <label><input type="checkbox" id="export-all"> 全选结果 <span id="export-count"></span></label>
+      <button id="export-filter" class="gloss-link" aria-pressed="false">只看已选</button>
+      <button id="export-clear" class="gloss-link">清空已选</button>
+    </div>
+    <div id="export-list" role="group" aria-label="可导出的词条"></div>
+    <div class="export-options">
+      <label><input id="export-prefill" type="checkbox" checked> 预填当前释义</label>
+      <span id="export-batch"></span>
+    </div>
+    <p id="export-hint"></p>
+    <div id="export-result" hidden><div id="export-status" role="status"></div>
+      <button id="export-folder" class="gloss-link" hidden>打开导出文件夹</button>
+    </div>
+    <div class="gloss-actions">
+      <strong id="export-total" aria-live="polite"></strong>
+      <button class="btn btn-secondary" id="export-close">返回</button>
+      <button class="btn btn-primary" id="export-save" disabled>选择文件夹并导出</button>
     </div>
   </dialog>
   <dialog class="gloss-dialog" id="gloss-editor" aria-labelledby="gloss-edit-title">
@@ -442,8 +597,18 @@
   <script src="notes.js"></script>
   <script src="links.js"></script>
   <script src="dictionary.js"></script>
+  <script src="form-favorites.js"></script>
+  <script src="reader.js"></script>
+  <dialog id="ky-library" aria-labelledby="ky-title">
+    <div class="ky-head"><strong id="ky-title">考研 · 真题搭配与前缀</strong><button type="button" id="ky-close" class="text-btn">关闭</button></div>
+    <input type="search" id="ky-find" aria-label="查找搭配、前缀或释义" placeholder="查找搭配、前缀或中文释义">
+    <div id="ky-results"></div>
+  </dialog>
+  <script src="kaoyan-data.js"></script>
+  <script src="kaoyan.js"></script>
   <script src="app.js"></script>
   <script src="affix-data.js"></script>
+  <script src="roots.js"></script>
   <script src="affixes.js"></script>
 </body>
 </html>

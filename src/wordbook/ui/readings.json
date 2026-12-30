@@ -1,0 +1,104 @@
+[
+  {
+    "id": 1,
+    "title": "The Cost of a Shorter Queue",
+    "exam": "考研英语一",
+    "ps": [
+      "When a city library began to measure its performance by the length of the queue at the front desk, the results were impressive. Within a month, the average wait had fallen from twelve minutes to four. A notice in the entrance hall thanked visitors for their patience and invited them to celebrate the improvement.",
+      "One of the librarians had her doubts. For years she had helped visitors find books whose titles they could barely remember. These conversations took time. Under the new system, anyone with a question that might require more than a minute was directed to a computer at the far end of the building. There was no queue there, largely because many of the visitors simply went home.",
+      "What the library had succeeded in reducing, in other words, was the time spent waiting by people who were still prepared to wait. Whether it had become any easier for a resident to find a particular book was a question the figures could not answer.",
+      "This is a familiar difficulty in the management of public services. A measure is often chosen because it is reasonably easy to collect and because, under ordinary circumstances, it bears some relation to the outcome people care about. Once a reward is attached to the measure, however, the circumstances cease to be ordinary. Employees acquire a reason to change the figure even when they have little influence over the outcome.",
+      "It would be tempting to conclude that the library should abandon its clock. Yet a long wait is a genuine inconvenience, particularly to someone who has to catch a bus. The more useful response would be to find out what happens to visitors after they leave the line. On a few afternoons each month, a member of staff could ask people at the exit whether they had found what they came for.",
+      "Such interviews would be costly to conduct every day. Their occasional use, however, might reveal something that an accurate record of every transaction could easily conceal. The people best placed to explain why a service is failing may be precisely those who have disappeared from its records."
+    ],
+    "zh": [
+      "一家市图书馆开始用前台的排队长度来衡量服务表现，成效相当亮眼。不到一个月，平均等候时间就从十二分钟降到了四分钟。门厅里贴出告示，感谢读者耐心等候，还邀请大家一同庆祝这项进步。",
+      "一位图书管理员却心存疑虑。多年来，她一直帮读者寻找那些连书名都记不太清的书。这样的交谈需要时间。按新规定，只要问题可能需要一分钟以上才能解答，读者就会被指引到大楼另一端的电脑前。那里倒是没人排队，主要是因为很多读者干脆回了家。",
+      "换句话说，图书馆成功缩短的，是那些仍然愿意排队的人的等候时间。至于居民要找某本特定的书是否变得更容易了，这些数字回答不了。",
+      "这是公共服务管理中常见的难题。人们选用某项指标，往往是因为相关数据比较容易收集，而且在通常情况下，这项指标与大家真正关心的结果有一定联系。然而，一旦奖惩与指标挂钩，情况就变了。即使员工几乎左右不了最终结果，他们也有了改变数字的动机。",
+      "人们很容易据此断定，图书馆应该停止计时。然而，长时间等候确实给人带来不便，尤其是对赶公交车的人来说。更有用的办法是弄清读者离开队伍后发生了什么。每个月挑几个下午，工作人员就可以在出口询问读者有没有找到自己想找的东西。",
+      "每天都做这样的访谈，成本会很高。不过，偶尔访谈或许能揭示一个即使准确记录每笔业务也很容易掩盖的事实。最能解释一项服务为何失灵的人，可能恰恰是那些从记录中消失的人。"
+    ],
+    "kind": "sample",
+    "ref": "原创练习",
+    "origin": "original",
+    "suffix": "",
+    "words": 354
+  },
+  {
+    "id": 2,
+    "title": "Who Owns a Repair?",
+    "exam": "考研英语二",
+    "ps": [
+      "A student brought a lamp to a repair shop on a Saturday morning. The switch had broken, and a replacement would cost less than a cup of coffee. There was just one problem. The switch and the cable were sealed inside a plastic base that could be opened only by breaking it.",
+      "The shop owner could have made a new base, but the work would have cost twice as much as a new lamp. He had to advise the student to buy one. At the end of the day, he put the broken lamp in his window with a note describing the repair he had been unable to make.",
+      "The display attracted attention because it made a hidden decision visible. Months before the lamp reached the shop, a designer had chosen to join two pieces of plastic with glue. That choice had saved a few seconds on the production line. It had also determined what the student could do when a small part eventually failed.",
+      "Manufacturers point out that a product assembled with screws may be heavier or more expensive. In a device intended for use near water, a sealed case can serve a practical purpose. Consumers, meanwhile, rarely know whether they will need a repair, and few are willing to pay extra for a benefit they may never enjoy.",
+      "Some shops have begun to include an estimate of the cost of replacing common parts alongside the purchase price. The figures are necessarily rough. Their value lies in allowing customers to compare products on a question that would otherwise occur to them only after a purchase.",
+      "For the owner of the repair shop, the most interesting change was the kind of question people began to ask. Visitors who once wanted to know how long a lamp would last now wanted to know what would happen when it stopped working."
+    ],
+    "zh": [
+      "周六早晨，一名学生把一盏台灯带到了维修店。开关坏了，换一个的花费比一杯咖啡还少。只有一个麻烦。开关和电线都封在塑料底座里，只有把底座弄坏才能打开。",
+      "店主倒是能重新做个底座，但工钱是买一盏新台灯的两倍。他只好建议学生再买一盏。打烊时，他把坏台灯放在橱窗里，旁边附了一张纸条，写下这次没能完成的维修。",
+      "这件展品引人注目，因为它把一个隐而不见的决定摆到了大家眼前。台灯送到店里好几个月前，设计师选择用胶水把两片塑料粘在一起。这个选择为生产线节省了几秒钟，也决定了日后小零件坏掉时，这名学生还有哪些选择。",
+      "制造商指出，用螺丝组装的产品可能更重，价格也可能更高。对于要在水边使用的设备，密封外壳确有实际用途。与此同时，消费者很难提前知道自己将来是否需要维修，也很少有人愿意为可能永远享受不到的好处多花钱。",
+      "有些商店开始在售价旁标出更换常用零件的预计费用。这些数字难免粗略。它们的价值在于让顾客能就一个原本要到购买之后才会想到的问题，对不同产品作出比较。",
+      "维修店老板发现，最有意思的变化在于人们开始问什么。过去，来客想知道一盏台灯能用多久。现在，他们想知道灯坏了以后怎么办。"
+    ],
+    "kind": "sample",
+    "ref": "原创练习",
+    "origin": "original",
+    "suffix": "",
+    "words": 309
+  },
+  {
+    "id": 3,
+    "title": "A Table for One More",
+    "exam": "四级",
+    "ps": [
+      "On her first day at college, Anna walked into a crowded dining hall with a full plate and an empty afternoon. There were plenty of seats, but most of them were beside people who seemed to know each other. She carried her lunch outside and ate on a bench.",
+      "A month later, Anna told a classmate about that afternoon. To her surprise, he had spent his first week eating in his room for much the same reason. They decided to try a small experiment. Every Tuesday at noon, they would sit at a large table near the door and put a green card on it. The card said, “There is room for one more.”",
+      "Only one person joined them the first week. He was a final-year student who had recently changed his course. His old friends now had classes at lunchtime. By the end of the month, eight people were meeting regularly, and a second table had been added.",
+      "Some students stayed for an hour. Others sat down for ten minutes before going to class. Nobody had to introduce themselves to the whole group, and there was no list of members. Anna thought this freedom was one reason the idea worked. A student could join the table without having to promise to come back.",
+      "When the college offered to turn the lunch into an official club, the students asked for something simpler. They wanted a few more green cards, so that anyone who noticed a spare seat could offer it to someone else."
+    ],
+    "zh": [
+      "上大学第一天，安娜端着满满一盘饭走进拥挤的食堂，整个下午都没有安排。空位不少，但旁边坐着的人似乎都彼此认识。她把午饭端到了外面，坐在长椅上吃完了。",
+      "一个月后，安娜把那天下午的事讲给一位同学听。出乎她意料的是，出于差不多的原因，他第一周都在自己房间里吃饭。两人决定做个小实验。每周二中午，他们坐在门边的一张大桌旁，在桌上放一张绿卡，上面写着“这里还能再坐一位”。",
+      "第一周只有一个人加入。他是个刚换专业的毕业班学生，老朋友现在午饭时间都有课。到了月底，已有八个人常来聚餐，他们又添了一张桌子。",
+      "有的学生会坐上一个小时，有的只坐十分钟就去上课了。谁都不用向全桌人做自我介绍，也没有成员名单。安娜觉得，这种自由是这个点子奏效的原因之一。学生可以坐下来吃饭，无须承诺下次再来。",
+      "学校提议把午餐聚会办成正式社团时，同学们提出了一个更简单的请求。他们想再要几张绿卡，让每一个看到空座的人都能邀请别人坐下。"
+    ],
+    "kind": "sample",
+    "ref": "原创练习",
+    "origin": "original",
+    "suffix": "",
+    "words": 253
+  },
+  {
+    "id": 4,
+    "title": "The Quiet Work of an Empty Seat",
+    "exam": "六级",
+    "ps": [
+      "On a train that leaves the coast at six each morning, the last carriage often travels half empty. To a manager examining a monthly report, the carriage might look like an obvious place to cut costs. Yet the passengers who occupy the other carriages may have bought their tickets precisely because those empty seats exist.",
+      "Consider a nurse who usually finishes work at half past five. On most mornings she can catch an earlier train. Occasionally, however, a colleague is delayed and she has to stay until six. If the later service is regularly full, she must either arrange a lift at short notice or drive to work every day. A seat that she uses twice a month can influence the way she travels for the entire month.",
+      "Economists have a term for the benefit people receive from keeping a choice available. They call it option value. It helps explain why residents may support a local swimming pool they seldom visit or a small theatre whose current programme does not appeal to them. What matters is that their interests or circumstances could change.",
+      "Measuring that benefit is difficult. Asking passengers how often they use a service tells us little about the decisions they would make in its absence. Even a survey that poses the question directly has its limits. People are not always good at predicting how they will adapt to a change.",
+      "A temporary disruption can offer a clue. If repairs require the last carriage to be removed for several weeks, the operator can examine ticket sales on other services along the route. A decline in the number of regular passengers on earlier trains would suggest that the cost of removing the carriage extends beyond the fares collected in it.",
+      "The lesson for transport planners is a modest one. Before counting an empty seat as waste, it is worth asking whose plans depend on the possibility of sitting there."
+    ],
+    "zh": [
+      "每天清晨六点从海边出发的一趟列车，最后一节车厢经常有一半座位空着。在查看月报的经理看来，这节车厢似乎显然可以用来削减成本。然而，坐在其他车厢里的乘客，可能恰恰是因为有这些空座才买了车票。",
+      "想想一位通常五点半下班的护士。大多数早晨，她都能赶上更早的一趟车。但偶尔同事迟到，她就得留到六点。如果晚一趟的车常常满员，她要么得临时找人搭车，要么就得每天开车上班。一个每月只坐两次的座位，可能影响她整个月的出行方式。",
+      "经济学家把人们因保留某种选择而获得的好处称作“选择价值”。这个概念有助于解释居民为什么愿意支持自己很少去的本地游泳池，或是眼下节目不合自己口味的小剧院。关键在于，他们的兴趣或处境都有可能改变。",
+      "衡量这种好处并不容易。询问乘客搭乘某趟车的频率，很难让我们知道如果没有这趟车，他们会作何选择。即使调查直接提出这个问题，也有其局限。人们并不总能准确预测自己会怎样适应变化。",
+      "一次暂时的服务中断可能提供线索。如果检修要求摘掉最后一节车厢几周，运营方就可以查看这条线路上其他车次的售票情况。若更早车次的固定乘客人数下降，就说明摘掉这节车厢的代价超出了它本身带来的票款损失。",
+      "对交通规划者而言，启示很简单。在把一个空座位算作浪费之前，值得先问问，谁的计划有赖于届时能坐上这个座位。"
+    ],
+    "kind": "sample",
+    "ref": "原创练习",
+    "origin": "original",
+    "suffix": "",
+    "words": 320
+  }
+]

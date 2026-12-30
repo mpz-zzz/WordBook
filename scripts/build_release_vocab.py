@@ -1,6 +1,7 @@
 """Generate a clean six-book database for the Windows release, never from user data."""
 
 import argparse
+import json
 import shutil
 import sqlite3
 import tempfile
@@ -14,6 +15,27 @@ else:
 
 
 from wordbook.glossary import read_builtin_batches
+
+
+def add_exam_words(db):
+    """Extend a fresh six-book vocabulary using the same grading list as the UI."""
+    root = Path(__file__).resolve().parents[1]
+    phones = json.loads((root / "scripts/kaoyan-additions.json").read_bytes())
+    source = (root / "src/wordbook/ui/kaoyan-data.js").read_text("utf8")
+    grades = json.loads(source.split("=", 1)[1].strip().removesuffix(";"))["grades"]
+    for key, (word, us, uk) in phones.items():
+        db.execute("INSERT OR IGNORE INTO words(head_word,head_word_lower,us_phone,uk_phone) VALUES(?,?,?,?)",
+                   (word, key, us, uk))
+    ids = dict(db.execute("SELECT head_word_lower,id FROM words"))
+    if grades.keys() - ids.keys():
+        raise ValueError("考研分级表和六本词书不匹配")
+    book = set(row[0] for row in db.execute("SELECT word_id FROM word_books WHERE book_code='KaoYan'"))
+    rank = db.execute("SELECT max(word_rank) FROM word_books WHERE book_code='KaoYan'").fetchone()[0]
+    for key in sorted(grades, key=lambda k: (-grades[k][1], k)):
+        if ids[key] not in book:
+            rank += 1
+            db.execute("INSERT INTO word_books(word_id,book_code,word_rank) VALUES(?, 'KaoYan', ?)",
+                       (ids[key], rank))
 
 
 def build_release(raw_books: Path, dictionary: Path, destination: Path, *,
@@ -31,6 +53,12 @@ def build_release(raw_books: Path, dictionary: Path, destination: Path, *,
         summary = build_database(books, output, builtin_only=True)
         if not all(summary["book_counts"].values()):
             raise ValueError("词书为空，请检查输入文件")
+        if glossary_dir == ROOT_DIR / "glossary":
+            with closing(sqlite3.connect(output)) as db, db:
+                add_exam_words(db)
+                summary["book_counts"]["KaoYan"] = db.execute(
+                    "SELECT count(*) FROM word_books WHERE book_code='KaoYan'").fetchone()[0]
+                summary["unique_words"] = db.execute("SELECT count(*) FROM words").fetchone()[0]
         with closing(sqlite3.connect(output.as_uri() + "?mode=ro", uri=True)) as db:
             if db.execute("PRAGMA integrity_check").fetchone() != ("ok",) or db.execute(
                 "PRAGMA foreign_key_check"

@@ -7,9 +7,10 @@ function bindShortcuts(saved, dictionary) {
     expand: ["例句与短语", "E", "usage-toggle"],
     speak: ["发音", "V", "btn-speak"],
     favorite: ["收藏", "F", "btn-favorite"],
+    formStar: ["阅读 · 收藏变形", "Shift+F"],
     defer: ["暂不背", "P", "btn-defer"],
     master: ["标熟移出", "M", "btn-master"],
-    affix: ["词缀表", "Ctrl+K", "affix-open"],
+    affix: ["构词表", "Ctrl+K", "affix-open"],
     lookup: ["查词", "Ctrl+F", "lookup-input"],
     jump: ["查词跳转", "Ctrl+Enter"],
     note: ["笔记", "N", "note-new"],
@@ -38,6 +39,7 @@ function bindShortcuts(saved, dictionary) {
       const taken = ids.map(action => overrides[action] ?? defaults[action]);
       overrides[id] = alternatives.find(key => !taken.includes(key));
     }
+    migrate("formStar", [..."SGVFMPTURKJLOEDCIABXYQZWHN"].map(k => "Shift+" + k));
     migrate("expand", ["Shift+E", ..."DRTGHJKOUIBXC"]);
     migrate("jump", ["Ctrl+Shift+Enter", "Shift+Enter", "Enter", ..."JGBKLDIRUOPMN".split("").map(k => "Ctrl+" + k)]);
     migrate("linkJump", ["Ctrl+Shift+L", "Ctrl+J", ..."JGKRTUIOBDXCA"]);
@@ -53,6 +55,7 @@ function bindShortcuts(saved, dictionary) {
     const bar = document.querySelector(".shortcut-bar");
     bar.replaceChildren();
     for (const id of ids) {
+      if (id === "formStar") continue;
       const [name,,target] = actions[id];
       const key = label(active[id]);
       const help = key.replace("Option", "Alt");
@@ -78,9 +81,10 @@ function bindShortcuts(saved, dictionary) {
         bar.append(hint);
       }
     }
-    for (const hint of document.querySelectorAll("#link-keys [data-key]")) {
+    for (const hint of document.querySelectorAll("#link-keys [data-key], #card-note [data-key]")) {
       hint.textContent = label(active[hint.dataset.key]);
     }
+    reading.setShortcuts(active, label);
     syncTemporaryHints();
   }
   hints();
@@ -211,7 +215,16 @@ function bindShortcuts(saved, dictionary) {
     if (state.activeTab === "relations" && personalLinks.active()) {
       return personalLinks.handleShortcut(e, id, combo);
     }
-    if (!id || id === "jump" || !studyReady) return;
+    if (state.activeTab === "reader") return reading.handleShortcut(e, id, combo);
+    if (state.activeTab === "notes" && ["lookup","undo","redo"].includes(id)) {
+      e.preventDefault();
+      if (id === "lookup") {
+        byId("search-input").focus();
+        byId("search-input").select();
+      } else if (!e.repeat) queueChange(id);
+      return;
+    }
+    if (!id || id === "formStar" || id === "jump" || !studyReady) return;
     if (id === "lookup") {
       if (state.activeTab !== "study") return;
       e.preventDefault();

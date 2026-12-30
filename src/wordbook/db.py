@@ -13,7 +13,7 @@ from typing import Any
 from wordbook.schema import init_schema
 from wordbook.glossary import Glossary
 
-VALID_BOOKS = ("ALL", "CET4", "CET6", "KaoYan", "IELTS", "TOEFL", "GRE")
+VALID_BOOKS = ("ALL", "CET4", "CET6", "KaoYan", "IELTS", "TOEFL", "GRE", "Reading")
 VALID_SCOPES = ("study", "favorite", "mastered", "deferred", "all")
 VALID_CLUSTER_TYPES = ("root", "syno", "confusable")
 VALID_RELATION_FILTERS = ("ALL", "root", "syno", "confusable")
@@ -113,6 +113,15 @@ class VocabDB:
         conn.create_function("wb_gloss", 1, (search.search if search else {}).get)
         conn.execute("PRAGMA foreign_keys = ON")
         return conn
+
+    def glossary_catalog(self):
+        with self._connect() as conn:
+            rows = conn.execute("""
+                SELECT w.head_word_lower, GROUP_CONCAT(wb.book_code)
+                FROM words w LEFT JOIN word_books wb ON wb.word_id = w.id
+                GROUP BY w.id ORDER BY w.head_word_lower
+            """)
+            return [[word, books or ""] for word, books in rows]
 
     def get_stats(self, book_code: str = "ALL") -> dict[str, int]:
         """Return total, remaining, mastered, and favorite word counts."""

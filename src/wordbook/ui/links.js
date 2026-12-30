@@ -2,6 +2,7 @@
 // span several books and even include entries found only in the offline dictionary.
 const personalLinks = (() => {
   let groups = [], mine = false, focus = "";
+  let formsMode = false, selectedForm = "", previousFocus = "", otherFilter = "";
   const key = word => word.trim().replaceAll("’", "'").toLowerCase();
   const groupOf = k => groups.find(g => g.members.some(m => m.key === k));
   const connects = (edge, k) => edge.a === k || edge.b === k;
@@ -17,9 +18,11 @@ const personalLinks = (() => {
     el.onclick = action;
     return el;
   }
-  function refresh(data) {
+  async function refresh(data) {
     groups = data;
     byId("link-mine").textContent = "我的关联 (" + groups.length + ")";
+    try { await wordNotes.index(groups.flatMap(g => g.members.map(m => m.key))); }
+    catch { showToast("部分关联词的学习状态未能加载"); }
   }
   function related(group, k) {
     const members = new Map(group.members.map(m => [m.key, m]));
@@ -38,17 +41,22 @@ const personalLinks = (() => {
   }
 
   let targets = [];
-  function card(word) {
-    targets = [];
+  function card(word, get = byId, readerJump = null) {
+    const inReader = !!readerJump;
+    if (!inReader) targets = [];
     const k = key(word), group = groupOf(k);
-    byId("link-new").onclick = () => open(word);
-    const pairs = byId("card-pairs");
+    get("link-new").onclick = () => open(word);
+    const pairs = get("card-pairs");
     pairs.replaceChildren();
-    byId("card-links").classList.toggle("hidden", !group);
+    get("card-links").classList.toggle("hidden", !group);
     if (!group) return;
     // Notes describe individual edges, not every member of the connected group.
-    targets = related(group, k);
-    for (const {word: other, member, note} of targets) {
+    const choices = related(group, k);
+    if (inReader) {
+      get("link-edit").onclick = () => selectTarget("编辑", other => open(word, other), choices);
+      get("link-jump").onclick = () => selectTarget("跳转", readerJump, choices);
+    } else targets = choices;
+    for (const {word: other, member, note} of choices) {
       const row = button("card-pair", "", () => open(word, other));
       const brief = briefMeaning(member);
       row.append(make("strong", "", other));
@@ -57,12 +65,12 @@ const personalLinks = (() => {
       row.title = note ? "编辑关联说明：" + note : "添加关联说明";
       pairs.append(row);
     }
-    const graphButton = byId("link-current");
+    const graphButton = get("link-current");
     graphButton.title = "查看 " + group.members.length + " 个单词的关联图和说明";
     graphButton.onclick = () => {
+      setMode(true);
       focus = k;
       byId("link-filter").value = "";
-      setMode(true);
       switchTab("relations");
     };
   }
@@ -71,15 +79,26 @@ const personalLinks = (() => {
     byId("link-controls").classList.toggle("hidden", !visible);
     byId("relation-controls").classList.toggle("hidden", visible || state.activeTab !== "relations");
     for (const id of ["book-button", "filter-button"]) {
-      byId(id).parentElement.classList.toggle("hidden", visible);
+      byId(id).parentElement.classList.toggle("hidden", visible || state.activeTab === "notes");
     }
-    if (visible) byId("filter-chips").classList.add("hidden");
+    if (visible || state.activeTab === "notes") byId("filter-chips").classList.add("hidden");
   }
   function setMode(value) {
-    mine = value;
+    mine = !!value;
+    const filter = byId("link-filter");
+    if (formsMode !== (value === "forms")) {
+      [filter.value, otherFilter] = [otherFilter, filter.value];
+      [focus, previousFocus] = [previousFocus, focus];
+    }
+    formsMode = value === "forms";
+    filter.placeholder = formsMode ? "搜索原形、变形、原句或标题" : "搜索我的关联或说明";
+    filter.setAttribute("aria-label", filter.placeholder);
+    byId("link-keys").setAttribute("aria-label", formsMode ? "变形收藏快捷键" : "我的关联快捷键");
     byId("view-relations").classList.toggle("personal", mine);
-    for (const id of ["link-auto", "link-mine"]) {
-      const active = (id === "link-mine") === mine;
+    byId("view-relations").classList.toggle("form-links", formsMode);
+    const tab = formsMode ? "link-forms" : mine ? "link-mine" : "link-auto";
+    for (const id of ["link-auto", "link-mine", "link-forms"]) {
+      const active = id === tab;
       byId(id).classList.toggle("active", active);
       byId(id).setAttribute("aria-pressed", String(active));
     }
@@ -103,46 +122,197 @@ const personalLinks = (() => {
     }
   }
 
-  function wordCard(m) {
+  function wordCard(m, role = "") {
     const card = make("article", "link-word");
     card.dataset.key = m.key;
     const header = make("div", "link-word-head");
     const name = button("link-name", m.word, () => selectWord(m.key));
     const tools = make("div", "link-word-tools");
     tools.append(button("", "发音", () => speakWord(m.word)),
-      button("", "笔记", () => wordNotes.open(m.word)),
-      button("", "＋ 关联", () => open(m.word)));
+      button("", "笔记", () => wordNotes.open(m.word)));
+    if (!role) {
+      const word = wordNotes.lookup(m.key);
+      if (word?.id) tools.append(button(word.is_mastered ? "is-known" : "", word.is_mastered ? "取消标熟" : "标熟",
+        () => queueChange("mastered", word)));
+      tools.append(button("", "＋ 关联", () => open(m.word)));
+    }
+    else card.append(make("span", "form-role", role));
     header.append(name, tools);
-    card.append(header, glossUI.renderMember(m));
+    card.append(header, role ? make("div", "link-meaning", "正在查词…") : glossUI.renderMember(m));
     card.onfocusin = () => selectWord(m.key);
     card.onclick = () => selectWord(m.key);
     return card;
+  }
+
+  // Keep the reading pair's identity separate from user-created graph edges.
+  function syncForm(row) {
+    if (!formsMode) return;
+    if (formStars.has(row.raw, row.base)) selectedForm = formStars.key(row);
+    render();
+  }
+  function showForm(row) {
+    setMode("forms");
+    selectedForm = formStars.key(row);
+    focus = key(row.raw);
+    byId("link-filter").value = "";
+    if (state.activeTab === "relations") {
+      updateControls();
+      render();
+    } else switchTab("relations");
+  }
+
+  async function fillFormCards(group, cards, label) {
+    const entries = await Promise.all(group.members.map(async m => {
+      try { return await api().reader_lookup(m.key); }
+      catch { return null; }
+    }));
+    if (!cards[0].isConnected) return;
+    const types = (entries[0]?.forms || []).filter(([name, word]) =>
+      name !== "原形" && key(word) === group.members[1].key).map(([name]) => name);
+    if (types.length) label.textContent = [...new Set(types)].join(" / ");
+    cards.forEach((card, i) => {
+      const member = group.members[i], entry = entries[i];
+      const box = card.querySelector(".link-meaning");
+      box.replaceChildren();
+      if (entry?.phonetic) box.append(make("div", "form-phone", "/" + entry.phonetic + "/"));
+      const senses = glossUI.rows({head_word: member.key});
+      if (senses?.length) {
+        const gloss = make("div", "form-senses");
+        gloss.innerHTML = formatTransHtml(senses);
+        box.append(gloss);
+      } else {
+        const text = entry?.translation || entry?.definition;
+        box.append(make("div", "form-definition", text || (i ? "原形为 " + group.row.base : "暂无离线释义")));
+      }
+    });
+  }
+
+  function formDetail(group, pane) {
+    currentGroup = group;
+    const {row, members} = group;
+    displayed = members.map(m => m.key);
+    selectedForm = formStars.key(row);
+    if (!displayed.includes(focus)) focus = displayed[0];
+    const stack = make("div", "form-stack");
+    const board = make("div", "link-board");
+    const cards = [wordCard(members[0], "原形"), wordCard(members[1], "原文变形")];
+    const wire = make("div", "link-wire");
+    const label = make("span", "link-label", "词形变化");
+    label.title = "根据离线词典显示可能的变形类型";
+    wire.append(label);
+    board.append(cards[0], wire, cards[1]);
+
+    const sample = make("section", "form-sample");
+    const head = make("div", "form-source-head");
+    const title = make("div", "form-source-title");
+    title.append(make("strong", "", row.title || "阅读原文"),
+      make("span", "", row.p < 0 ? "标题" : "第 " + (row.p+1) + " 段"));
+    const back = button("form-return", "回到原文 ↗", () => reading.locateForm(row));
+    head.append(title, back);
+    const foot = make("div", "form-sample-foot");
+    const date = new Date(row.time);
+    const time = Number.isFinite(date.getTime()) ? date.toLocaleDateString("zh-CN") + " 收藏" : "";
+    const remove = button("form-unstar", "★ 已收藏", async () => {
+      remove.disabled = true;
+      await queueChange("formStar", row);
+      if (remove.isConnected) remove.disabled = false;
+    });
+    remove.title = "取消变形收藏，保留原词和自建关联";
+    remove.setAttribute("aria-label", "取消变形收藏 " + row.raw);
+    foot.append(make("span", "", time), remove);
+    sample.append(head, formStars.makeQuote(row), foot);
+    stack.append(board, sample);
+    pane.replaceChildren(stack);
+    pane.scrollTop = 0;
+    selectWord(focus);
+    fillFormCards(group, cards, label);
+  }
+
+  function renderForms(list, pane, q) {
+    matches = formStars.find(q).map(({row}) => ({
+      row, members: [row.base, row.raw].map(word => ({word, key:key(word)}))
+    }));
+    list.replaceChildren();
+    if (!matches.length) {
+      currentGroup = null;
+      const empty = make("div", "empty-state");
+      const error = formStars.unavailable();
+      empty.append(make("h2", "", error ? "变形收藏读取失败" : q ? "没有匹配的变形" : "还没有收藏变形"),
+        make("p", "", error ? "原有记录已保留。" : q ? "可以搜索原形、变形、原句或文章标题。" :
+          "在英语阅读中选中变形词，点击「收藏变形」，这里就会显示两张词卡和原句。"));
+      pane.replaceChildren(empty);
+      return;
+    }
+    const selected = matches.find(g => formStars.key(g.row) === selectedForm) || matches[0];
+    for (const group of matches) {
+      const row = group.row;
+      const item = button("cluster-item", "", () => {
+        const prev = list.querySelector(".active");
+        prev?.classList.remove("active");
+        prev?.removeAttribute("aria-current");
+        item.classList.add("active");
+        item.setAttribute("aria-current", "true");
+        focus = group.members[0].key;
+        formDetail(group, pane);
+        item.scrollIntoView({block:"nearest"});
+      });
+      const top = make("div", "cluster-item-top");
+      top.append(make("span", "cluster-item-title", row.base + "  →  " + row.raw));
+      item.append(top, make("div", "cluster-item-sub", row.title));
+      item.title = row.base + " → " + row.raw + "\n" + row.title;
+      if (group === selected) {
+        item.classList.add("active");
+        item.setAttribute("aria-current", "true");
+      }
+      list.append(item);
+    }
+    formDetail(selected, pane);
+    list.querySelector(".active").scrollIntoView({block:"nearest"});
   }
 
   function renderDetail(group) {
     const pane = byId("link-detail");
     currentGroup = group;
     const members = new Map(group.members.map(m => [m.key, m]));
-    // Share the central card when possible. For chains and cycles each row
-    // represents one stored edge so every note has unambiguous endpoints.
-    const hub = group.members.find(m => group.edges.every(edge => connects(edge, m.key)));
+    const hub = group.edges.length === group.members.length - 1 && group.edges.length &&
+      group.members.find(m => group.edges.every(edge => connects(edge, m.key)));
     const board = make("div", "link-board");
+    function label(edge, showPair = false) {
+      const a = members.get(edge.a).word, b = members.get(edge.b).word;
+      const pair = a + " — " + b;
+      const note = button("link-label", edge.note || "＋ 添加说明", () => open(a,b));
+      if (showPair) note.prepend(make("strong", "", pair));
+      note.title = "编辑关联 · " + pair + (edge.note ? "\n" + edge.note : "");
+      note.setAttribute("aria-label", note.title);
+      return note;
+    }
     if (hub) {
       const first = wordCard(hub);
       if (group.edges.length > 1) first.classList.add("shared");
       first.style.gridRow = "1 / span " + group.edges.length;
       board.append(first);
-    }
-    for (const edge of group.edges) {
-      const left = hub || members.get(edge.a);
-      const right = members.get(edge.a === left.key ? edge.b : edge.a);
-      if (!hub) board.append(wordCard(left));
-      const wire = make("div", "link-wire");
-      const note = button("link-label", edge.note || "＋ 添加说明", () => open(left.word, right.word));
-      note.title = "编辑关联 · " + left.word + " — " + right.word;
-      if (edge.note) note.title += "\n" + edge.note;
-      wire.append(note);
-      board.append(wire, wordCard(right));
+      for (const edge of group.edges) {
+        const wire = make("div","link-wire");
+        wire.append(label(edge));
+        board.append(wire, wordCard(members.get(edge.a === hub.key ? edge.b : edge.a)));
+      }
+    } else if (members.size === 3 && group.edges.length === 3) {
+      const [top,left,right] = group.members;
+      const between = (a,b) => label(group.edges.find(e => connects(e,a.key) && connects(e,b.key)));
+      board.classList.add("triangle");
+      const arms = make("div", "triangle-arms");
+      arms.innerHTML = '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M19.25 100 L40 0 M60 0 L80.75 100" vector-effect="non-scaling-stroke"/></svg>';
+      arms.append(between(top,left),between(top,right));
+      const base = make("div","link-wire");
+      base.append(between(left,right));
+      board.append(wordCard(top),arms,wordCard(left),base,wordCard(right));
+    } else {
+      // Show each card and each edge once in larger cycles and chains.
+      board.classList.add("link-network");
+      for (const m of group.members) board.append(wordCard(m));
+      const pairs = make("div","network-pairs");
+      for (const edge of group.edges) pairs.append(label(edge,true));
+      board.append(pairs);
     }
     displayed = [...new Set([...board.querySelectorAll(".link-word")].map(el => el.dataset.key))];
     pane.replaceChildren(board);
@@ -152,10 +322,20 @@ const personalLinks = (() => {
 
   function handleShortcut(e, id, combo) {
     const search = byId("link-filter");
+    if (!formsMode && (id === "undo" || id === "redo")) {
+      e.preventDefault();
+      if (!e.repeat && state.history[id].at(-1)?.kind === "mastered") queueChange(id);
+      return;
+    }
     if (id === "lookup") {
       e.preventDefault();
       search.focus();
       search.select();
+      return;
+    }
+    if (formsMode && (id === "undo" || id === "redo")) {
+      e.preventDefault();
+      if (!e.repeat && state.history[id].at(-1)?.kind === "formStar") queueChange(id);
       return;
     }
     if (!currentGroup) return;
@@ -181,6 +361,10 @@ const personalLinks = (() => {
     const word = currentGroup.members.find(m => m.key === focus).word;
     if (id === "speak") return speakWord(word);
     if (id === "note") return wordNotes.open(word);
+    if (formsMode) {
+      if (id === "linkJump") selectWord(displayed.find(k => k !== focus), true);
+      return;
+    }
     if (id === "link") return open(word);
     const choices = related(currentGroup, focus);
     if (id === "linkEdit") selectTarget("编辑", other => open(word, other), choices);
@@ -190,6 +374,7 @@ const personalLinks = (() => {
   function render() {
     const list = byId("link-list"), pane = byId("link-detail");
     const q = key(byId("link-filter").value);
+    if (formsMode) return renderForms(list, pane, q);
     matches = groups.filter(g => g.members.some(m => m.key.includes(q) || key(glossUI.meaning(m)).includes(q))
       || g.edges.some(e => key(e.note).includes(q)));
     list.replaceChildren();
@@ -317,7 +502,7 @@ const personalLinks = (() => {
     const dialog = byId("link-dialog");
     dialog.inert = true;
     try {
-      refresh(remove ? await api().remove_link(source, target)
+      await refresh(remove ? await api().remove_link(source, target)
         : await api().save_link(source, target, byId("link-note").value));
     } catch {
       byId("link-status").textContent = "保存失败，请检查词条和 data 目录的写入权限后重试。";
@@ -330,6 +515,8 @@ const personalLinks = (() => {
     if (state.activeTab === "study") {
       const current = currentCard();
       if (current) card(current.head_word);
+    } else if (state.activeTab === "reader") {
+      reading.syncLinks();
     } else {
       focus = groupOf(key(source)) ? key(source) : key(target);
       byId("link-filter").value = "";
@@ -402,7 +589,15 @@ const personalLinks = (() => {
       updateControls();
       render();
     };
-    byId("link-filter").oninput = render;
+    byId("link-forms").onclick = () => {
+      setMode("forms");
+      updateControls();
+      render();
+    };
+    byId("link-filter").oninput = () => {
+      if (formsMode) selectedForm = "";
+      render();
+    };
     const filter = byId("link-filter");
     filter.onkeydown = e => {
       if (e.isComposing || e.keyCode === 229) return;
@@ -477,10 +672,20 @@ const personalLinks = (() => {
       }
     };
     try {
-      refresh(await api().get_personal_groups());
+      await refresh(await api().get_personal_groups());
     } catch {
       showToast("读取自建关联失败，请检查 data/associations.db。");
     }
   }
-  return {init, card, setMode, controls, render, handleShortcut, active: () => mine};
+  function position() {
+    if (!mine) return {mode:"auto"};
+    return {mode:formsMode?"forms":"mine", focus, pair:formsMode?selectedForm:""};
+  }
+  function restore(view) {
+    if (view.mode !== "mine" && view.mode !== "forms") return;
+    setMode(view.mode === "forms" ? "forms" : true);
+    if (typeof view.focus === "string") focus = view.focus;
+    if (formsMode && typeof view.pair === "string") selectedForm = view.pair;
+  }
+  return {init, card, setMode, controls, render, position, restore, handleShortcut, showForm, syncForm, active: () => mine};
 })();
