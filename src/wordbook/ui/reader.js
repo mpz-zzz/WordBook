@@ -38,7 +38,7 @@ const reading = (() => {
     });
     return write;
   }
-  const builtinNames={all:"全部文章",sample:"原创练习",te:"经济学人",ky:"考研真题",cet:"四六级真题"};
+  const builtinNames={all:"全部文章",te:"经济学人",ky:"考研真题",cet:"四六级真题",sample:"原创练习"};
   let custom={},shelfNames={...builtinNames,user:"我的导入"};
   const hints={ky:"英语一、英语二及早期通用卷，含完形、阅读、翻译等题型"};
   const gradeKeys=["KaoYan","CET4","CET6","IELTS","TOEFL","GRE","Exams","Current","ALL"];
@@ -103,9 +103,6 @@ const reading = (() => {
     custom=data.shelves;
     shelfNames={...builtinNames,...custom,user:"我的导入"};
     entries=data.items.map(describe);
-    const issues=entries.filter(a=>a.te).sort((a,b)=>a.ref.localeCompare(b.ref));
-    let nextIssue=0;
-    entries=entries.map(a=>a.te?issues[nextIssue++]:a);
   }
   function describe(a){
     const te=a.kind==="te",group=a.kind||a.shelf||"user";

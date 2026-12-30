@@ -143,3 +143,40 @@ def test_shelves_persist_and_removal_preserves_articles(reader):
     assert reader.library(article)["article"]["shelf"] == "user"
     assert reader.library(sample["id"])["article"]["shelf"] == ""
     assert not reader.delete(sample["id"])
+
+
+def test_upgrade_adds_catalog_once_without_overwriting_imports(reader, monkeypatch):
+    from wordbook import catalog
+    first = reader.library()["article"]
+    key = reader.shelves("create", value="Reading Club")["key"]
+    reader.shelves("move", key, article=first["id"])
+    reader.save(dict(first, scroll=310))
+    user_id = reader.save(dict(title="Personal", exam="其他", ps=["Shared text."], shelf=key))
+    original = reader.library(user_id)["article"]
+    plus = dict(catalog.catalog())
+    # The publication ID can equal an existing local article ID.
+    plus[user_id] = dict(id=user_id, title="Paper", ref="Set 1", exam="六级", kind="cet",
+                         ps=["Shared text."], words=2, origin="topic", suffix="")
+    monkeypatch.setattr(catalog, "catalog", lambda: plus)
+    with sqlite3.connect(reader.path) as c:
+        assert c.execute("SELECT value FROM prefs WHERE key='library_v2'").fetchone()
+    for _ in range(2):
+        upgraded = Reader(reader.db).library()
+        assert upgraded["article"] == original
+        assert len(upgraded["items"]) == 6
+    new = next(a for a in upgraded["items"] if a.get("kind") == "cet")
+    assert new["id"] != user_id and new["sample"]
+    assert reader.library(new["id"])["article"]["focus"] == "CET6"
+    old = reader.library(first["id"])["article"]
+    assert old["scroll"] == 310 and old["shelf"] == key
+    assert reader.delete(user_id) and not reader.delete(new["id"])
+
+
+def test_catalog_rejects_conflicting_ids(tmp_path, monkeypatch):
+    from wordbook import catalog
+    monkeypatch.setattr(catalog, "ROOT", tmp_path)
+    (tmp_path / "ui").mkdir()
+    for file in (tmp_path / "ui/readings.json", tmp_path / "reading-pack.json"):
+        file.write_text('[{"id": 1}]', encoding="utf8")
+    with pytest.raises(ValueError, match="编号重复"):
+        catalog.catalog.__wrapped__()

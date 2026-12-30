@@ -1,8 +1,8 @@
 # WordBook
 
-**[下载 WordBook](https://github.com/mpz-zzz/WordBook/releases/download/v1.7.0/WordBook-v1.7.0-win-x64.zip)**　Windows 64 位（x64） · v1.7.0 · ZIP · 约 243 MB
+**[下载 WordBook](https://github.com/mpz-zzz/WordBook/releases/download/v1.7.1/WordBook-v1.7.1-win-x64.zip)**　Windows 64 位（x64） · v1.7.1 · ZIP · 约 244 MB
 
-WordBook 把背单词和英语阅读放在一起。读文章时点词查义，随手收藏词书里的生词、写笔记或标熟。回到背词卡片，仍能看到这些记录。
+Windows 版内置 **829 篇离线阅读材料和 16,267 个单词**。下载上方 ZIP，完整解压后即可阅读和背词。读文章时点词查义，随手收藏词书里的生词、写笔记或标熟。回到背词卡片，仍能看到这些记录。
 
 ## 开始使用
 
@@ -22,14 +22,24 @@ WordBook 是一款 Windows 离线背单词软件，内置四级、六级、考�
 
 ### 阅读英文文章
 
-点「英语阅读」就能试读 4 篇原创练习。点正文中的单词，右侧会显示释义、词形和它所在的句子。打开「本篇词表」查看与词书匹配的单词。
+点「英语阅读」，选一个分类，再用「文章目录」按标题、年份或已读状态找文章。首次打开自动载入正文，无需另外下载资源包。
 
-[![阅读原创练习，点击正文单词，在右侧查看词义](docs/images/reading.png)](docs/images/reading.png)
+| 分类 | 篇数 |
+| --- | ---: |
+| 经济学人 | 605 |
+| 考研真题 | 201 |
+| 四六级真题 | 19 |
+| 原创练习 | 4 |
+| **合计** | **829** |
+
+点正文中的单词，右侧会显示释义、词形和它所在的句子。打开「本篇词表」查看与词书匹配的单词。
+
+[![阅读页显示四个内置分类，点击正文单词可在右侧查看词义](docs/images/reading.png)](docs/images/reading.png)
 
 - **导入自己的文章。** 点「＋ 导入文章」，粘贴正文或选择 TXT、Markdown、DOCX、文字版 PDF。核对分段，选择分类，点「保存并阅读」。扫描件请先做文字识别。[查看导入格式和分类说明](英语阅读.md)
 - **复习文章里的词。** 在「阅读设置」里选择标注范围。用方向键选词，按 `V` 发音，用 `Shift + F` 收藏变形。点「完成阅读」后，可在目录筛选未读文章。
 - **请 AI 解释长难句。** 选中原文，点「询问 ChatGPT」。软件会复制选文和问题，尝试打开桌面应用或 ChatGPT 网页。按 `Ctrl + V` 粘贴，检查后自行发送。联网和账号由所用服务提供。
-- 下载包不含外刊或考试试卷全文。请自行导入有权使用的材料。
+- 篇数按阅读材料统计，包含标注为节选或简讯的内容。真题按篇目整理，部分标题为便于检索而拟写。
 
 ### 用卡片背词
 
@@ -176,6 +186,7 @@ WordBook 是一款 Windows 离线背单词软件，内置四级、六级、考�
 - **原样换电脑。** 如果开了「开机自启」，先在旧电脑关闭。退出后把整个 WordBook 文件夹复制到新电脑，打开其中的 `WordBook.exe`。确认记录还在后，按需重新开启自启。
 - **升级到新版。** 关闭旧版自启并退出，备份后把新版解压到新文件夹。旧版只有 9 个示例词的，直接用新版即可。
 - **要沿用原来的完整词库和进度。** 在新版首次打开前，将旧版备份里的 `vocab.db`、`associations.db`、`reading.db` 和 `personal-meanings.json` 复制到新版的 `data` 文件夹。没有的文件可以跳过。两份学习库不会自动合并，替换后会沿用旧词书的词数和分组。
+- **从 v1.7.0 升级。** 保留旧版的 `reading.db` 和 `vocab.db` 后，首次进入英语阅读会自动补齐 825 篇材料。原有的练习、已读状态、个人导入和分类会保留。
 - 保留新版的 `stardict.db` 和 `ecdict-search.db`。内置释义随程序提供，旧的 `meanings.json` 和 `meanings.previous.json` 无需复制。自行导入的额外批次可在「设置 → 中文释义管理」里重新导入。
 
 [查看各版本的下载文件和更新说明](https://github.com/mpz-zzz/WordBook/releases)
@@ -187,7 +198,7 @@ WordBook 是一款 Windows 离线背单词软件，内置四级、六级、考�
 
 #### 从源码试用
 
-以下命令仅供开发者用 9 个自编示例词测试。直接背词请下载页面顶部的 Windows 版，GitHub 的 Source code 压缩包不含预建词库。
+以下命令仅供开发者用 9 个自编示例词测试。直接背词请下载页面顶部的 Windows 版，GitHub 的 Source code 压缩包含 4 篇原创练习，不含预建词库和 825 篇第三方阅读材料。
 
 建议使用 Python 3.13 和带有 WebView2 运行时的 Windows 系统。项目要求 Python 3.11 或更高版本。在项目根目录打开 PowerShell，依次运行以下命令。
 
@@ -266,6 +277,8 @@ Copy-Item -LiteralPath .\README.txt -Destination .\dist\WordBook\README.txt
 
 词典打包脚本保留所有词条和 WordBook 用到的字段，生成中文反查和拼写建议索引，并复制词典许可证。
 
+构建时可用环境变量 `WORDBOOK_READING_PACK` 指定有权分发的文章 JSON 文件。文件结构参照 `src/wordbook/ui/readings.json`，各篇编号必须唯一，并在版本间保持稳定。
+
 发行词库脚本在六本词书的基础上补充新词及考研词书归属。PyInstaller 将 `glossary/batch_*.json` 合并为程序内置的只读资源。建库脚本检查校订批次是否覆盖六本词书，并检查词头和释义格式。修改校订结果后需重新打包程序。使用便携版时请保留整个 `dist\WordBook` 目录。下一次构建可能会替换打包目录，请把日常使用的程序放到其他可写目录中。
 
 发布前请从浏览器下载 ZIP，用 Windows 资源管理器解压到新目录。确认能看到单词卡片、切换到「关联学习」，并检查建库工具不会覆盖已有数据库。
@@ -285,3 +298,5 @@ Copy-Item -LiteralPath .\README.txt -Destination .\dist\WordBook\README.txt
 WordBook 的原创代码采用 [MIT 许可证](LICENSE)。分发软件副本或其中的实质性部分时，请保留版权声明和许可声明。
 
 发行版中的六本有道考试词书来自 [kajweb/dict](https://github.com/kajweb/dict)，内置英汉词典和部分考试词释义来自 [ECDICT](https://github.com/skywind3000/ECDICT)，其 MIT 许可见发行包中的 `_internal/licenses/LICENSE-ECDICT.txt`。文字版 PDF 的提取使用 [pypdf](https://github.com/py-pdf/pypdf)，许可见发行包中的 `_internal/licenses/LICENSE-pypdf.txt`。第三方依赖和外部词库各自适用原有许可。WordBook 的 MIT 许可证不涵盖从 [kajweb/dict](https://github.com/kajweb/dict) 导入的词条、释义、例句等内容。
+
+Windows 版中的《经济学人》（The Economist）和考试阅读材料仅随应用提供。相关作品的权利归原权利人，项目代码的 MIT 许可不适用于这些文章。

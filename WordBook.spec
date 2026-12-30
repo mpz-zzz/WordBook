@@ -1,5 +1,6 @@
 # -*- mode: python ; coding: utf-8 -*-
 import json
+import os
 from pathlib import Path
 import sys
 
@@ -11,13 +12,20 @@ entries = read_builtin_batches(Path(SPECPATH) / "glossary")
 builtin = Path(workpath) / "builtin-meanings.json"
 builtin.write_text(json.dumps(entries, ensure_ascii=False, separators=(",", ":")), "utf8")
 
+# Licensed edition: include the publication catalog inside the GUI executable only.
+resources = [('src/wordbook/ui', 'wordbook/ui'), (str(builtin), 'wordbook')]
+if os.environ.get("WORDBOOK_READING_PACK"):
+    pack = Path(workpath) / "reading-pack.json"
+    pack.write_bytes(Path(os.environ["WORDBOOK_READING_PACK"]).read_bytes())
+    resources.append((str(pack), "wordbook"))
+
 # Bundle the GUI and its managed assemblies together. Windows can mark a
 # downloaded ZIP's loose DLLs as Internet files, which .NET Framework rejects.
 app = Analysis(
     ['run_wordbook.py'],
     pathex=['src'],
     excludes=['playwright','pytest'],
-    datas=[('src/wordbook/ui', 'wordbook/ui'), (str(builtin), 'wordbook')],
+    datas=resources,
 )
 gui = EXE(
     PYZ(app.pure),

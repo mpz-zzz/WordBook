@@ -14,29 +14,47 @@ def fingerprint(ps):
 
 @lru_cache(maxsize=1)
 def catalog():
-    return {a["id"]:a for a in json.loads((ROOT/"ui/readings.json").read_bytes())}
+    rows = json.loads((ROOT / "ui/readings.json").read_bytes())
+    pack = ROOT / "reading-pack.json"
+    if pack.is_file():
+        rows.extend(json.loads(pack.read_bytes()))
+    articles = {a["id"]: a for a in rows}
+    if len(articles) != len(rows):
+        raise ValueError("内置文章编号重复")
+    return articles
 
 def ensure(c):
     c.execute("CREATE TABLE IF NOT EXISTS articles(id INTEGER PRIMARY KEY AUTOINCREMENT,title TEXT,exam TEXT,body TEXT,sample INTEGER NOT NULL DEFAULT 0)")
     c.execute("CREATE TABLE IF NOT EXISTS prefs(key TEXT PRIMARY KEY,value TEXT)")
     c.execute("CREATE TABLE IF NOT EXISTS shelves(id INTEGER PRIMARY KEY AUTOINCREMENT,name TEXT NOT NULL, normalized TEXT UNIQUE NOT NULL)")
     c.execute("CREATE TABLE IF NOT EXISTS article_info(article INTEGER PRIMARY KEY REFERENCES articles(id) ON DELETE CASCADE,builtin INTEGER UNIQUE,shelf TEXT NOT NULL DEFAULT 'user',retired INTEGER NOT NULL DEFAULT 0)")
-    if c.execute("SELECT 1 FROM prefs WHERE key='library_v2'").fetchone():
-        return
-    # Matching by content avoids assigning an old installation's numeric IDs to imports.
-    old={}
-    for i,raw in c.execute("SELECT id,body FROM articles ORDER BY id"):
-        key=fingerprint(json.loads(raw)['ps'])
-        old.setdefault(key,i)
-        c.execute("INSERT INTO article_info(article) VALUES(?)",(i,))
-    for n,a in catalog().items():
-        i=old.get(fingerprint(a['ps']))
+    # A v1.7.0 database already has library_v2, but only the four practice texts.
+    # Only match by content on the initial legacy conversion. Later user imports
+    # keep their own IDs, category, editable status, and reading position.
+    old = {}
+    legacy = not c.execute("SELECT 1 FROM prefs WHERE key='library_v2'").fetchone()
+    if legacy:
+        for i, raw in c.execute("SELECT id,body FROM articles ORDER BY id"):
+            old.setdefault(fingerprint(json.loads(raw)["ps"]), i)
+            c.execute("INSERT OR IGNORE INTO article_info(article) VALUES(?)", (i,))
+    installed = {row[0] for row in c.execute(
+        "SELECT builtin FROM article_info WHERE builtin IS NOT NULL")}
+    for n, a in catalog().items():
+        if n in installed:
+            continue
+        i = old.pop(fingerprint(a["ps"]), None) if old else None
         if i is None:
-            body=json.dumps({"ps":a["ps"],"zh":a.get("zh",[]),"focus":"Current"},ensure_ascii=False)
-            i=c.execute("INSERT INTO articles(title,exam,body,sample) VALUES(?,?,?,1)",(a["title"],a["exam"],body)).lastrowid
-            c.execute("INSERT INTO article_info(article) VALUES(?)",(i,))
-        c.execute("UPDATE article_info SET builtin=?,shelf='',retired=0 WHERE article=?",(n,i))
-    c.execute("INSERT OR REPLACE INTO prefs VALUES('library_v2','1')")
+            focus = {"ky": "KaoYan", "cet": "CET4" if a["exam"] == "四级" else "CET6"}
+            body = json.dumps({"ps": a["ps"], "zh": a.get("zh", []),
+                               "focus": focus.get(a["kind"], "Current")}, ensure_ascii=False)
+            i = c.execute("INSERT INTO articles(title,exam,body,sample) VALUES(?,?,?,1)",
+                          (a["title"], a["exam"], body)).lastrowid
+            c.execute("INSERT INTO article_info(article,builtin,shelf) VALUES(?,?,'')", (i,n))
+        else:
+            c.execute("UPDATE article_info SET builtin=?,shelf='',retired=0 WHERE article=?", (n,i))
+    if legacy:
+        c.execute("INSERT INTO prefs VALUES('library_v2','1')")
+
 
 def names(c):
     return {"c"+str(i):n for i,n in c.execute("SELECT id,name FROM shelves ORDER BY id")}
@@ -45,13 +63,15 @@ def listing(c):
     items=[]
     for i,t,e,n,s in c.execute("""SELECT a.id,a.title,a.exam,m.builtin,m.shelf
         FROM articles a JOIN article_info m ON m.article=a.id WHERE m.retired=0
-        ORDER BY m.builtin IS NOT NULL,a.id DESC"""):
+        ORDER BY m.builtin IS NOT NULL, m.builtin DESC, a.id DESC"""):
         meta=catalog().get(n)
         item=dict(id=i,title=t,exam=e,sample=bool(meta),shelf=s)
         if meta:
             item.update({k:meta[k] for k in ("kind","words","ref","title","origin","suffix")})
         items.append(item)
-    return items
+    # Use the same order for the first article, directory and next/previous controls.
+    issues = iter(sorted((a for a in items if a.get("kind") == "te"), key=lambda a: a["ref"]))
+    return [next(issues) if a.get("kind") == "te" else a for a in items]
 
 def validate_name(c,value,skip=""):
     name=" ".join(str(value or "").split())
