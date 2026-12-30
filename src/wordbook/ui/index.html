@@ -80,10 +80,10 @@
           <section class="menu hidden" id="filter-panel" aria-label="筛选与排序">
             <div class="menu-line"><strong id="filter-title">学习方式</strong><button class="text-btn" id="reset-filter">重置筛选</button></div>
             <div id="study-controls">
-              <div class="menu-line" id="ky-filter-line">
-                <label for="ky-filter">考研</label><select id="ky-filter"></select>
+              <div id="ky-filter-line" hidden>
+                <span id="ky-filter-label">考研等级（可多选）</span>
+                <div id="ky-filter" role="group" aria-labelledby="ky-filter-label"></div>
               </div>
-              <button type="button" id="ky-open" class="text-btn">真题搭配与前缀 →</button>
               <div class="menu-line">
                 <span>排列</span>
                 <div class="segmented">
@@ -117,15 +117,6 @@
             <div class="alpha-group">
               <span>首字母（可多选）</span>
               <div class="alpha-pills" id="alpha-pills" role="group" aria-label="首字母，可多选"></div>
-            </div>
-            <div id="relation-filter-group">
-              <span>关联筛选</span>
-              <div class="segmented" id="relation-filter-pills">
-                <button class="seg-btn active" data-rel-filter="ALL">全部</button>
-                <button class="seg-btn" data-rel-filter="confusable">形近词</button>
-                <button class="seg-btn" data-rel-filter="syno">近义词</button>
-                <button class="seg-btn" data-rel-filter="root">同根词</button>
-              </div>
             </div>
             <button class="btn btn-primary" id="done-filter">完成</button>
           </section>

@@ -2,66 +2,83 @@
 const kyExam = (() => {
   const {grades, examples, phrases, prefixes, special} = kyExamData;
   const prefKey = "ky32_study_view";
-  const modes = {all:"不限",priority:"按真题重要性",new:"真题补充词",cetAdded:"四六级补入词",core:"核心词 · S / A",
-    focus:"先背重点",later:"低优先级",S:"S 级",A:"A 级",B:"B 级",C:"C 级",D:"D 级"};
+  const levels = [..."SABCD"];
   const low = w => (w || "").toLowerCase();
   const get = (d,k) => Object.hasOwn(d,k) ? d[k] : null;
   const escape = s => escapeHtml(String(s));
   let prefs={};
-  const chosen = () => state.activeBook==="ALL" || state.activeBook.split(",").includes("KaoYan");
+  const chosen = () => state.activeBook.split(",").includes("KaoYan");
+  function visible(){
+    return state.activeTab === "reader" ? reading.usesKaoYan() : chosen();
+  }
   function mode(){
+    if(!chosen())return "all";
     const id=prefs[state.activeBook]?.filter;
-    return chosen() && Object.hasOwn(modes,id) ? id : "all";
+    if(id==="core")return "S,A";
+    if(typeof id!=="string")return "all";
+    const selected=id.split(",");
+    return levels.filter(g=>selected.includes(g)).join(",") || "all";
   }
   const active = () => mode()!=="all";
+  let pending=null;
   function init(settings){
     if(settings.resume_study!=="0")try{prefs=JSON.parse(settings[prefKey]||"{}")||{};}catch{}
-    const select=byId("ky-filter");
-    for (const [key,label] of Object.entries(modes)) select.add(new Option(label,key));
-    select.onchange=()=>change(select.value);
-    byId("ky-open").onclick=()=>openLibrary("");
+    const host=byId("ky-filter");
+    for(const grade of levels){
+      const b=document.createElement("button");
+      b.type="button";b.className="alpha-pill";b.textContent=grade;
+      b.dataset.grade=grade;b.setAttribute("aria-label",grade+" 级");
+      b.onclick=()=>change(grade);
+      host.append(b);
+    }
     byId("ky-close").onclick=()=>byId("ky-library").close();
     byId("ky-find").oninput=searchLibrary;
   }
-  function change(id,reset=false,order=state.orderMode){
-    closeMenus();
-    return navigate(async()=>{
-      resetHistory(); studyReady=false;state.peek=null;
-      prefs[state.activeBook]={...prefs[state.activeBook],filter:id};
-      await api().update_setting(prefKey,JSON.stringify(prefs));
-      await loadStudyWords({...studyContext(),order,...(reset?{letter:"ALL",relation:"ALL"}:{})});
-    });
-  }
-  function sync(chip){
-    byId("ky-filter-line").hidden=!chosen();
-    byId("ky-filter").value=mode();
-    const studying=state.activeTab==="study" && active();
-    if(studying) chip(modes[mode()],()=>change("all"));
-    if(studying && mode()==="priority"){
-      byId("reshuffle").disabled=true;
-      byId("study-summary").textContent=bookLabel(state.activeBook)+" · 真题重要性 · "+(state.studyMode==="card"?"卡片":"速览");
-      document.querySelectorAll("[data-order]").forEach(b=>{b.classList.remove("active");b.setAttribute("aria-pressed","false");});
+  function paint(){
+    const value=pending?.book===state.activeBook?pending.value:mode();
+    for(const b of byId("ky-filter").children){
+      const on=value.split(",").includes(b.dataset.grade);
+      b.classList.toggle("active",on);
+      b.setAttribute("aria-pressed",String(on));
     }
   }
-  function deck(words){
-    const id=mode();
-    if(id==="all")return words;
-    const grade=w=>get(grades,low(w.head_word));
-    const result=words.filter(w=>{
-      const g=grade(w);
-      if(id==="focus")return !g?.[4];
-      if(id==="priority")return true;
-      if(!g)return false;
-      if(id==="new")return g[5];
-      if(id==="cetAdded")return g[6]===1;
-      if(id==="core")return g[0]==="S" || g[0]==="A";
-      if(id==="later")return g[4];
-      return g[0]===id;
+  function change(grade,reset=false){
+    const book=state.activeBook;
+    const current=pending?.book===book?pending.value:mode();
+    const next=grade==="all"?"ALL":toggleSelection(current==="all"?"ALL":current,grade,levels);
+    const request={book,value:next==="ALL"?"all":next};
+    pending=request;
+    paint();
+    return navigate(async()=>{
+      if(pending!==request)return;
+      try{
+        if(state.activeBook!==book || state.activeTab!=="study")return;
+        const updated={...prefs,[book]:{filter:request.value}};
+        await api().update_setting(prefKey,JSON.stringify(updated));
+        prefs=updated;
+        resetHistory();
+        await loadStudyWords({...studyContext(),...(reset?{letter:"ALL"}:{})});
+      }finally{
+        if(pending===request)pending=null;
+        paint();
+      }
     });
-    if(id==="priority")result.sort((a,b)=>(grade(b)?.[1]??-1)-(grade(a)?.[1]??-1));
-    return result;
   }
-  const key=()=>[mode(),state.orderMode,state.activeLetter,state.activeRelationFilter].join("/");
+  async function clearGrades(){
+    if(!Object.keys(prefs).length)return;
+    await api().update_setting(prefKey,"{}");
+    prefs={};
+  }
+  function sync(){
+    byId("ky-filter-line").hidden=!chosen();
+    paint();
+  }
+  function deck(words){
+    if(!active())return words;
+    const selected=new Set(mode().split(","));
+    return words.filter(w=>w.books.includes("KaoYan") && selected.has(get(grades,low(w.head_word))?.[0]));
+  }
+  const key=()=>[mode(),state.orderMode,state.activeLetter,"ALL"].join("/");
   function save(args){
     const p=prefs[state.activeBook];
     p.keys={...p.keys,[key()]:args.slice(4)};
@@ -79,13 +96,14 @@ const kyExam = (() => {
     result.index=pos>=0?pos:Math.max(0,Math.min(result.words.length-1,last?.[2]||0));
   }
   function decorate(host,word){
+    if(!visible())return;
     const html=badge(word);if(!html)return;
     const old=Array.from(host.children).find(n=>n.textContent.trim()==="考研");
     if(old)old.outerHTML=html;else host.insertAdjacentHTML("beforeend",html);
   }
   function badge(word){
     const g=get(grades,low(word.head_word));if(!g)return "";
-    const text="考研 "+g[0]+(g[5]?" · 补充":"");
+    const text="考研 "+g[0];
     return '<span class="ky-tag" title="1998–2026 真题 · '+g[2]+' 次 / '+g[3]+' 年 · 分级仅供参考">'+text+'</span>';
   }
   const groups=new Map(),byForm=new Map(),formsByFirst=new Map();
@@ -111,6 +129,7 @@ const kyExam = (() => {
     }
   });
   function context(pane,token,tokens){
+    if(!visible())return;
     const index=tokens.indexOf(token);
     if(index<0)return;
     const matches=[];
@@ -131,7 +150,7 @@ const kyExam = (() => {
     }
     const el=document.createElement("button");el.type="button";el.className="ky-context r-meaning";
     el.innerHTML='<b>'+escape(term)+'</b> '+escape(meaning);
-    el.title="查看搭配与释义";el.onclick=()=>openLibrary(term);pane.append(el);
+    el.title="查看搭配与真题例句";el.onclick=()=>openLibrary(term);pane.append(el);
   }
   function example([src,en,zh]){
     return '<div class="ky-example"><div class="ky-src">'+escape(src)+(zh?'　'+escape(zh):'')+'</div><div class="ky-en">'+escape(en)+'</div></div>';
@@ -142,6 +161,7 @@ const kyExam = (() => {
     return '<details class="ky-pair"><summary>'+summary+'</summary>'+ev.map(example).join("")+'</details>';
   }
   function available(word){
+    if(!visible())return false;
     const k=low(word?.head_word);
     return !!(get(grades,k)||get(examples,k)||groups.has(k));
   }
@@ -150,10 +170,9 @@ const kyExam = (() => {
     if(!available(word))return;
     const panel=document.createElement("div");panel.className="extra-section ky-examples";
     panel.innerHTML='<div class="ky-src">考研真题'+(g?' · '+g[0]+' 级 · '+g[2]+' 次 / '+g[3]+' 年':'')+'</div>'+
-      (get(kyExamData.notes,k)?'<div class="ky-static">补充义　'+escape(kyExamData.notes[k])+'</div>':'')+
+      (get(kyExamData.notes,k)?'<div class="ky-static">真题释义　'+escape(kyExamData.notes[k])+'</div>':'')+
       ev.map(example).join("")+pairs.map(i=>itemHTML(items[i])).join("");
-    const btn=document.createElement("button");btn.type="button";btn.className="text-btn";btn.textContent="查真题搭配与前缀 →";
-    btn.onclick=()=>openLibrary("");panel.append(btn);host.querySelector("summary").after(panel);
+    host.querySelector("summary").after(panel);
   }
   function openLibrary(query){
     closeMenus();const dialog=byId("ky-library"),field=byId("ky-find");
@@ -171,5 +190,5 @@ const kyExam = (() => {
     if(!el.children.length)el.textContent="没有匹配的搭配或前缀";
     el.scrollTop=0;
   }
-  return {init,sync,mode,active,change,save,restore,deck,decorate,context,available,render};
+  return {init,sync,visible,mode,active,change,clearGrades,save,restore,deck,decorate,context,available,render};
 })();

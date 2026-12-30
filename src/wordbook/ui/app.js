@@ -32,14 +32,13 @@ function bookTags(word) {
   const codes = matches.length ? matches : Object.keys(BOOK_LABELS).filter(code => word.books?.includes(code));
   const attrs = matches.length ? 'class="book-tag"' :
     'class="book-tag outside-book" title="拓展词 · 不在当前所选词库内"';
-  return codes.map(code => '<span ' + attrs + '>' + BOOK_LABELS[code] + '</span>').join("");
+  return codes.filter(code => code !== "KaoYan" || !["study","reader"].includes(state.activeTab) || kyExam.visible()).map(code => '<span ' + attrs + '>' + BOOK_LABELS[code] + '</span>').join("");
 }
 
 const state = {
   activeTab: "study", // study | reader | relations | notes | favorite | mastered | deferred | all
   activeBook: "ALL", // ALL or comma-separated book codes
   activeLetter: "ALL", // ALL or comma-separated initials
-  activeRelationFilter: "ALL", // ALL | confusable | syno | root
   orderMode: "seq", // seq | random
   studyMode: "card", // card | list
   showChinese: true,
@@ -207,7 +206,7 @@ function saveStudy() {
   if (!studyReady || state.activeTab !== "study") return writeTail;
   if (state.studyMode === "list") listScroll = main.scrollTop;
   const args = [
-    state.activeBook, state.orderMode, state.activeLetter, state.activeRelationFilter,
+    state.activeBook, state.orderMode, state.activeLetter, "ALL",
     state.peek?.origin.mode ?? state.studyMode, state.studyWords[state.studyIndex]?.head_word ?? null,
     state.studyIndex, Math.round(listScroll), state.studyListLimit,
   ];
@@ -235,7 +234,6 @@ function rememberView() {
   }
   if (tab !== "reader" && tab !== "study") {
     view.letter = state.activeLetter;
-    view.filter = state.activeRelationFilter;
     if (tab !== "relations") {
       view.scroll = main.scrollTop;
       view.limit = state.manageListLimit;
@@ -286,13 +284,12 @@ function navigate(action) {
 
 async function loadStudyWords(options = {}) {
   studyReady = false;
-  const { order = null, letter = null, relation = null, shuffle = false, resume = true } = options;
-  const result = await api().open_study(state.activeBook, order, letter, relation, shuffle, resume);
+  const { order = null, letter = null, shuffle = false, resume = true } = options;
+  const result = await api().open_study(state.activeBook, order, letter, "ALL", shuffle, resume);
   state.orderMode = result.order;
   state.activeLetter = result.letter;
-  state.activeRelationFilter = result.relation;
-  state.studyMode = result.mode;
   kyExam.restore(result);
+  state.studyMode = result.mode;
   state.studyWords = result.words;
   state.studyIndex = result.index;
   state.cardChineseOverride = null;
@@ -306,7 +303,7 @@ async function loadStudyWords(options = {}) {
 }
 
 function studyContext() {
-  return { order: state.orderMode, letter: state.activeLetter, relation: state.activeRelationFilter };
+  return { order: state.orderMode, letter: state.activeLetter };
 }
 
 let manageRequest = 0;
@@ -321,7 +318,7 @@ async function loadManageWords(resetLimit = true) {
     state.activeBook,
     state.searchQuery,
     state.activeLetter,
-    state.activeRelationFilter
+    "ALL"
   );
   if (request !== manageRequest) return;
   state.manageWords = words;
@@ -378,7 +375,7 @@ function renderStudyCard() {
   if (!word) {
     cardEl.classList.add("hidden");
     emptyEl.classList.remove("hidden");
-    const filtered = kyExam.active() || state.activeLetter !== "ALL" || state.activeRelationFilter !== "ALL";
+    const filtered = kyExam.active() || state.activeLetter !== "ALL";
     const paused = !byId("btn-go-deferred").classList.contains("hidden");
     byId("study-empty-title").textContent = filtered ? "当前筛选下暂无待背单词"
       : paused ? "当前词库暂无待背单词" : "当前词库已全部标熟！";
@@ -711,6 +708,7 @@ function buildWordRowElement(word) {
     <div class="row-actions"></div>
   `;
 
+  if(state.activeTab==="study")kyExam.decorate(row.querySelector(".row-books"),word);
   const meaningEl = row.querySelector('[data-act="peek"]');
   meaningEl.addEventListener("click", e => {
     if (e.target.closest(".extra-meanings")) return;
@@ -783,8 +781,7 @@ function renderManageView() {
   const isUnfilteredAll =
     state.activeTab === "all" &&
     !state.searchQuery.trim() &&
-    state.activeLetter === "ALL" &&
-    state.activeRelationFilter === "ALL";
+    state.activeLetter === "ALL";
   summaryEl.textContent =
     isUnfilteredAll && total >= 300
       ? `显示前 ${total} 个单词（可按首字母筛选或输入关键词搜索）`
@@ -975,15 +972,7 @@ async function applyChange(change, operation, history) {
     // Only favorites are editable on a temporary card. Never splice it into the deck.
     restorePosition(change.preview);
   } else if (state.activeTab === "study") {
-    if (kind === "deferred" && state.activeRelationFilter !== "ALL") {
-      // Hiding one member can also leave its partner without a group.
-      const { order, letter, relation } = studyContext();
-      const { words } = await api().open_study(state.activeBook, order, letter, relation);
-      const previousWord = state.studyWords[state.studyIndex];
-      state.studyWords = kyExam.deck(words);
-      const position = state.studyWords.findIndex(item => item.id === (undo ? word.id : previousWord?.id));
-      if (position >= 0) state.studyIndex = position;
-    } else if (changesDeck) {
+    if (changesDeck) {
       if (undo) state.studyWords.splice(index, 0, word);
       else state.studyWords.splice(index, 1);
     }
@@ -1064,7 +1053,6 @@ function updateControls() {
   byId("lookup").classList.toggle("hidden", !study && !reader);
   byId("lookup-panel").querySelector(".lookup-footer span").textContent = reader ? "Esc 返回阅读" : "Esc 返回背词";
   byId("manage-controls").classList.toggle("hidden", !manage);
-  byId("relation-filter-group").classList.toggle("hidden", relations);
   byId("reshuffle").disabled = state.orderMode !== "random";
   byId("study-summary").textContent = [
     bookLabel(state.activeBook),
@@ -1073,7 +1061,7 @@ function updateControls() {
   ].join("  ·  ");
   for (const [attr, value] of Object.entries({
     tab: state.activeTab, order: state.orderMode,
-    mode: state.studyMode, "rel-filter": state.activeRelationFilter,
+    mode: state.studyMode,
     "rel-type": state.relationType, "min-count": String(state.relationMinCount),
   })) {
     document.querySelectorAll("[data-" + attr + "]").forEach(button => {
@@ -1099,13 +1087,9 @@ function updateControls() {
       chip("首字母 " + letters.join(" · "), () => switchLetter("ALL"));
     }
   }
-  if (!relations && state.activeRelationFilter !== "ALL") {
-    const label = { root: "同根词", syno: "近义词", confusable: "形近词" };
-    chip(label[state.activeRelationFilter], () => switchRelationFilter("ALL"));
-  }
-  kyExam.sync(chip);
+  kyExam.sync();
   chips.classList.toggle("hidden", !chips.childElementCount);
-  byId("filter-button").classList.toggle("filtered", !!chips.childElementCount);
+  byId("filter-button").classList.toggle("filtered", !!chips.childElementCount || (state.activeTab === "study" && kyExam.active()));
   personalLinks.controls();
 }
 
@@ -1130,7 +1114,6 @@ async function showView(view, startup = false) {
   const {tab} = view, relations = tab === "relations";
   state.activeTab = tab;
   state.activeLetter = typeof view.letter === "string" && /^[A-Z](,[A-Z]){0,25}$/.test(view.letter) ? view.letter : "ALL";
-  state.activeRelationFilter = ["root","syno","confusable"].includes(view.filter) ? view.filter : "ALL";
   main.scrollTop = 0;
   if (startup && relations) {
     if (view.links) personalLinks.restore(view.links);
@@ -1181,20 +1164,23 @@ function renderRange() {
 function toggleRange(attr, item) {
   const next = { ...(requestedRange || { book: state.activeBook, letter: state.activeLetter }) };
   next[attr] = toggleSelection(next[attr], item, attr === "book" ? Object.keys(BOOK_LABELS) : INITIALS);
+  // Keep an explicit exit even if two quick clicks merge into one range request.
+  if (attr === "book" && (item === "KaoYan" || item === "ALL")) next.clearGrades = true;
   requestedRange = next;
   renderRange();
   return navigate(async () => {
     if (requestedRange !== next) return;
     try {
       const bookChanged = state.activeBook !== next.book;
-      if (!bookChanged && state.activeLetter === next.letter) return;
+      if (!bookChanged && !next.clearGrades && state.activeLetter === next.letter) return;
+      if (next.clearGrades) await kyExam.clearGrades();
       resetHistory();
       studyReady = false;
       state.activeBook = next.book;
       state.activeLetter = next.letter;
       if (bookChanged) await refreshStats();
       if (state.activeTab === "study") {
-        const options = bookChanged ? { letter: next.letter, relation: state.activeRelationFilter } : studyContext();
+        const options = bookChanged ? { letter: next.letter } : studyContext();
         await loadStudyWords(options);
       } else {
         updateControls();
@@ -1212,15 +1198,13 @@ function filterWords(changes) {
   return navigate(async () => {
     const next = { ...studyContext(), ...changes };
     if (state.activeTab === "study") {
-      if (!next.shuffle && next.order === state.orderMode && next.letter === state.activeLetter &&
-          next.relation === state.activeRelationFilter) return;
+      if (!next.shuffle && next.order === state.orderMode && next.letter === state.activeLetter) return;
       resetHistory();
       await loadStudyWords(next);
       if (next.shuffle) showToast("当前词库已重新洗牌");
     } else {
       resetHistory();
       state.activeLetter = next.letter;
-      state.activeRelationFilter = next.relation;
       updateControls();
       if (state.activeTab === "relations") await loadClusters();
       else await loadManageWords();
@@ -1229,8 +1213,6 @@ function filterWords(changes) {
 }
 
 const switchLetter = letter => toggleRange("letter", letter);
-const switchRelationFilter = relation => filterWords({ relation });
-
 function bindMenus() {
   document.querySelectorAll(".menu-host > button").forEach(button => {
     button.onclick = () => {
@@ -1248,18 +1230,18 @@ function bindMenus() {
   });
   byId("done-filter").onclick = closeMenus;
   byId("reset-filter").onclick = () => {
-    if(state.activeTab==="study" && kyExam.active())return kyExam.change("all",true);
+    if(state.activeTab==="study" && kyExam.visible())return kyExam.change("all",true);
     if (state.activeTab === "relations") {
       state.relationType = "root";
       state.relationMinCount = 3;
       state.relationHideCompleted = false;
       byId("toggle-hide-completed").checked = false;
     }
-    filterWords({ letter: "ALL", relation: "ALL" });
+    filterWords({ letter: "ALL" });
   };
   byId("reshuffle").onclick = () => filterWords({ order: "random", shuffle: true });
   document.querySelectorAll("[data-order]").forEach(button => {
-    button.onclick = () => kyExam.mode()==="priority" ? kyExam.change("all",false,button.dataset.order) : filterWords({ order: button.dataset.order });
+    button.onclick = () => filterWords({ order: button.dataset.order });
   });
   document.querySelectorAll("[data-mode]").forEach(button => {
     button.onclick = () => navigate(async () => {
@@ -1371,10 +1353,6 @@ function bindEvents() {
       state.activeClusterId = null;
       await loadClusters();
     });
-  });
-
-  document.querySelectorAll("[data-rel-filter]").forEach((btn) => {
-    btn.addEventListener("click", () => switchRelationFilter(btn.dataset.relFilter));
   });
 
   document.getElementById("btn-load-more-clusters").addEventListener("click", () => {

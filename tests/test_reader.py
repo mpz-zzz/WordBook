@@ -180,3 +180,25 @@ def test_catalog_rejects_conflicting_ids(tmp_path, monkeypatch):
         file.write_text('[{"id": 1}]', encoding="utf8")
     with pytest.raises(ValueError, match="编号重复"):
         catalog.catalog.__wrapped__()
+
+def test_full_pack_on_fresh_install_and_upgrade(reader, tmp_path, monkeypatch):
+    from wordbook import catalog
+    samples = list(catalog.catalog().values())
+    previous = reader.library()["article"]
+    reader.save(dict(previous, scroll=270))
+    folder = tmp_path / "catalog"
+    (folder / "ui").mkdir(parents=True)
+    (folder / "ui/readings.json").write_text(json.dumps(samples), "utf8")
+    article = dict(id=51, title="Study", ref="2024", exam="四级", kind="cet",
+                   ps=["Practice reading."], words=2, origin="topic", suffix="")
+    (folder / "reading-pack.json").write_text(json.dumps([article]), "utf8")
+    monkeypatch.setattr(catalog, "ROOT", folder)
+    monkeypatch.setattr(catalog, "catalog", catalog.catalog.__wrapped__)
+    fresh = tmp_path / "fresh"
+    fresh.mkdir()
+    _seed_db(fresh / "vocab.db")
+    new = Reader(VocabDB(fresh / "vocab.db"))
+    for _ in range(2):
+        assert [a["kind"] for a in new.library()["items"]] == ["cet"]
+        assert len(reader.library()["items"]) == 5
+        assert reader.library(previous["id"])["article"]["scroll"] == 270

@@ -27,6 +27,17 @@ app = Analysis(
     excludes=['playwright','pytest'],
     datas=resources,
 )
+# Release builds can include the exam examples separately from the source demo.
+if os.environ.get("WORDBOOK_EXAM_DATA"):
+    exam = Path(os.environ["WORDBOOK_EXAM_DATA"]).resolve()
+    def grades(path):
+        return json.loads(path.read_text("utf8").split("=", 1)[1].strip().removesuffix(";"))["grades"]
+    if grades(exam) != grades(Path(SPECPATH) / "src/wordbook/ui/kaoyan-data.js"):
+        raise ValueError("考研例句与分级表不匹配")
+    target = os.path.normpath("wordbook/ui/kaoyan-data.js")
+    app.datas = [(name, str(exam) if os.path.normpath(name) == target else src, kind)
+                 for name, src, kind in app.datas]
+
 gui = EXE(
     PYZ(app.pure),
     app.scripts,

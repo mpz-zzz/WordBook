@@ -39,8 +39,11 @@ def ensure(c):
             c.execute("INSERT OR IGNORE INTO article_info(article) VALUES(?)", (i,))
     installed = {row[0] for row in c.execute(
         "SELECT builtin FROM article_info WHERE builtin IS NOT NULL")}
+    # Keep legacy practice texts in upgraded libraries without seeding them
+    # into a new library that already has the full reading pack.
+    has_pack = (ROOT / "reading-pack.json").is_file()
     for n, a in catalog().items():
-        if n in installed:
+        if n in installed or (has_pack and a["kind"] == "sample"):
             continue
         i = old.pop(fingerprint(a["ps"]), None) if old else None
         if i is None:

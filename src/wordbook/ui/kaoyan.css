@@ -1,6 +1,10 @@
 #ky-filter-line[hidden]{display:none}
-#ky-filter{background:white;color:#224776;border:1px solid #d6e1f2;border-radius:8px;padding:5px 8px;font:inherit;font-size:14px;width:212px}
-#ky-open{margin:3px 0 5px}
+#ky-filter-line{margin:2px 0 14px;color:var(--text-muted)}
+#ky-filter{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin-top:8px}
+#ky-filter button{font-size:14px;height:32px;background:#f7f9fc;border:1px solid var(--border);border-radius:8px}
+#ky-filter button:hover{border-color:#8ab4ff;color:var(--primary)}
+#ky-filter button.active{background:var(--primary);border-color:var(--primary);color:white}
+#ky-filter button:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
 .ky-tag{display:inline-flex;align-items:center;white-space:nowrap;font-size:12px;line-height:1.6;font-weight:600;color:#24685e;background:#ebf6f2;border-radius:5px;padding:1px 6px;vertical-align:middle}
 .ky-src{font-size:13px;line-height:1.65;color:#506e89;margin:5px 0}
 .ky-examples{margin:9px 0 14px;padding:10px 13px;background:#f3f7fd;border-radius:10px;font-size:14px;line-height:1.6}

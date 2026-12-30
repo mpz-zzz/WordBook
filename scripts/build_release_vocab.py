@@ -29,13 +29,12 @@ def add_exam_words(db):
     ids = dict(db.execute("SELECT head_word_lower,id FROM words"))
     if grades.keys() - ids.keys():
         raise ValueError("考研分级表和六本词书不匹配")
-    book = set(row[0] for row in db.execute("SELECT word_id FROM word_books WHERE book_code='KaoYan'"))
-    rank = db.execute("SELECT max(word_rank) FROM word_books WHERE book_code='KaoYan'").fetchone()[0]
-    for key in sorted(grades, key=lambda k: (-grades[k][1], k)):
-        if ids[key] not in book:
-            rank += 1
-            db.execute("INSERT INTO word_books(word_id,book_code,word_rank) VALUES(?, 'KaoYan', ?)",
-                       (ids[key], rank))
+    # The built-in grade table is stored in the order of the study deck.
+    db.executemany(
+        "INSERT INTO word_books(word_id,book_code,word_rank) VALUES(?, 'KaoYan', ?) "
+        "ON CONFLICT(word_id,book_code) DO UPDATE SET word_rank=excluded.word_rank",
+        ((ids[key], rank) for rank, key in enumerate(grades, 1)),
+    )
 
 
 def build_release(raw_books: Path, dictionary: Path, destination: Path, *,

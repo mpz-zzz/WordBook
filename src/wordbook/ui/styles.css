@@ -1055,11 +1055,9 @@ kbd {
 #filter-panel .seg-btn { flex:1; padding:6px 14px }
 #filter-panel .seg-btn.active { background:white; box-shadow:0 1px 4px #1425421c }
 #relation-options .menu-line { margin-top:10px }
-.alpha-group, #relation-filter-group { border-top:1px solid var(--border); padding:12px 0 2px; margin-top:10px; color:var(--text-muted) }
+.alpha-group { border-top:1px solid var(--border); padding:12px 0 2px; margin-top:10px; color:var(--text-muted) }
 .alpha-pills { display:grid; grid-template-columns:repeat(9,1fr); gap:4px; margin-top:8px }
 .alpha-pill { padding:0; height:27px }
-#relation-filter-pills { margin-top:8px }
-#filter-panel #relation-filter-pills button { padding:6px 8px }
 #done-filter { width:100%; margin-top:15px; padding:8px }
 #filter-chips { display:flex; flex-wrap:wrap; gap:7px; justify-content:center; padding:10px 12px 0 }
 #filter-chips button { font-size:12px; padding:3px 9px; border:1px solid #cadcff; background:#eef5ff; border-radius:16px; color:#245acb; cursor:pointer }

@@ -287,7 +287,7 @@ const reading = (() => {
 
     $("pin").checked=recall("pin")==="1";
     $("pin").onchange=()=>{remember("pin",$("pin").checked?"1":"0");saveHighlight();};
-    for(const id of ["focus","mode"]) $(id).onchange=()=>{doc[id]=$(id).value;saveHighlight();};
+    for(const id of ["focus","mode"]) $(id).onchange=()=>{doc[id]=$(id).value;saveHighlight();if(id==="focus" && selected)wordDetails(selected,currentKey);};
   }
 
   function position(){
@@ -361,6 +361,9 @@ const reading = (() => {
       $(b.dataset.panel).hidden=!active;
     }
     if(name==="list") list();
+  }
+  function usesKaoYan(){
+    return doc?.focus==="KaoYan" || (doc?.focus==="Current" && state.activeBook.split(",").includes("KaoYan"));
   }
   function covers(w) {
     if (!w) return false;
@@ -439,7 +442,7 @@ const reading = (() => {
       t.node.className="r-token "+classify(t);
       if(t.p===-1){
         const w=t.word;
-        const levels=Object.keys(BOOK_LABELS).filter(code=>w?.books.includes(code)).map(code=>BOOK_LABELS[code]);
+        const levels=Object.keys(BOOK_LABELS).filter(code=>w?.books.includes(code) && (code!=="KaoYan" || usesKaoYan())).map(code=>BOOK_LABELS[code]);
         t.node.title=[w?.head_word||t.key,...levels,w?.is_favorite?"已收藏":"",w?.is_mastered?"已熟":"",w?.is_deferred?"暂不背":""].filter(Boolean).join(" · ");
       }
       if(covers(t.word)) seen.add(t.key);
@@ -747,7 +750,7 @@ const reading = (() => {
   // The article match is intentionally small. Fetch full examples only on demand.
   function renderUsage(pane,w){
     const box=el("div","","r-use-body");
-    const toggle=action(button(kyExam.available(w)?"考研分级 · 例句与短语":"例句与短语",()=>{}, "r-link r-use-toggle"),"expand");
+    const toggle=action(button(kyExam.available(w)?"考研真题 · 例句与短语":"例句与短语",()=>{}, "r-link r-use-toggle"),"expand");
     pane.append(toggle,box);
     let origin=0;
     const setOpen=async(open,scroll)=>{
@@ -895,7 +898,7 @@ const reading = (() => {
     const tags=el("div","","read-flex r-actions");
     if(w){
       if(formatPhone(w)) pane.append(el("p",formatPhone(w),"r-phonetic"));
-      for(const code of Object.keys(BOOK_LABELS)) if(w.books.includes(code)) tags.append(el("span",BOOK_LABELS[code],"r-tag"));
+      for(const code of Object.keys(BOOK_LABELS)) if(w.books.includes(code) && (code!=="KaoYan" || usesKaoYan())) tags.append(el("span",BOOK_LABELS[code],"r-tag"));
       if(w.is_mastered) tags.append(el("span","已熟","r-tag is-known"));
       if(w.is_favorite) tags.append(el("span","已收藏","r-tag is-star"));
       if(w.is_deferred) tags.append(el("span","暂不背","r-tag"));
@@ -1288,5 +1291,5 @@ function bind(){
       else if(e.target.matches(".r-en, .r-paragraph")) picked=false;
     };
   }
-  return {initCompletion,enter,position,flush,refresh,syncForms,locateForm,setShortcuts,handleShortcut,syncWord,syncLinks,openCard,syncPreferences,jumpChange,restoreCard};
+  return {usesKaoYan,initCompletion,enter,position,flush,refresh,syncForms,locateForm,setShortcuts,handleShortcut,syncWord,syncLinks,openCard,syncPreferences,jumpChange,restoreCard};
 })();
