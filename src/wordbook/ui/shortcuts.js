@@ -1,5 +1,52 @@
 // One map drives both keyboard dispatch and visible hints. Persist only overrides.
 function bindShortcuts(saved, dictionary) {
+  const common = {
+    phraseBank:["打开或关闭短语库","Ctrl+J"],
+    phraseBooks:["选择短语库","Ctrl+B"],
+    phraseOrder:["切换排序","Ctrl+O"],
+    grade0:["全部等级","Ctrl+0"],
+    grade1:["S 级 / 核心","Ctrl+1"],
+    grade2:["A 级 / 常用","Ctrl+2"],
+    grade3:["B 级 / 拓展","Ctrl+3"],
+    grade4:["C 级","Ctrl+4"],
+    grade5:["D 级","Ctrl+5"],
+  };
+  const cards = {
+    phrasePage:["进入背短语","Ctrl+Shift+P"],
+    psDetail:["查看完整解析","D"],
+    psChinese:["始终显示中文","C"],
+    psAuto:["自动发音","A"],
+    psShuffle:["重新洗牌","R"],
+    psPending:["待背列表","1"],
+    psStarred:["收藏列表","2"],
+    psMastered:["已熟列表","3"],
+    psDeferred:["暂不背列表","4"],
+  };
+  const browser = {
+    pbFavorite:["收藏或取消收藏","Ctrl+D"],
+    pbExpand:["展开或收起全部解析","Ctrl+E"],
+    pbRelated:["定位相关表达","Ctrl+I"],
+    pbBack:["返回关联前的短语","Ctrl+Shift+Enter"],
+    pbReset:["重置筛选，保留搜索词","Ctrl+Shift+F"],
+  };
+  const phraseActions={...common,...cards,...browser};
+  const help=byId("phrase-keys"), bank=byId("pb-dialog");
+  const openHelp=()=>{
+    const lookup=bank.open;
+    byId("phrase-keys-title").textContent=lookup?"英语短语库 · 快捷键":"背短语 · 快捷键";
+    const entries=lookup?[["搜索短语","Ctrl+F"],["切换结果","↑ / ↓"],["滚动解析","PgUp / PgDn"],["关闭短语库","Esc"]]:
+      Object.entries(phraseStudy.hints).map(([id,title])=>[title,label(active[id]).replace("Option","Alt")]);
+    for(const [id,[title]] of Object.entries({...common,...(lookup?browser:cards)})){
+      entries.push([!lookup&&id.startsWith("grade")?title.split(" / ")[0]:title,label(active[id]).replace("Option","Alt")]);
+    }
+    if(!lookup)entries.push(["选库时移动","↑ / ↓"],["勾选或取消","空格 / Enter"],["收起选库","Esc"]);
+    byId("phrase-key-list").replaceChildren(...entries.map(([title,key])=>{
+      const row=document.createElement("div"),kbd=document.createElement("kbd");
+      kbd.textContent=key;row.append(title,kbd);return row;
+    }));
+    help.showModal();
+  };
+  byId("pb-help").onclick=openHelp;
   const actions = {
     prev: ["上一个", "Shift+Space", "btn-prev"],
     next: ["下一个", "Space", "btn-next"],
@@ -19,6 +66,7 @@ function bindShortcuts(saved, dictionary) {
     linkJump: ["关联词跳转", "Ctrl+L", "link-jump"],
     undo: ["撤销", "Ctrl+Z", "toast-undo"],
     redo: ["重做", "Ctrl+Y"],
+    ...phraseActions,
   };
   const ids = Object.keys(actions);
   const defaults = Object.fromEntries(ids.map(id => [id, actions[id][1]]));
@@ -30,6 +78,10 @@ function bindShortcuts(saved, dictionary) {
   // Search still needs printable characters and the standard editing commands.
   const usableJump = combo => /^(Ctrl\+|(?:Shift\+)?(?:Alt|Enter|Space|Arrow\w+)$)/.test(combo)
     && !/^Ctrl\+(?:[ACVXYZ]|Shift\+Z)$/.test(combo);
+  // The phrase finder keeps its search field focused while navigating.
+  const fits = (id,combo) => id==="jump"?usableJump(combo):
+    Object.hasOwn(common,id)||Object.hasOwn(browser,id)||id==="phrasePage" ?
+      combo.startsWith("Ctrl+")&&!/^Ctrl\+(Shift\+)?(A|C|V|X|Z|Y|ArrowLeft|ArrowRight)$/.test(combo)&&combo!=="Ctrl+F" : true;
   let active = {...defaults};
   try {
     const overrides = JSON.parse(saved || "{}");
@@ -45,8 +97,11 @@ function bindShortcuts(saved, dictionary) {
     migrate("linkJump", ["Ctrl+Shift+L", "Ctrl+J", ..."JGKRTUIOBDXCA"]);
     migrate("linkEdit", ["Ctrl+Shift+L", ..."LEJKRTUIOBDXCAG".split("").map(k => "Shift+" + k)]);
     migrate("affix", ["A", "Shift+A", ..."BGHJKQRTUWXY".split("").map(k => "Shift+" + k)]);
+    for(const id of Object.keys(phraseActions)){
+      migrate(id,[..."JBOGEDPKLIMNQRSTUW0123456789"].map(k=>"Ctrl+Shift+"+k));
+    }
     const keys = ids.map(id => overrides[id] ?? defaults[id]);
-    if (keys.every(valid) && usableJump(overrides.jump ?? defaults.jump) && new Set(keys).size === ids.length) {
+    if (keys.every((key,i)=>valid(key)&&fits(ids[i],key)) && new Set(keys).size === ids.length) {
       ids.forEach((id, i) => { active[id] = keys[i]; });
     }
   } catch { /* Ignore malformed preferences without interrupting startup. */ }
@@ -55,7 +110,7 @@ function bindShortcuts(saved, dictionary) {
     const bar = document.querySelector(".shortcut-bar");
     bar.replaceChildren();
     for (const id of ids) {
-      if (id === "formStar") continue;
+      if (id === "formStar" || Object.hasOwn(phraseActions,id)) continue;
       const [name,,target] = actions[id];
       const key = label(active[id]);
       const help = key.replace("Option", "Alt");
@@ -85,6 +140,9 @@ function bindShortcuts(saved, dictionary) {
       hint.textContent = label(active[hint.dataset.key]);
     }
     reading.setShortcuts(active, label);
+    phraseStudy.shortcuts(active, label, openHelp);
+    phraseBank.shortcuts(active,label);
+    document.querySelector('[data-tab="phrases"]').title="背短语 ("+label(active.phrasePage)+")";
     syncTemporaryHints();
   }
   hints();
@@ -111,6 +169,12 @@ function bindShortcuts(saved, dictionary) {
     refresh(message);
   }
   for (const id of ids) {
+    const section={phraseBank:"短语 · 选库与筛选",phrasePage:"背短语",pbFavorite:"英语短语库"}[id];
+    if(section){
+      const head=document.createElement("h3");
+      head.className="phrase-key-section";head.textContent=section;
+      byId("shortcut-grid").append(head);
+    }
     const row = document.createElement("div");
     const button = buttons[id] = document.createElement("button");
     button.dataset.shortcut = id;
@@ -133,10 +197,9 @@ function bindShortcuts(saved, dictionary) {
   };
   function assign(combo) {
     conflict = ids.find(id => draft[id] === combo && id !== recording);
-    if ((recording === "jump" && !usableJump(combo)) ||
-        (conflict === "jump" && !usableJump(draft[recording]))) {
+    if (!fits(recording,combo) || (conflict && !fits(conflict,draft[recording]))) {
       conflict = null;
-      refresh("查词时需保留文字输入和编辑按键，请为查词跳转换一个组合键。");
+      refresh("请使用不影响搜索输入和文字编辑的 Ctrl 组合键。");
       return;
     }
     if (conflict) {
@@ -201,12 +264,28 @@ function bindShortcuts(saved, dictionary) {
       }
       return;
     }
+    const id = ids.find(action => active[action] === combo);
+    if(bank.open&&!help.open){
+      if(Object.hasOwn(common,id)||Object.hasOwn(browser,id)){
+        e.preventDefault();
+        if(!e.repeat)phraseBank.handle(id);
+      }
+      return;
+    }
     if (inLookup(e)) {
       dictionary.handleKey(e, combo === active.jump);
       return;
     }
     if (blocked(e)) return;
-    const id = ids.find(action => active[action] === combo);
+    if(id==="phraseBank"||id==="phrasePage"){
+      e.preventDefault();
+      if(!e.repeat){
+        if(id==="phraseBank")phraseBank.open();
+        else switchTab("phrases");
+      }
+      return;
+    }
+    if(Object.hasOwn(phraseActions,id)&&state.activeTab!=="phrases")return;
     if (id === "affix") {
       e.preventDefault();
       if (!e.repeat) byId("affix-open").click();
@@ -215,6 +294,7 @@ function bindShortcuts(saved, dictionary) {
     if (state.activeTab === "relations" && personalLinks.active()) {
       return personalLinks.handleShortcut(e, id, combo);
     }
+    if (state.activeTab === "phrases") return phraseStudy.handle(e,id);
     if (state.activeTab === "reader") return reading.handleShortcut(e, id, combo);
     if (state.activeTab === "notes" && ["lookup","undo","redo"].includes(id)) {
       e.preventDefault();
@@ -257,6 +337,13 @@ function bindShortcuts(saved, dictionary) {
     const wasPending = tap;
     cancelTap();
     if (e.isComposing || e.keyCode === 229 || e.defaultPrevented) return;
+    if(e.key==="F1"&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&!e.metaKey&&
+        (help.open||bank.open||(state.activeTab==="phrases"&&!blocked(e)))){
+      e.preventDefault();
+      if(!e.repeat){if(help.open)help.close();else openHelp()}
+      return;
+    }
+    if(state.activeTab==="phrases"&&!document.querySelector("dialog[open]")&&phraseStudy.menuKey(e,active.phraseBooks))return;
     if (e.key === "Escape") {
       if (dialog.open && recording) { e.preventDefault(); stop(); }
       else closeMenus();
@@ -272,13 +359,13 @@ function bindShortcuts(saved, dictionary) {
     }
     if (e.key === "Tab" || e.key === "Control" || e.key === "Meta") return;
     if (e.altKey || e.metaKey || e.getModifierState("AltGraph")) return;
-    if (!dialog.open && !inLookup(e) && (e.key === " " || e.key === "Enter")) {
+    if (!dialog.open && !inLookup(e) && !(e.ctrlKey&&bank.open) && (e.key === " " || e.key === "Enter")) {
       // Space still turns cards after a click on the summary. Enter toggles it.
       const cardSpace = e.key === " " && e.target.id === "usage-toggle";
       if (!cardSpace && e.target.matches?.("input, summary")) return;
       if (e.key === "Enter" && e.target.closest?.("button")) return;
     }
-    const key = e.key === " " ? "Space" : e.key.length === 1 ? e.key.toUpperCase() : e.key;
+    const key = e.key === " " ? "Space" : e.shiftKey && /^Digit\d$/.test(e.code)?e.code.slice(-1):e.key.length === 1 ? e.key.toUpperCase() : e.key;
     dispatch(e, (e.ctrlKey ? "Ctrl+" : "") + (e.shiftKey ? "Shift+" : "") + key);
   });
   document.addEventListener("keyup", e => {

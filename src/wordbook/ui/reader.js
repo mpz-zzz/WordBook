@@ -50,7 +50,16 @@ const reading = (() => {
   const completionKey="reader_completed_ids_v1";
   let done=new Set(), readFilter="all", savingStatus=false, statusError=false;
   let previousArticle=null, nextArticle=null;
-  function initCompletion(settings){
+  const optionsKey="reader_preferences_v1";
+  let preferences=null;
+  const validMode=mode=>["study","all","star","off"].includes(mode);
+  const validSize=size=>Number.isInteger(size)&&size>=16&&size<=30;
+  function initSettings(settings){
+    try{
+      const saved=JSON.parse(settings[optionsKey]??"null");
+      if(validSize(saved?.size)&&gradeKeys.includes(saved.focus)&&validMode(saved.mode))
+        preferences={size:saved.size,focus:saved.focus,mode:saved.mode};
+    }catch{ /* Migrate the current article's settings on first use. */ }
     try{
       const ids=JSON.parse(settings[completionKey]??"[]");
       if(!Array.isArray(ids)||!ids.every(n=>Number.isSafeInteger(n)&&n>0)) throw Error();
@@ -233,16 +242,35 @@ const reading = (() => {
     $("find").onkeydown=e=>{if(e.isComposing)return;if(e.key==="Escape"){e.preventDefault();$("dialog").close();return;}if(e.key==="Enter"){e.preventDefault();($("hits").querySelector('[aria-current="true"]')||$("hits").querySelector("button"))?.click();}};
     present();$("find").focus();
   }
-  function restoreHighlight(){
-    if($("pin").checked){
-      const grade=recall("grade"),mode=recall("mode");
-      if(gradeKeys.includes(grade))doc.focus=grade;
-      if(["study","all","star","off"].includes(mode))doc.mode=mode;
+  function restoreOptions(){
+    if(preferences){
+      Object.assign(doc,preferences);
+      return;
     }
+    // Migrate once, honoring the previous cross-article override if present.
+    if(recall("pin")==="1"){
+      const focus=recall("grade"),mode=recall("mode");
+      if(gradeKeys.includes(focus))doc.focus=focus;
+      if(validMode(mode))doc.mode=mode;
+    }
+    if(!validSize(doc.size))doc.size=21;
+    if(!validMode(doc.mode))doc.mode="study";
+    saveOptions();
   }
-  function saveHighlight(){
-    if($("pin").checked){remember("grade",doc.focus);remember("mode",doc.mode);}
-    refreshSettings();paint();schedule();
+  function saveOptions(){
+    const snapshot=preferences={size:doc.size,focus:doc.focus,mode:doc.mode};
+    const json=JSON.stringify(snapshot);
+    // Queue immediately, so article changes and normal exit wait for the latest edit.
+    write=write.then(async()=>{
+      if(snapshot!==preferences)return;
+      const saved=await api().update_setting(optionsKey,json);
+      if(saved[optionsKey]!==json)throw Error();
+      $("options-note").textContent="设置自动保存，适用于所有文章。";
+    }).catch(()=>{
+      if(snapshot!==preferences)return;
+      $("options-note").textContent="保存失败，本次打开期间仍可使用。";
+      showToast("阅读设置未能保存，请检查 data 目录的写入权限。");
+    });
   }
   function refreshSettings(){
     $("size").value=doc.size;
@@ -285,9 +313,11 @@ const reading = (() => {
     bindMenus();
     $("complete").onclick=$("end-complete").onclick=toggleComplete;
 
-    $("pin").checked=recall("pin")==="1";
-    $("pin").onchange=()=>{remember("pin",$("pin").checked?"1":"0");saveHighlight();};
-    for(const id of ["focus","mode"]) $(id).onchange=()=>{doc[id]=$(id).value;saveHighlight();if(id==="focus" && selected)wordDetails(selected,currentKey);};
+    for(const id of ["focus","mode"]) $(id).onchange=()=>{
+      doc[id]=$(id).value;
+      saveOptions();refreshSettings();paint();
+      if(id==="focus" && selected)wordDetails(selected,currentKey);
+    };
   }
 
   function position(){
@@ -329,7 +359,7 @@ const reading = (() => {
     // Keep legacy fields on save, including translations that the reader no longer displays.
     doc={size:21,focus:examBook[a.exam],mode:"study",scroll:0,...a};
     if(!gradeKeys.includes(doc.focus)) doc.focus=examBook[a.exam]||"Current";
-    restoreHighlight();
+    restoreOptions();
     updateShelf();
     $("delete").hidden=!!doc.kind;
     $("move").textContent=doc.kind?"归入自建分类…":"移动文章…";
@@ -1271,7 +1301,7 @@ function bind(){
 
     for(const id of ["bigger","smaller"]) $(id).onclick=()=>{
       doc.size=Math.max(16,Math.min(30,doc.size+(id==="bigger"?1:-1)));
-      $("body").style.setProperty("--font",doc.size+"px"); refreshSettings(); progress(); schedule();
+      $("body").style.setProperty("--font",doc.size+"px"); saveOptions(); refreshSettings(); progress();
     };
     $("top").onclick=()=>{$("scroll").scrollTop=0;};
     $("tabs").onclick=e=>{
@@ -1291,5 +1321,5 @@ function bind(){
       else if(e.target.matches(".r-en, .r-paragraph")) picked=false;
     };
   }
-  return {usesKaoYan,initCompletion,enter,position,flush,refresh,syncForms,locateForm,setShortcuts,handleShortcut,syncWord,syncLinks,openCard,syncPreferences,jumpChange,restoreCard};
+  return {usesKaoYan,initSettings,enter,position,flush,refresh,syncForms,locateForm,setShortcuts,handleShortcut,syncWord,syncLinks,openCard,syncPreferences,jumpChange,restoreCard};
 })();

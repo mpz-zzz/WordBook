@@ -1,8 +1,8 @@
 # WordBook
 
-**[下载 WordBook](https://github.com/mpz-zzz/WordBook/releases/download/v1.8.0/WordBook-v1.8.0-win-x64.zip)**　Windows 64 位（x64） · v1.8.0 · ZIP · 约 245 MB
+**[下载 WordBook](https://github.com/mpz-zzz/WordBook/releases/download/v1.9.0/WordBook-v1.9.0-win-x64.zip)**　Windows 64 位（x64） · v1.9.0 · ZIP · 约 246 MB
 
-Windows 版内置 **825 篇离线阅读材料和 16,267 个单词**。下载上方 ZIP，完整解压后即可阅读和背词。读文章时点词查义，随手收藏词书里的生词、写笔记或标熟。回到背词卡片，仍能看到这些记录。
+Windows 版内置 **1,391 条可背短语、26,758 条短语词典条目、16,267 个单词和 825 篇阅读材料**。下载完整 ZIP，解压后即可离线使用。阅读时选中英文按 **Ctrl + J** 查短语，按 **Ctrl + Shift + P** 进入背短语。
 
 ## 开始使用
 
@@ -20,6 +20,29 @@ WordBook 是一款 Windows 离线背单词软件，内置四级、六级、考�
 
 遇到容易混淆的词，可以把它们并排放在一起，比较释义，再把自己的记法写在两个词之间。
 
+### 背短语和查短语
+
+点「背短语」，在右上角选择要复习的短语库。勾选四级和六级后，重复的短语只出现一次，合计 692 条。再加考研，共 919 条。同一条短语在不同库中共享收藏、标熟和暂不背状态。
+
+- **考研**有 662 条，支持多选 S、A、B、C、D 级。按 Ctrl + 1 和 Ctrl + 2 可同时复习 S、A 级的 126 条。
+- **通用英语**有 729 条。还可以按四级、六级、雅思、托福、GRE 词表或日常口语、学术英语、短语动词、习语选库。各库有重叠，词表收录不代表真题频次。
+- **阅读时查短语**。选中短语后按 Ctrl + J，或直接打开「短语库」输入英文、中文或例句。选择考研后，等级中的「全部」只含考研短语。其他学习库可按核心、常用、拓展过滤。查短语不会改变背诵范围。标为「词典」的条目仅供查询。
+
+[![短语查询中按义项查看 put up 的结构、双语例句和分离式高亮](docs/images/phrase-lookup.png)](docs/images/phrase-lookup.png)
+
+| 操作 | 默认按键 |
+| --- | --- |
+| 查看所在短语界面的快捷键 | F1 |
+| 打开或关闭短语库 / 进入背短语 | Ctrl + J / Ctrl + Shift + P |
+| 选择短语库 / 切换排序 | Ctrl + B / Ctrl + O |
+| 多选等级 / 恢复全部等级 | Ctrl + 1 至 5 / Ctrl + 0 |
+| 背短语时切换待背、收藏、已熟、暂不背 | 1、2、3、4 |
+| 查看完整解析 / 换例句 / 重新洗牌 | D / E / R |
+| 自动发音 / 始终显示中文 | A / C |
+| 查询时收藏 / 展开全部解析 / 定位相关表达 | Ctrl + D / Ctrl + E / Ctrl + I |
+
+在「设置 → 自定义快捷键」中可改键。背短语时按 Ctrl + B 打开选库菜单，用 ↑ ↓ 移动，空格勾选，Esc 完成。
+
 ### 阅读英文文章
 
 点「英语阅读」，选一个分类，再用「文章目录」按标题、年份或已读状态找文章。首次打开自动载入正文，无需另外下载资源包。
@@ -36,7 +59,7 @@ WordBook 是一款 Windows 离线背单词软件，内置四级、六级、考�
 [![阅读页显示三个内置分类，点击正文单词可在右侧查看词义](docs/images/reading.png)](docs/images/reading.png)
 
 - **导入自己的文章。** 点「＋ 导入文章」，粘贴正文或选择 TXT、Markdown、DOCX、文字版 PDF。核对分段，选择分类，点「保存并阅读」。扫描件请先做文字识别。[查看导入格式和分类说明](英语阅读.md)
-- **复习文章里的词。** 在「阅读设置」里选择标注范围。用方向键选词，按 `V` 发音，用 `Shift + F` 收藏变形。点「完成阅读」后，可在目录筛选未读文章。
+- **复习文章里的词。** 正文字号、标注词库和标注范围会自动保存，换文章或重启后沿用。每篇文章分别保留阅读位置。用方向键选词，按 `V` 发音，用 `Shift + F` 收藏变形。点「完成阅读」后，可在目录筛选未读文章。
 - **请 AI 解释长难句。** 选中原文，点「询问 ChatGPT」。软件会复制选文和问题，尝试打开桌面应用或 ChatGPT 网页。按 `Ctrl + V` 粘贴，检查后自行发送。联网和账号由所用服务提供。
 - 篇数按阅读材料统计，包含标注为节选或简讯的内容。真题按篇目整理，部分标题为便于检索而拟写。
 
@@ -133,7 +156,7 @@ WordBook 是一款 Windows 离线背单词软件，内置四级、六级、考�
 
 点右上角的齿轮，打开「桌面悬浮窗」，桌面上就会多出一个彩色的 **W**。拖动它可以换位置，点一下就能打开或收起背词窗口。
 
-开启悬浮窗后，点窗口右上角的 × 会把窗口收起来。要完全退出，请右键点 **W**，选「退出 WordBook」。同时开启「开机自启」后，下次登录 Windows 时只显示 **W**。
+开启悬浮窗后，点窗口右上角的 × 会把窗口收起来。要完全退出，请右键点悬浮窗，选「退出 WordBook」。同时开启「开机自启」后，下次登录 Windows 时只显示悬浮窗。
 
 <details>
 <summary>打开程序与创建桌面快捷方式</summary>
@@ -191,7 +214,7 @@ WordBook 是一款 Windows 离线背单词软件，内置四级、六级、考�
 - **原样换电脑。** 如果开了「开机自启」，先在旧电脑关闭。退出后把整个 WordBook 文件夹复制到新电脑，打开其中的 `WordBook.exe`。确认记录还在后，按需重新开启自启。
 - **升级到新版。** 关闭旧版自启并退出，备份后把新版解压到新文件夹。旧版只有 9 个示例词的，直接用新版即可。
 - **要沿用原来的完整词库和进度。** 在新版首次打开前，将旧版备份里的 `vocab.db`、`associations.db`、`reading.db` 和 `personal-meanings.json` 复制到新版的 `data` 文件夹。没有的文件可以跳过。两份学习库不会自动合并，替换后会沿用旧词书的词数和分组。
-- **从 v1.7.x 升级。** 保留旧版的 `reading.db` 和 `vocab.db` 后，首次进入英语阅读会自动补齐 825 篇材料。原有的练习、已读状态、个人导入和分类会保留。
+- **从 v1.7.x 或 v1.8.0 升级。** 保留旧版的 `reading.db` 和 `vocab.db` 后，首次进入英语阅读会自动补齐 825 篇材料。原有的练习、已读状态、个人导入和分类会保留。
 - 保留新版的 `stardict.db` 和 `ecdict-search.db`。内置释义随程序提供，旧的 `meanings.json` 和 `meanings.previous.json` 无需复制。自行导入的额外批次可在「设置 → 中文释义管理」里重新导入。
 
 [查看各版本的下载文件和更新说明](https://github.com/mpz-zzz/WordBook/releases)
@@ -284,6 +307,8 @@ Copy-Item -LiteralPath .\README.txt -Destination .\dist\WordBook\README.txt
 
 构建时可用环境变量 `WORDBOOK_READING_PACK` 指定有权分发的文章 JSON 文件。文件结构参照 `src/wordbook/ui/readings.json`，各篇编号必须唯一，并在版本间保持稳定。提供完整文章包时，新建阅读库只载入该包中的文章，升级时保留已有练习。可通过 `WORDBOOK_EXAM_DATA` 指定含例句的 kaoyan-data.js，分级表须与仓库一致。
 
+源码版提供短语卡片与通用例句。Windows 发行版还包含短语词典、考研例句和正文定位数据。构建时可设置 `WORDBOOK_PHRASE_DATA` 指向可分发的完整 `phrase-bank-data.js`，条目 ID、名称及分组须与源码一致。打包时请将 `docs/phrase-licenses` 复制到 `_internal/licenses/phrases`。
+
 发行词库脚本按内置分级表的词序生成考研词书。PyInstaller 将 `glossary/batch_*.json` 合并为程序内置的只读资源。建库脚本检查校订批次是否覆盖六本词书，并检查词头和释义格式。修改校订结果后需重新打包程序。使用便携版时请保留整个 `dist\WordBook` 目录。下一次构建可能会替换打包目录，请把日常使用的程序放到其他可写目录中。
 
 发布前请从浏览器下载 ZIP，用 Windows 资源管理器解压到新目录。确认能看到单词卡片、切换到「关联学习」，并检查建库工具不会覆盖已有数据库。
@@ -305,3 +330,5 @@ WordBook 的原创代码采用 [MIT 许可证](LICENSE)。分发软件副本或�
 发行版中的六本有道考试词书来自 [kajweb/dict](https://github.com/kajweb/dict)，内置英汉词典和部分考试词释义来自 [ECDICT](https://github.com/skywind3000/ECDICT)，其 MIT 许可见发行包中的 `_internal/licenses/LICENSE-ECDICT.txt`。文字版 PDF 的提取使用 [pypdf](https://github.com/py-pdf/pypdf)，许可见发行包中的 `_internal/licenses/LICENSE-pypdf.txt`。第三方依赖和外部词库各自适用原有许可。WordBook 的 MIT 许可证不涵盖从 [kajweb/dict](https://github.com/kajweb/dict) 导入的词条、释义、例句等内容。
 
 Windows 版中的《经济学人》（The Economist）和考试阅读材料仅随应用提供。相关作品的权利归原权利人，项目代码的 MIT 许可不适用于这些文章。
+
+短语库的部分分组依据 [2ndLA/english-phrases](https://github.com/2ndLA/english-phrases)，部分例句由 [EnglishCue](https://englishcue.app/datasets) 提供。详见[短语数据来源、改动与许可](docs/phrase-licenses/README.md)。

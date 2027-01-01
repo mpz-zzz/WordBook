@@ -1,10 +1,17 @@
-﻿WordBook 1.8.0  |  Windows x64 背单词与英语阅读
+﻿WordBook 1.9.0  |  Windows x64 背单词与英语阅读
 
 完整解压后双击 WordBook.exe。保留同目录的 data 和 _internal 文件夹。
 从「背单词」页右上角「全部词库」选择四级、六级、考研、雅思、托福或 GRE。按空格切换到下一词，Shift + 空格返回上一词。
 
 考研词书有 5,852 个词。勾选「考研」后，在「筛选与排序」中可以同时选择 S、A、B、C、D 中的多个等级。
 取消考研词书再勾选，默认不限等级。取消等级再选，从第一张待背卡片开始。
+
+背短语与阅读查短语
+按 Ctrl + Shift + P 进入背短语。1,391 条短语可直接背诵，另有 26,758 条词典条目仅供查询。
+按 Ctrl + B 选择短语库，用上下键移动、空格多选、Esc 完成。考研短语可用 Ctrl + 1 至 5 多选等级。
+选中阅读文章中的英文，按 Ctrl + J 查短语。短语库中按 Ctrl + D 收藏、Ctrl + E 展开解析。
+按 F1 查看背短语或短语库的快捷键。可在设置中改键。
+阅读设置自动保存，字号、标注词库和范围跨文章沿用，每篇文章分别记住阅读位置。
 
 常用操作
 Ctrl + K 打开离线构词表。输入 dis-、-tion、disagree 或「否定」即可查询。
@@ -38,3 +45,5 @@ Windows 版内置 825 篇离线阅读材料，包括《经济学人》605 篇、
 词书来源 https://github.com/kajweb/dict
 离线词典 https://github.com/skywind3000/ECDICT
 源码、使用说明与反馈 https://github.com/mpz-zzz/WordBook
+
+短语数据与许可见 _internal/licenses/phrases/README.md。

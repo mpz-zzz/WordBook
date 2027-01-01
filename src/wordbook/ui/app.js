@@ -36,7 +36,7 @@ function bookTags(word) {
 }
 
 const state = {
-  activeTab: "study", // study | reader | relations | notes | favorite | mastered | deferred | all
+  activeTab: "study", // study | phrases | reader | relations | notes | favorite | mastered | deferred | all
   activeBook: "ALL", // ALL or comma-separated book codes
   activeLetter: "ALL", // ALL or comma-separated initials
   orderMode: "seq", // seq | random
@@ -265,6 +265,7 @@ window.flushStudy = async () => {
   await pendingChange;
   await reading.flush();
   await saveStudy();
+  await phraseStudy.flush();
   await rememberView();
   return true;
 };
@@ -1037,7 +1038,10 @@ function updateControls() {
   const reader = state.activeTab === "reader";
   document.body.classList.toggle("reading-mode",reader);
   byId("view-reader").classList.toggle("hidden",!reader);
-  const manage = !study && !relations && !reader;
+  const phrases = state.activeTab === "phrases";
+  document.body.classList.toggle("phrase-mode", phrases);
+  byId("view-phrases").classList.toggle("hidden", !phrases);
+  const manage = !study && !relations && !reader && !phrases;
   const labels = { favorite: "已收藏", mastered: "已标熟", deferred: "暂不背", all: "词库检索" };
   byId("library-button").textContent = labels[state.activeTab] || "我的词库";
   const notes = state.activeTab === "notes";
@@ -1123,11 +1127,12 @@ async function showView(view, startup = false) {
   }
   updateControls();
   byId("view-relations").classList.toggle("hidden", !relations);
-  byId("view-manage").classList.toggle("hidden", tab === "study" || tab === "reader" || relations);
+  byId("view-manage").classList.toggle("hidden", tab === "study" || tab === "reader" || tab === "phrases" || relations);
   if (tab === "study") return loadStudyWords({resume: !startup || byId("toggle-resume").checked});
   syncCardSpeech();
   byId("view-study-card").classList.add("hidden");
   byId("view-study-list").classList.add("hidden");
+  if (tab === "phrases") return phraseStudy.enter();
   if (tab === "reader") return reading.enter(0, view.reader);
   if (relations) {
     if (personalLinks.active()) personalLinks.render();
@@ -1326,7 +1331,7 @@ function bindEvents() {
     state.cardChineseOverride = null;
     if (state.activeTab === "reader") reading.syncPreferences("chinese");
     await api().update_setting("show_chinese", state.showChinese ? "1" : "0");
-    if (state.activeTab === "reader") return;
+    if (["reader","phrases"].includes(state.activeTab)) return;
     if (state.activeTab === "study") {
       renderStudyView();
     } else if (state.activeTab === "relations") {
@@ -1461,12 +1466,13 @@ async function initApp() {
 
   const boot = await api().get_bootstrap_state();
   kyExam.init(boot.settings);
+  phraseStudy.init(boot.settings);
   quietStart = Boolean(boot.quiet_start);
   byId("toggle-floating").checked = Boolean(boot.floating_enabled);
   byId("floating-help").hidden = !boot.floating_enabled;
   const dictionary = bindDictionary();
   bindShortcuts(boot.settings.shortcuts, dictionary);
-  reading.initCompletion(boot.settings);
+  reading.initSettings(boot.settings);
   formStars.init(boot.settings);
   await wordNotes.init(boot.word_notes);
   indexCardRelations(boot.card_relations);

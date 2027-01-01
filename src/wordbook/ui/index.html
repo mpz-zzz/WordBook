@@ -9,6 +9,8 @@
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="form-favorites.css" />
   <link rel="stylesheet" href="kaoyan.css">
+  <link rel="stylesheet" href="phrase-bank.css">
+  <link rel="stylesheet" href="phrase-study.css">
 </head>
 <body>
   <div class="app-shell">
@@ -17,6 +19,7 @@
       <nav class="nav-tabs" aria-label="主功能导航">
         <button class="nav-tab" data-tab="reader">英语阅读</button>
         <button class="nav-tab" data-tab="study">背单词 <span class="badge" id="badge-study">0</span></button>
+        <button class="nav-tab" data-tab="phrases">背短语 <span class="badge" id="badge-phrases">0</span></button>
         <button class="nav-tab" data-tab="relations">关联学习</button>
         <button class="nav-tab" data-tab="notes">我的笔记 <span class="badge" id="badge-notes">0</span></button>
         <div class="menu-host">
@@ -31,6 +34,11 @@
         </div>
       </nav>
       <div class="header-tools">
+        <div class="menu-host" id="ps-host">
+          <button class="tool dropdown" id="ps-book" aria-controls="ps-books" aria-expanded="false">全部短语</button>
+          <div class="menu hidden" id="ps-books" role="group" aria-label="选择短语库，可多选"></div>
+        </div>
+        <button class="tool" id="pb-open" aria-haspopup="dialog" aria-controls="pb-dialog">短语库 <kbd></kbd></button>
         <button class="tool" id="affix-open" aria-haspopup="dialog" aria-controls="affix-dialog">构词表 <kbd></kbd></button>
         <div id="lookup" class="search-box">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>
@@ -170,7 +178,7 @@
               <option value="study">待背与收藏</option><option value="all">含已熟与暂不背</option>
               <option value="star">仅收藏</option><option value="off">关闭标注</option>
             </select></label>
-    <label class="r-row" title="切换文章时沿用当前标注词库和标注范围">跨篇沿用标注设置<input type="checkbox" id="r-pin"></label>
+    <p id="r-options-note" role="status">设置自动保存，适用于所有文章。</p>
     <div class="r-legend"><i></i>待背 <i></i>收藏 <i></i>已熟 <i></i>暂不背</div>
   </dialog>
   <dialog id="r-actions-menu" class="r-flyout" aria-label="文章操作">
@@ -327,6 +335,29 @@
       </section>
 
       <!-- 3. 管理视图（已收藏 / 已标熟 / 词库检索） -->
+<section id="view-phrases" class="study-card-wrap hidden" aria-label="背短语">
+        <div class="ps-controls">
+          <div class="ps-tabs" role="group" aria-label="短语学习状态" id="ps-tabs"></div>
+          <div class="ps-order">
+            <button id="ps-shuffle" data-ps="shuffle" hidden>重新洗牌</button>
+            <select id="ps-sort" aria-label="短语排列方式">
+              <option value="freq">高频优先</option><option value="shuffle">乱序</option><option value="alpha">字母顺序</option>
+            </select>
+          </div>
+        </div>
+        <div class="word-card" id="ps-panel">
+          <div class="ps-row">
+            <div id="ps-grades" role="group" aria-label="考研等级，可多选"></div>
+            <div class="ps-options">
+              <label class="switch-pill"><input id="ps-zh" type="checkbox"><span class="switch-slider"></span>始终显示中文</label>
+              <label class="switch-pill"><input id="ps-auto" type="checkbox"><span class="switch-slider"></span>自动发音</label>
+            </div>
+          </div>
+          <div id="ps-current"></div>
+        </div>
+        <div id="ps-hints" class="shortcut-bar"></div>
+      </section>
+
       <section id="view-manage" class="list-wrap hidden">
         <div class="manage-summary" id="manage-summary" role="status">共 0 个单词</div>
         <div class="word-list" id="manage-list-container"></div>
@@ -596,7 +627,30 @@
     <div id="ky-results"></div>
   </dialog>
   <script src="kaoyan-data.js"></script>
+<dialog id="pb-dialog" aria-labelledby="pb-title">
+    <header><h2 id="pb-title">英语短语库</h2><span id="pb-count" role="status"></span><button type="button" id="pb-close" aria-label="关闭短语库">×</button></header>
+    <div class="pb-filters">
+      <input type="search" id="pb-q" aria-label="搜索短语、中文或例句" placeholder="搜索短语、中文或例句" autocomplete="off" autofocus>
+      <select id="pb-book" aria-label="筛选短语库"></select>
+      <div id="pb-levels" role="group"></div>
+      <select id="pb-sort" aria-label="排序">
+        <option value="all">综合排序</option><option value="freq">考研频次</option><option value="years">覆盖年份</option>
+        <option value="cloze">完形频次</option><option value="alpha">字母顺序</option>
+      </select>
+    </div>
+    <div class="pb-grid"><div id="pb-list" aria-label="短语列表"></div><article id="pb-detail"></article></div>
+    <footer><span id="pb-source"></span><span>↑ ↓ 切换　Esc 关闭</span><button class="phrase-key-help" id="pb-help">快捷键 <kbd>F1</kbd></button></footer>
+  </dialog>
+  <dialog id="phrase-keys" aria-labelledby="phrase-keys-title">
+    <header><h2 id="phrase-keys-title">短语快捷键</h2><form method="dialog"><button aria-label="关闭快捷键说明">×</button></form></header>
+    <div id="phrase-key-list"></div>
+    <p>在「设置 → 自定义快捷键」中修改按键。按 Esc 或 F1 返回。</p>
+  </dialog>
+
+  <script src="phrase-bank-data.js"></script>
+  <script src="phrase-bank.js"></script>
   <script src="kaoyan.js"></script>
+  <script src="phrase-study.js"></script>
   <script src="app.js"></script>
   <script src="affix-data.js"></script>
   <script src="roots.js"></script>

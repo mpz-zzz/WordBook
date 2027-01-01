@@ -130,6 +130,8 @@ const kyExam = (() => {
   });
   function context(pane,token,tokens){
     if(!visible())return;
+    const annotated=phraseBank.context(pane,token);
+    if(annotated===true)return;
     const index=tokens.indexOf(token);
     if(index<0)return;
     const matches=[];
@@ -141,7 +143,7 @@ const kyExam = (() => {
     }
     const seq=matches.sort((a,b)=>b.length-a.length)[0];
     let term,meaning,ev;
-    if(seq)[term,meaning,ev]=items[byForm.get(seq.join(" "))];
+    if(seq && annotated!==false)[term,meaning,ev]=items[byForm.get(seq.join(" "))];
     else {
       const next=token.node.nextSibling?.textContent||"";
       if(!/^[-‐‑]$/.test(next))return;
@@ -163,7 +165,7 @@ const kyExam = (() => {
   function available(word){
     if(!visible())return false;
     const k=low(word?.head_word);
-    return !!(get(grades,k)||get(examples,k)||groups.has(k));
+    return !!(get(grades,k)||get(examples,k)||groups.has(k)||phraseBank.has(k));
   }
   function render(word,host){
     const k=low(word.head_word),g=get(grades,k),ev=get(examples,k)||[],pairs=groups.get(k)||[];
@@ -171,7 +173,8 @@ const kyExam = (() => {
     const panel=document.createElement("div");panel.className="extra-section ky-examples";
     panel.innerHTML='<div class="ky-src">考研真题'+(g?' · '+g[0]+' 级 · '+g[2]+' 次 / '+g[3]+' 年':'')+'</div>'+
       (get(kyExamData.notes,k)?'<div class="ky-static">真题释义　'+escape(kyExamData.notes[k])+'</div>':'')+
-      ev.map(example).join("")+pairs.map(i=>itemHTML(items[i])).join("");
+      ev.map(example).join("")+pairs.filter(i=>!phraseBank.covers(items[i][0])).map(i=>itemHTML(items[i])).join("");
+    phraseBank.links(panel,k);
     host.querySelector("summary").after(panel);
   }
   function openLibrary(query){

@@ -38,6 +38,20 @@ if os.environ.get("WORDBOOK_EXAM_DATA"):
     app.datas = [(name, str(exam) if os.path.normpath(name) == target else src, kind)
                  for name, src, kind in app.datas]
 
+# Keep the reading passages and reference dictionary out of the source demo.
+if os.environ.get("WORDBOOK_PHRASE_DATA"):
+    phrases = Path(os.environ["WORDBOOK_PHRASE_DATA"]).resolve()
+    def phrase_ids(path):
+        with path.open(encoding="utf8") as stream:
+            line = stream.readline().strip()
+        rows = json.loads(line.removeprefix("const phraseCatalog = ").removesuffix(";"))
+        return [(row["id"], row["name"], row["books"]) for row in rows]
+    if phrase_ids(phrases) != phrase_ids(Path(SPECPATH) / "src/wordbook/ui/phrase-bank-data.js"):
+        raise ValueError("短语库与内置短语编号、名称或分组不匹配")
+    target = os.path.normpath("wordbook/ui/phrase-bank-data.js")
+    app.datas = [(name, str(phrases) if os.path.normpath(name) == target else src, kind)
+                 for name, src, kind in app.datas]
+
 gui = EXE(
     PYZ(app.pure),
     app.scripts,

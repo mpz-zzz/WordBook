@@ -150,7 +150,7 @@ body.reading-mode .shortcut-bar {display:none}
 #view-reader .shelf-pager button{font:22px/31px Georgia;width:30px;padding:0}
 #view-reader .shelf-pager button:disabled{opacity:.32;cursor:default}
 #view-reader #r-index{white-space:nowrap;font:12px "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
-#view-reader #r-pin{accent-color:var(--blue);width:14px;height:14px;margin:0}
+#view-reader #r-options-note{color:var(--muted);font-size:12px;line-height:1.6;margin:0 0 12px}
 #view-reader .r-end{gap:12px;flex-wrap:wrap}
 #view-reader .r-finish{min-width:82px;white-space:nowrap;color:#226453;border-color:#b5dad0}
 #view-reader .r-finish:hover{background:#effaf6;color:#136b54;border-color:#91cdbd}
